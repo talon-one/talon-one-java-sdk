@@ -50,7 +50,7 @@ import one.talon.JSON;
 /**
  * TierBlockReference
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class TierBlockReference {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -76,6 +76,17 @@ public class TierBlockReference {
   private BigDecimal upperLimit;
 
   public TierBlockReference() {
+  }
+
+  public TierBlockReference(
+     BigDecimal minPoints, 
+     BigDecimal upperLimit
+  ) {
+    this();
+    this.minPoints = minPoints;
+    this.markPropertyAsSet(SERIALIZED_NAME_MIN_POINTS);
+    this.upperLimit = upperLimit;
+    this.markPropertyAsSet(SERIALIZED_NAME_UPPER_LIMIT);
   }
 
   public TierBlockReference id(@javax.annotation.Nonnull Long id) {
@@ -120,12 +131,6 @@ public class TierBlockReference {
   }
 
 
-  public TierBlockReference minPoints(@javax.annotation.Nonnull BigDecimal minPoints) {
-    this.minPoints = minPoints;
-    this.markPropertyAsSet(SERIALIZED_NAME_MIN_POINTS);
-    return this;
-  }
-
   /**
    * The minimum amount of points required to enter the tier.
    * @return minPoints
@@ -135,17 +140,7 @@ public class TierBlockReference {
     return minPoints;
   }
 
-  public void setMinPoints(@javax.annotation.Nonnull BigDecimal minPoints) {
-    this.minPoints = minPoints;
-    this.markPropertyAsSet(SERIALIZED_NAME_MIN_POINTS);
-  }
 
-
-  public TierBlockReference upperLimit(@javax.annotation.Nullable BigDecimal upperLimit) {
-    this.upperLimit = upperLimit;
-    this.markPropertyAsSet(SERIALIZED_NAME_UPPER_LIMIT);
-    return this;
-  }
 
   /**
    * Get upperLimit
@@ -156,10 +151,6 @@ public class TierBlockReference {
     return upperLimit;
   }
 
-  public void setUpperLimit(@javax.annotation.Nullable BigDecimal upperLimit) {
-    this.upperLimit = upperLimit;
-    this.markPropertyAsSet(SERIALIZED_NAME_UPPER_LIMIT);
-  }
 
   /**
    * A container for additional, undeclared properties.

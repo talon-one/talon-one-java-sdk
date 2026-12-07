@@ -110,7 +110,6 @@ docs/AwardGiveawayEffectProps.md
 docs/AwardItemBlock.md
 docs/AwardLoyaltyPointsAllItemsTarget.md
 docs/AwardLoyaltyPointsBlock.md
-docs/AwardLoyaltyPointsBlock1Program.md
 docs/AwardLoyaltyPointsBlock1Value.md
 docs/AwardLoyaltyPointsBundleTarget.md
 docs/AwardLoyaltyPointsCartTarget.md
@@ -215,12 +214,13 @@ docs/ChangeProfilePassword.md
 docs/CheckAchievementBlock.md
 docs/CheckAttributeBlock.md
 docs/CheckAttributeBlockBase.md
+docs/CheckAttributeBlockBase1End.md
+docs/CheckAttributeBlockBase1Start.md
 docs/CheckAudienceBlock.md
 docs/CheckBudgetBlock.md
 docs/CheckCouponBlock.md
 docs/CheckEventBlock.md
 docs/CheckLoyaltyBalanceBlock.md
-docs/CheckLoyaltyBalanceBlock1Program.md
 docs/CheckLoyaltyCardBlock.md
 docs/CheckReferralBlock.md
 docs/CheckTierBlock.md
@@ -556,6 +556,8 @@ docs/ListCampaignStoreBudgetsStore.md
 docs/ListCatalogItems200Response.md
 docs/ListCheckAttributeBlock.md
 docs/ListExperiments200Response.md
+docs/ListExportJobLogs.md
+docs/ListExportJobs.md
 docs/ListGiveawaysPool200Response.md
 docs/ListStores200Response.md
 docs/ListWithCountCheckAttributeBlock.md
@@ -600,6 +602,7 @@ docs/LoyaltyPointsPendingToActiveNotification.md
 docs/LoyaltyPointsPendingToActiveNotificationPolicy.md
 docs/LoyaltyProgram.md
 docs/LoyaltyProgramBalance.md
+docs/LoyaltyProgramBlockReference.md
 docs/LoyaltyProgramEntity.md
 docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
@@ -621,6 +624,7 @@ docs/ManagementApi.md
 docs/ManagementKey.md
 docs/ManagerConfig.md
 docs/MapSelectorStep.md
+docs/MaskedTime.md
 docs/MessageLogEntries.md
 docs/MessageLogEntry.md
 docs/MessageLogRequest.md
@@ -772,7 +776,6 @@ docs/ProfileAudiencesChanges.md
 docs/ProjectedTier.md
 docs/PromoteExperiment.md
 docs/RedeemLoyaltyPointsBlock.md
-docs/RedeemLoyaltyPointsBlock1Program.md
 docs/RedeemLoyaltyPointsBlock1Value.md
 docs/RedeemReferralEffectProps.md
 docs/RedeemableCoupon.md
@@ -971,10 +974,8 @@ docs/UpdateExportJob.md
 docs/UpdateLoyaltyCard.md
 docs/UpdateLoyaltyCardRequest.md
 docs/UpdateLoyaltyPointsExpiryBlock.md
-docs/UpdateLoyaltyPointsExpiryBlock1Program.md
 docs/UpdateLoyaltyProgram.md
 docs/UpdateLoyaltyProgramMembershipBlock.md
-docs/UpdateLoyaltyProgramMembershipBlock1Program.md
 docs/UpdateLoyaltyProgramTier.md
 docs/UpdatePicklist.md
 docs/UpdatePriceType.md
@@ -1006,6 +1007,8 @@ docs/WebhookBlockReference.md
 docs/WebhookWithOutgoingIntegrationDetails.md
 docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
+docs/WithinCheckAttributeBlock1End.md
+docs/WithinCheckAttributeBlock1Start.md
 git_push.sh
 gradle.properties
 gradle/wrapper/gradle-wrapper.jar
@@ -1132,7 +1135,6 @@ src/main/java/one/talon/model/AwardGiveawayEffectProps.java
 src/main/java/one/talon/model/AwardItemBlock.java
 src/main/java/one/talon/model/AwardLoyaltyPointsAllItemsTarget.java
 src/main/java/one/talon/model/AwardLoyaltyPointsBlock.java
-src/main/java/one/talon/model/AwardLoyaltyPointsBlock1Program.java
 src/main/java/one/talon/model/AwardLoyaltyPointsBlock1Value.java
 src/main/java/one/talon/model/AwardLoyaltyPointsBundleTarget.java
 src/main/java/one/talon/model/AwardLoyaltyPointsCartTarget.java
@@ -1237,12 +1239,13 @@ src/main/java/one/talon/model/ChangeProfilePassword.java
 src/main/java/one/talon/model/CheckAchievementBlock.java
 src/main/java/one/talon/model/CheckAttributeBlock.java
 src/main/java/one/talon/model/CheckAttributeBlockBase.java
+src/main/java/one/talon/model/CheckAttributeBlockBase1End.java
+src/main/java/one/talon/model/CheckAttributeBlockBase1Start.java
 src/main/java/one/talon/model/CheckAudienceBlock.java
 src/main/java/one/talon/model/CheckBudgetBlock.java
 src/main/java/one/talon/model/CheckCouponBlock.java
 src/main/java/one/talon/model/CheckEventBlock.java
 src/main/java/one/talon/model/CheckLoyaltyBalanceBlock.java
-src/main/java/one/talon/model/CheckLoyaltyBalanceBlock1Program.java
 src/main/java/one/talon/model/CheckLoyaltyCardBlock.java
 src/main/java/one/talon/model/CheckReferralBlock.java
 src/main/java/one/talon/model/CheckTierBlock.java
@@ -1577,6 +1580,8 @@ src/main/java/one/talon/model/ListCampaignStoreBudgetsStore.java
 src/main/java/one/talon/model/ListCatalogItems200Response.java
 src/main/java/one/talon/model/ListCheckAttributeBlock.java
 src/main/java/one/talon/model/ListExperiments200Response.java
+src/main/java/one/talon/model/ListExportJobLogs.java
+src/main/java/one/talon/model/ListExportJobs.java
 src/main/java/one/talon/model/ListGiveawaysPool200Response.java
 src/main/java/one/talon/model/ListStores200Response.java
 src/main/java/one/talon/model/ListWithCountCheckAttributeBlock.java
@@ -1621,6 +1626,7 @@ src/main/java/one/talon/model/LoyaltyPointsPendingToActiveNotification.java
 src/main/java/one/talon/model/LoyaltyPointsPendingToActiveNotificationPolicy.java
 src/main/java/one/talon/model/LoyaltyProgram.java
 src/main/java/one/talon/model/LoyaltyProgramBalance.java
+src/main/java/one/talon/model/LoyaltyProgramBlockReference.java
 src/main/java/one/talon/model/LoyaltyProgramEntity.java
 src/main/java/one/talon/model/LoyaltyProgramLedgers.java
 src/main/java/one/talon/model/LoyaltyProgramTransaction.java
@@ -1641,6 +1647,7 @@ src/main/java/one/talon/model/MCPOAuthTokenRequest.java
 src/main/java/one/talon/model/ManagementKey.java
 src/main/java/one/talon/model/ManagerConfig.java
 src/main/java/one/talon/model/MapSelectorStep.java
+src/main/java/one/talon/model/MaskedTime.java
 src/main/java/one/talon/model/MessageLogEntries.java
 src/main/java/one/talon/model/MessageLogEntry.java
 src/main/java/one/talon/model/MessageLogRequest.java
@@ -1792,7 +1799,6 @@ src/main/java/one/talon/model/ProfileAudiencesChanges.java
 src/main/java/one/talon/model/ProjectedTier.java
 src/main/java/one/talon/model/PromoteExperiment.java
 src/main/java/one/talon/model/RedeemLoyaltyPointsBlock.java
-src/main/java/one/talon/model/RedeemLoyaltyPointsBlock1Program.java
 src/main/java/one/talon/model/RedeemLoyaltyPointsBlock1Value.java
 src/main/java/one/talon/model/RedeemReferralEffectProps.java
 src/main/java/one/talon/model/RedeemableCoupon.java
@@ -1991,10 +1997,8 @@ src/main/java/one/talon/model/UpdateExportJob.java
 src/main/java/one/talon/model/UpdateLoyaltyCard.java
 src/main/java/one/talon/model/UpdateLoyaltyCardRequest.java
 src/main/java/one/talon/model/UpdateLoyaltyPointsExpiryBlock.java
-src/main/java/one/talon/model/UpdateLoyaltyPointsExpiryBlock1Program.java
 src/main/java/one/talon/model/UpdateLoyaltyProgram.java
 src/main/java/one/talon/model/UpdateLoyaltyProgramMembershipBlock.java
-src/main/java/one/talon/model/UpdateLoyaltyProgramMembershipBlock1Program.java
 src/main/java/one/talon/model/UpdateLoyaltyProgramTier.java
 src/main/java/one/talon/model/UpdatePicklist.java
 src/main/java/one/talon/model/UpdatePriceType.java
@@ -2026,6 +2030,8 @@ src/main/java/one/talon/model/WebhookBlockReference.java
 src/main/java/one/talon/model/WebhookWithOutgoingIntegrationDetails.java
 src/main/java/one/talon/model/WillAwardGiveawayEffectProps.java
 src/main/java/one/talon/model/WithinCheckAttributeBlock.java
+src/main/java/one/talon/model/WithinCheckAttributeBlock1End.java
+src/main/java/one/talon/model/WithinCheckAttributeBlock1Start.java
 src/test/java/one/talon/api/IntegrationApiTest.java
 src/test/java/one/talon/api/ManagementApiTest.java
 src/test/java/one/talon/model/APIErrorTest.java
@@ -2124,7 +2130,6 @@ src/test/java/one/talon/model/AwardGiveawayBlockTest.java
 src/test/java/one/talon/model/AwardGiveawayEffectPropsTest.java
 src/test/java/one/talon/model/AwardItemBlockTest.java
 src/test/java/one/talon/model/AwardLoyaltyPointsAllItemsTargetTest.java
-src/test/java/one/talon/model/AwardLoyaltyPointsBlock1ProgramTest.java
 src/test/java/one/talon/model/AwardLoyaltyPointsBlock1ValueTest.java
 src/test/java/one/talon/model/AwardLoyaltyPointsBlockTest.java
 src/test/java/one/talon/model/AwardLoyaltyPointsBundleTargetTest.java
@@ -2228,13 +2233,14 @@ src/test/java/one/talon/model/ChangeLoyaltyTierLevelEffectPropsTest.java
 src/test/java/one/talon/model/ChangeProfilePasswordTest.java
 src/test/java/one/talon/model/ChangeTest.java
 src/test/java/one/talon/model/CheckAchievementBlockTest.java
+src/test/java/one/talon/model/CheckAttributeBlockBase1EndTest.java
+src/test/java/one/talon/model/CheckAttributeBlockBase1StartTest.java
 src/test/java/one/talon/model/CheckAttributeBlockBaseTest.java
 src/test/java/one/talon/model/CheckAttributeBlockTest.java
 src/test/java/one/talon/model/CheckAudienceBlockTest.java
 src/test/java/one/talon/model/CheckBudgetBlockTest.java
 src/test/java/one/talon/model/CheckCouponBlockTest.java
 src/test/java/one/talon/model/CheckEventBlockTest.java
-src/test/java/one/talon/model/CheckLoyaltyBalanceBlock1ProgramTest.java
 src/test/java/one/talon/model/CheckLoyaltyBalanceBlockTest.java
 src/test/java/one/talon/model/CheckLoyaltyCardBlockTest.java
 src/test/java/one/talon/model/CheckReferralBlockTest.java
@@ -2570,6 +2576,8 @@ src/test/java/one/talon/model/ListCampaignStoreBudgetsTest.java
 src/test/java/one/talon/model/ListCatalogItems200ResponseTest.java
 src/test/java/one/talon/model/ListCheckAttributeBlockTest.java
 src/test/java/one/talon/model/ListExperiments200ResponseTest.java
+src/test/java/one/talon/model/ListExportJobLogsTest.java
+src/test/java/one/talon/model/ListExportJobsTest.java
 src/test/java/one/talon/model/ListGiveawaysPool200ResponseTest.java
 src/test/java/one/talon/model/ListStores200ResponseTest.java
 src/test/java/one/talon/model/ListWithCountCheckAttributeBlockTest.java
@@ -2612,6 +2620,7 @@ src/test/java/one/talon/model/LoyaltyPointsExpiringNotificationTriggerTest.java
 src/test/java/one/talon/model/LoyaltyPointsPendingToActiveNotificationPolicyTest.java
 src/test/java/one/talon/model/LoyaltyPointsPendingToActiveNotificationTest.java
 src/test/java/one/talon/model/LoyaltyProgramBalanceTest.java
+src/test/java/one/talon/model/LoyaltyProgramBlockReferenceTest.java
 src/test/java/one/talon/model/LoyaltyProgramEntityTest.java
 src/test/java/one/talon/model/LoyaltyProgramLedgersTest.java
 src/test/java/one/talon/model/LoyaltyProgramTest.java
@@ -2634,6 +2643,7 @@ src/test/java/one/talon/model/MCPOAuthTokenTest.java
 src/test/java/one/talon/model/ManagementKeyTest.java
 src/test/java/one/talon/model/ManagerConfigTest.java
 src/test/java/one/talon/model/MapSelectorStepTest.java
+src/test/java/one/talon/model/MaskedTimeTest.java
 src/test/java/one/talon/model/MessageLogEntriesTest.java
 src/test/java/one/talon/model/MessageLogEntryTest.java
 src/test/java/one/talon/model/MessageLogRequestTest.java
@@ -2784,7 +2794,6 @@ src/test/java/one/talon/model/ProductUnitAnalyticsTotalsTest.java
 src/test/java/one/talon/model/ProfileAudiencesChangesTest.java
 src/test/java/one/talon/model/ProjectedTierTest.java
 src/test/java/one/talon/model/PromoteExperimentTest.java
-src/test/java/one/talon/model/RedeemLoyaltyPointsBlock1ProgramTest.java
 src/test/java/one/talon/model/RedeemLoyaltyPointsBlock1ValueTest.java
 src/test/java/one/talon/model/RedeemLoyaltyPointsBlockTest.java
 src/test/java/one/talon/model/RedeemReferralEffectPropsTest.java
@@ -2983,9 +2992,7 @@ src/test/java/one/talon/model/UpdateExperimentVariantTest.java
 src/test/java/one/talon/model/UpdateExportJobTest.java
 src/test/java/one/talon/model/UpdateLoyaltyCardRequestTest.java
 src/test/java/one/talon/model/UpdateLoyaltyCardTest.java
-src/test/java/one/talon/model/UpdateLoyaltyPointsExpiryBlock1ProgramTest.java
 src/test/java/one/talon/model/UpdateLoyaltyPointsExpiryBlockTest.java
-src/test/java/one/talon/model/UpdateLoyaltyProgramMembershipBlock1ProgramTest.java
 src/test/java/one/talon/model/UpdateLoyaltyProgramMembershipBlockTest.java
 src/test/java/one/talon/model/UpdateLoyaltyProgramTest.java
 src/test/java/one/talon/model/UpdateLoyaltyProgramTierTest.java
@@ -3018,4 +3025,6 @@ src/test/java/one/talon/model/WebhookBlockReferenceTest.java
 src/test/java/one/talon/model/WebhookTest.java
 src/test/java/one/talon/model/WebhookWithOutgoingIntegrationDetailsTest.java
 src/test/java/one/talon/model/WillAwardGiveawayEffectPropsTest.java
+src/test/java/one/talon/model/WithinCheckAttributeBlock1EndTest.java
+src/test/java/one/talon/model/WithinCheckAttributeBlock1StartTest.java
 src/test/java/one/talon/model/WithinCheckAttributeBlockTest.java

@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>one.talon</groupId>
   <artifactId>talon-one-client</artifactId>
-  <version>26.24.0</version>
+  <version>96.96.96</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -52,7 +52,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "one.talon:talon-one-client:26.24.0"
+compile "one.talon:talon-one-client:96.96.96"
 ```
 
 ### Others
@@ -549,7 +549,6 @@ Class | Method | HTTP request | Description
 - [AwardItemBlock](docs/AwardItemBlock.md)
 - [AwardLoyaltyPointsAllItemsTarget](docs/AwardLoyaltyPointsAllItemsTarget.md)
 - [AwardLoyaltyPointsBlock](docs/AwardLoyaltyPointsBlock.md)
-- [AwardLoyaltyPointsBlock1Program](docs/AwardLoyaltyPointsBlock1Program.md)
 - [AwardLoyaltyPointsBlock1Value](docs/AwardLoyaltyPointsBlock1Value.md)
 - [AwardLoyaltyPointsBundleTarget](docs/AwardLoyaltyPointsBundleTarget.md)
 - [AwardLoyaltyPointsCartTarget](docs/AwardLoyaltyPointsCartTarget.md)
@@ -654,12 +653,13 @@ Class | Method | HTTP request | Description
 - [CheckAchievementBlock](docs/CheckAchievementBlock.md)
 - [CheckAttributeBlock](docs/CheckAttributeBlock.md)
 - [CheckAttributeBlockBase](docs/CheckAttributeBlockBase.md)
+- [CheckAttributeBlockBase1End](docs/CheckAttributeBlockBase1End.md)
+- [CheckAttributeBlockBase1Start](docs/CheckAttributeBlockBase1Start.md)
 - [CheckAudienceBlock](docs/CheckAudienceBlock.md)
 - [CheckBudgetBlock](docs/CheckBudgetBlock.md)
 - [CheckCouponBlock](docs/CheckCouponBlock.md)
 - [CheckEventBlock](docs/CheckEventBlock.md)
 - [CheckLoyaltyBalanceBlock](docs/CheckLoyaltyBalanceBlock.md)
-- [CheckLoyaltyBalanceBlock1Program](docs/CheckLoyaltyBalanceBlock1Program.md)
 - [CheckLoyaltyCardBlock](docs/CheckLoyaltyCardBlock.md)
 - [CheckReferralBlock](docs/CheckReferralBlock.md)
 - [CheckTierBlock](docs/CheckTierBlock.md)
@@ -994,6 +994,8 @@ Class | Method | HTTP request | Description
 - [ListCatalogItems200Response](docs/ListCatalogItems200Response.md)
 - [ListCheckAttributeBlock](docs/ListCheckAttributeBlock.md)
 - [ListExperiments200Response](docs/ListExperiments200Response.md)
+- [ListExportJobLogs](docs/ListExportJobLogs.md)
+- [ListExportJobs](docs/ListExportJobs.md)
 - [ListGiveawaysPool200Response](docs/ListGiveawaysPool200Response.md)
 - [ListStores200Response](docs/ListStores200Response.md)
 - [ListWithCountCheckAttributeBlock](docs/ListWithCountCheckAttributeBlock.md)
@@ -1038,6 +1040,7 @@ Class | Method | HTTP request | Description
 - [LoyaltyPointsPendingToActiveNotificationPolicy](docs/LoyaltyPointsPendingToActiveNotificationPolicy.md)
 - [LoyaltyProgram](docs/LoyaltyProgram.md)
 - [LoyaltyProgramBalance](docs/LoyaltyProgramBalance.md)
+- [LoyaltyProgramBlockReference](docs/LoyaltyProgramBlockReference.md)
 - [LoyaltyProgramEntity](docs/LoyaltyProgramEntity.md)
 - [LoyaltyProgramLedgers](docs/LoyaltyProgramLedgers.md)
 - [LoyaltyProgramTransaction](docs/LoyaltyProgramTransaction.md)
@@ -1058,6 +1061,7 @@ Class | Method | HTTP request | Description
 - [ManagementKey](docs/ManagementKey.md)
 - [ManagerConfig](docs/ManagerConfig.md)
 - [MapSelectorStep](docs/MapSelectorStep.md)
+- [MaskedTime](docs/MaskedTime.md)
 - [MessageLogEntries](docs/MessageLogEntries.md)
 - [MessageLogEntry](docs/MessageLogEntry.md)
 - [MessageLogRequest](docs/MessageLogRequest.md)
@@ -1209,7 +1213,6 @@ Class | Method | HTTP request | Description
 - [ProjectedTier](docs/ProjectedTier.md)
 - [PromoteExperiment](docs/PromoteExperiment.md)
 - [RedeemLoyaltyPointsBlock](docs/RedeemLoyaltyPointsBlock.md)
-- [RedeemLoyaltyPointsBlock1Program](docs/RedeemLoyaltyPointsBlock1Program.md)
 - [RedeemLoyaltyPointsBlock1Value](docs/RedeemLoyaltyPointsBlock1Value.md)
 - [RedeemReferralEffectProps](docs/RedeemReferralEffectProps.md)
 - [RedeemableCoupon](docs/RedeemableCoupon.md)
@@ -1408,10 +1411,8 @@ Class | Method | HTTP request | Description
 - [UpdateLoyaltyCard](docs/UpdateLoyaltyCard.md)
 - [UpdateLoyaltyCardRequest](docs/UpdateLoyaltyCardRequest.md)
 - [UpdateLoyaltyPointsExpiryBlock](docs/UpdateLoyaltyPointsExpiryBlock.md)
-- [UpdateLoyaltyPointsExpiryBlock1Program](docs/UpdateLoyaltyPointsExpiryBlock1Program.md)
 - [UpdateLoyaltyProgram](docs/UpdateLoyaltyProgram.md)
 - [UpdateLoyaltyProgramMembershipBlock](docs/UpdateLoyaltyProgramMembershipBlock.md)
-- [UpdateLoyaltyProgramMembershipBlock1Program](docs/UpdateLoyaltyProgramMembershipBlock1Program.md)
 - [UpdateLoyaltyProgramTier](docs/UpdateLoyaltyProgramTier.md)
 - [UpdatePicklist](docs/UpdatePicklist.md)
 - [UpdatePriceType](docs/UpdatePriceType.md)
@@ -1443,6 +1444,8 @@ Class | Method | HTTP request | Description
 - [WebhookWithOutgoingIntegrationDetails](docs/WebhookWithOutgoingIntegrationDetails.md)
 - [WillAwardGiveawayEffectProps](docs/WillAwardGiveawayEffectProps.md)
 - [WithinCheckAttributeBlock](docs/WithinCheckAttributeBlock.md)
+- [WithinCheckAttributeBlock1End](docs/WithinCheckAttributeBlock1End.md)
+- [WithinCheckAttributeBlock1Start](docs/WithinCheckAttributeBlock1Start.md)
 
 ## Authorization
 

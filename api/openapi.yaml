@@ -161,18 +161,29 @@ paths:
       description: |
         Get the details of the given customer session.
 
-        You can get the same data via other endpoints that also apply changes, which can help you save requests and increase performance. See:
+        You can get the same data via other endpoints that also apply changes, which
+        can help you save requests and increase performance. See:
 
-        - [Update customer session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
-        - [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
+        - [Update customer
+        session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
+        - [Update customer
+        profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
       operationId: getCustomerSession
       parameters:
       - description: |
-          The `integration ID` of the customer session. You set this ID when you create a customer session.
+          The `integration ID` of the customer session. You set this ID when you
+          create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
-          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
-          **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+          You can see existing customer session integration IDs in the Campaign
+          Manager's **Sessions** menu, or via the
+
+          [List Application
+          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
+          endpoint.
+
+          **Notes**:
+          - There is no length limit for this ID.
+          - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
         explode: false
         in: path
         name: customerSessionId
@@ -258,14 +269,18 @@ paths:
       operationId: updateCustomerSessionV2
       parameters:
       - description: |
-          Indicates whether to persist the changes. Changes are ignored when `dry=true`.
+          Indicates whether to persist the changes. Changes are ignored when
+          `dry=true`.
 
           When set to `true`:
-          - The endpoint considers **only** the payload that you pass when **closing** the session.
+          - The endpoint considers **only** the payload that you pass when
+          **closing** the session.
             When you do not use the `dry` parameter, the endpoint behaves as a typical PUT endpoint. Each update builds upon the previous ones.
-          - You can use the `evaluableCampaignIds` body property to select specific campaigns to run.
+          - You can use the `evaluableCampaignIds` body property to select
+          specific campaigns to run.
 
-          [See the docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).
+          [See the
+          docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).
         explode: true
         in: query
         name: dry
@@ -274,11 +289,19 @@ paths:
           type: boolean
         style: form
       - description: |
-          The `integration ID` of the customer session. You set this ID when you create a customer session.
+          The `integration ID` of the customer session. You set this ID when you
+          create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
-          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
-          **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+          You can see existing customer session integration IDs in the Campaign
+          Manager's **Sessions** menu, or via the
+
+          [List Application
+          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
+          endpoint.
+
+          **Notes**:
+          - There is no length limit for this ID.
+          - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
         explode: false
         in: path
         name: customerSessionId
@@ -484,8 +507,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/updateCustomerSessionV2_409_response"
-          description: "Too many requests or limit reached - Avoid parallel requests.\
-            \ See the [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests)."
+          description: |
+            Too many requests or limit reached - Avoid parallel requests. See the
+            [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests).
       security:
       - api_key_v1: []
       summary: Update customer session
@@ -511,7 +535,8 @@ paths:
       operationId: returnCartItems
       parameters:
       - description: |
-          Indicates whether to persist the changes. Changes are ignored when `dry=true`.
+          Indicates whether to persist the changes. Changes are ignored when
+          `dry=true`.
         explode: true
         in: query
         name: dry
@@ -520,10 +545,15 @@ paths:
           type: boolean
         style: form
       - description: |
-          The `integration ID` of the customer session. You set this ID when you create a customer session.
+          The `integration ID` of the customer session. You set this ID when you
+          create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
-          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+          You can see existing customer session integration IDs in the Campaign
+          Manager's **Sessions** menu, or via the
+
+          [List Application
+          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
+          endpoint.
         explode: false
         in: path
         name: customerSessionId
@@ -532,7 +562,8 @@ paths:
           type: string
         style: simple
       - description: |
-          When set to `true`, reevaluates the updated session after items are returned. Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.
+          When set to `true`, reevaluates the updated session after items are returned.
+          Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.
         explode: true
         in: query
         name: runRuleEngine
@@ -669,10 +700,15 @@ paths:
       operationId: reopenCustomerSession
       parameters:
       - description: |
-          The `integration ID` of the customer session. You set this ID when you create a customer session.
+          The `integration ID` of the customer session. You set this ID when you
+          create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
-          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+          You can see existing customer session integration IDs in the Campaign
+          Manager's **Sessions** menu, or via the
+
+          [List Application
+          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
+          endpoint.
         explode: false
         in: path
         name: customerSessionId
@@ -782,11 +818,17 @@ paths:
       parameters:
       - description: |
           The integration identifier for this customer profile. Must be:
+
           - Unique within the deployment.
-          - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.
+
+          - Stable for the customer. Do not use an ID that the customer can update
+          themselves. For example, you can use a database ID.
+
 
           Once set, you cannot update this identifier.
-          **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+
+          **Note**:
+          It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
         explode: false
         in: path
         name: integrationId
@@ -798,7 +840,8 @@ paths:
           Indicates whether to run the Rule Engine.
 
           If `true`, the response includes:
-          - The effects generated by the triggered campaigns are returned in the `effects` property.
+          - The effects generated by the triggered campaigns are returned in the
+          `effects` property.
           - The created coupons and referral objects.
 
           If `false`:
@@ -814,9 +857,11 @@ paths:
           type: boolean
         style: form
       - description: |
-          (Only works when `runRuleEngine=true`) Indicates whether to persist the changes. Changes are ignored when `dry=true`.
+          (Only works when `runRuleEngine=true`) Indicates whether to persist the
+          changes. Changes are ignored when `dry=true`.
 
-          When set to `true`, you can use the `evaluableCampaignIds` body property to select specific campaigns to run.
+          When set to `true`, you can use the `evaluableCampaignIds` body property
+          to select specific campaigns to run.
         explode: true
         in: query
         name: dry
@@ -949,8 +994,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/updateCustomerProfileV2_409_response"
-          description: "Too many requests or limit reached - Avoid parallel requests.\
-            \ See the [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests)."
+          description: |
+            Too many requests or limit reached - Avoid parallel requests. See the
+            [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests).
       security:
       - api_key_v1: []
       summary: Update customer profile
@@ -1307,9 +1353,12 @@ paths:
       - application/json
     put:
       description: |
-        Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.
+        Update the name of the given audience created by a third-party integration.
+        Sending a request to this endpoint does **not** trigger the Rule Engine.
 
-        To update the audience's members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
+
+        To update the audience's members, use the [Update customer
+        profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
       operationId: updateAudienceV2
       parameters:
       - description: The ID of the audience.
@@ -1442,7 +1491,8 @@ paths:
   /v2/audience_customers/{audienceId}/attributes:
     put:
       description: |
-        Update the specified profile attributes to the provided values for all customers in the specified audience.
+        Update the specified profile attributes to the provided values for all
+        customers in the specified audience.
       operationId: updateAudienceCustomersAttributes
       parameters:
       - description: The ID of the audience.
@@ -4436,6 +4486,8 @@ paths:
     post:
       description: |
         Create a campaign. A campaign is part of an Application and contains a set of rules.
+
+        You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
       operationId: createCampaign
       parameters:
       - $ref: "#/components/parameters/applicationId"
@@ -4682,9 +4734,10 @@ paths:
   /v2/applications/{applicationId}/campaigns/{campaignId}/rulesets:
     post:
       description: |-
-        Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.
-
+        Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign.
         Only the first block of a rule can be a condition. Every other block must be an effect.
+
+        You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
       operationId: createRulesetV2
       parameters:
       - $ref: "#/components/parameters/applicationId"
@@ -11155,6 +11208,20 @@ paths:
                       - attr: size
                         op: GT
                         value: "45"
+              addPriceAdjustment:
+                summary: Add a price adjustment to an item in the catalog
+                value:
+                  actions:
+                  - type: ADD_PRICE_ADJUSTMENT
+                    payload:
+                      sku: "0000001234"
+                      adjustments:
+                      - priceType: Member Price
+                        price: 30
+                        referenceId: e6783d24-19f8-4c5a-8107-b68ade5fcfe
+                        effectiveFrom: 2026-10-20T15:00:00+02:00
+                        effectiveUntil: 2026-12-30T16:00:00+02:00
+                        contextId: special-sale
             schema:
               $ref: "#/components/schemas/CatalogSyncRequest"
         description: body
@@ -15580,7 +15647,10 @@ components:
         type: string
       style: form
     batchId:
-      description: Batch ID in coupon notification payloads to filter results by.
+      description: |
+        Batch ID in coupon notification payloads to filter results by.
+
+        The value may contain `*` wildcards, for example `batch-2026*`. Without a wildcard, the value must match exactly. Matching is case-sensitive.
       explode: true
       in: query
       name: batchId
@@ -15630,7 +15700,10 @@ components:
         type: string
       style: form
     couponCode:
-      description: Coupon code in coupon notification payloads to filter results by.
+      description: |
+        Coupon code in coupon notification payloads to filter results by.
+
+        The value may contain `*` wildcards, for example `SUMMER*`. Without a wildcard, the value must match exactly. Matching is case-sensitive.
       explode: true
       in: query
       name: couponCode
@@ -15661,7 +15734,10 @@ components:
         type: string
       style: form
     sku:
-      description: SKU in strikethrough notification payloads to filter results by.
+      description: |
+        SKU in strikethrough notification payloads to filter results by. Results include notifications where at least one item matches.
+
+        The value may contain `*` wildcards, for example `SKU-*`. Without a wildcard, the value must match exactly. Matching is case-sensitive.
       explode: true
       in: query
       name: sku
@@ -16433,6 +16509,31 @@ components:
             $ref: "#/components/schemas/LoyaltyLedgerEntry"
           type: array
           default: null
+    MaskedTime:
+      description: "A time and the parts of it to compare. Use it as the `value` of\
+        \ `equals` or `not(equals)`, as list items with the same components for `oneOf`\
+        \ or `not(oneOf)`, or as both bounds of `within` or `not(within)`. For a day-of-week\
+        \ check, use it as the `attribute` of `oneOf` or `not(oneOf)`."
+      properties:
+        time:
+          description: The time to compare.
+          example: 2024-05-01T00:00:00Z
+        components:
+          description: "The parts of `time` to compare: `year`, `month`, `day`, `hour`\
+            \ or `minute`. `equals` and `not(equals)` also accept `second` unless\
+            \ `timezoneInsensitive` is `true`. A day-of-week `attribute` uses `dayOfWeek`."
+          example:
+          - year
+          - month
+          - day
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - components
+      - time
+      title: MaskedTime
     NewAccountSignUp:
       allOf:
       - $ref: "#/components/schemas/LoginParams"
@@ -20075,6 +20176,7 @@ components:
       - $ref: "#/components/schemas/EffectUnlockReward"
       - $ref: "#/components/schemas/EffectUseReward"
       - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      x-java-envelope-getters: true
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
@@ -20338,9 +20440,7 @@ components:
           format: int64
           type: integer
     IntegrationRequest:
-      description: "The body of a V2 integration API request (customer session update).\
-        \ Next to the customer session details, this contains an optional listing\
-        \ of extra properties that should be returned in the response."
+      description: The body of a V2 integration API request (customer session update).
       example:
         customerSession: ""
         responseContent:
@@ -21828,11 +21928,15 @@ components:
             \ \nit was not selected for evaluation. For example, another campaign\
             \ in the \nsame evaluation group took precedence.\n\n- `AUDIENCE_NOT_MATCHED`:\
             \ The campaign was not evaluated because the \ncustomer profile is not\
-            \ a member of any audience that the campaign targets.\n"
+            \ a member of any audience that the campaign targets.\n\n- `STORE_NOT_MATCHED`:\
+            \ The campaign was not evaluated because it is linked\nto specific stores,\
+            \ and the session contains no `storeIntegrationId` or the store is not\
+            \ linked\nto the campaign.\n"
           enum:
           - ALL_RULES_FAILED
           - SKIPPED
           - AUDIENCE_NOT_MATCHED
+          - STORE_NOT_MATCHED
           type: string
       required:
       - failureCode
@@ -22113,6 +22217,13 @@ components:
         details: details
         evaluationGroupID: 3
         evaluationGroupMode: stackable
+        budgetAction: setDiscount
+        budgetLimit: 10000
+        budgetCounter: 9000
+        budgetDelta: 2000
+        budgetEntities:
+        - Campaign
+        - Profile
       properties:
         campaignID:
           description: The ID of the campaign that contains the rule that failed.
@@ -22184,6 +22295,41 @@ components:
             \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
           example: stackable
           type: string
+        budgetAction:
+          description: The limitable action of the budget limit that was reached.
+          example: setDiscount
+          type: string
+        budgetLimit:
+          description: The configured budget limit that was reached.
+          example: 10000
+          type: number
+        budgetCounter:
+          description: The value of the budget counter at the time the limit was reached.
+          example: 9000
+          type: number
+        budgetDelta:
+          description: The value that the budget counter was about to be increased
+            by when the budget limit was reached. Adding this value to `budgetCounter`
+            will exceed `budgetLimit`.
+          example: 2000
+          type: number
+        budgetEntities:
+          description: The entities that the reached budget limit applies to.
+          example:
+          - Campaign
+          - Profile
+          items:
+            enum:
+            - Campaign
+            - Coupon
+            - Referral
+            - Profile
+            - Identifier
+            - Store
+            - Session
+            type: string
+          type: array
+          default: null
       required:
       - campaignID
       - campaignName
@@ -23921,6 +24067,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -23937,6 +24090,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -24293,14 +24453,24 @@ components:
       - $ref: "#/components/schemas/NewCustomerProfile"
       - $ref: "#/components/schemas/EvaluableCampaignIds"
       - $ref: "#/components/schemas/ResponseContentObject"
-      - description: "The body of a V2 integration API request (customer profile update).\
-          \ Next to the customer profile details, this contains an optional listing\
-          \ of extra properties that should be returned in the response."
+      - description: The body of a V2 integration API request.
         properties:
           audiencesChanges:
             allOf:
             - $ref: "#/components/schemas/ProfileAudiencesChanges"
             description: Audiences memberships changes for this profile.
+          loyaltyCards:
+            description: "The identifier of the loyalty card linked to this customer\
+              \ profile. You \ncan provide only one loyalty card.\n\n**Note**: This\
+              \ property is allowed only when the `runRuleEngine` query \nparameter\
+              \ is `true`. Otherwise, the request fails with a `400` error.\n"
+            example:
+            - loyalty-card-1
+            items:
+              type: string
+            maxItems: 1
+            type: array
+            default: null
           rewardIntegrationIds:
             description: |
               The integration IDs of the unlocked rewards that can be used in this request.
@@ -24322,6 +24492,8 @@ components:
         - triggeredCampaigns
         - customerProfile
         audiencesChanges: ""
+        loyaltyCards:
+        - loyalty-card-1
         rewardIntegrationIds:
         - 5c0b5e6d-3f8a-4c2b-9f1e-2a7d6b4c8e90
     CustomerProfileIntegrationResponseV2:
@@ -24816,6 +24988,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -24832,6 +25011,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         campaignEligibility:
         - applicationId: 322
           id: 4
@@ -26921,10 +27107,9 @@ components:
           minLength: 1
           type: string
         loyaltyCardId:
-          description: |
-            The identifier of the loyalty card the pass is issued for.
-
-            **Note**: Only applicable for card-based loyalty programs.
+          description: "The identifier of the loyalty card the pass is issued for.\n\
+            \n **Note**: Required for card-based loyalty programs. The card must be\
+            \ active \n and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile).\n"
           example: summer-loyalty-0e2f
           type: string
         platform:
@@ -27480,6 +27665,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -27496,6 +27688,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -32618,6 +32817,30 @@ components:
               exceeds the configured budget.
             example: false
             type: boolean
+          scope:
+            description: |-
+              The scope the discount applies to. Determined by the `target`.
+
+
+              For a `cart` target, the discount applies to the whole session:
+              - `item` applies to the cart items only.
+              - `additionalCost` applies to the additional costs only.
+              - `cart` applies to both cart items and additional costs.
+
+              For per-item targets (`allItems`, `selector`, `globalFilter`, and `bundle`), the discount applies to each matched item:
+              - `item` applies to the item's price, excluding its additional costs.
+              - `additionalCost` applies to the item's additional costs only.
+              - `cart` applies to the item's price and its additional costs.
+
+
+              If omitted, the Application's default discount scope is used. Not supported for prorated targets or for
+              the `additionalCost` target.
+            enum:
+            - item
+            - cart
+            - additionalCost
+            example: cart
+            type: string
           target:
             $ref: "#/components/schemas/AwardDiscountTarget"
           excludedFromPriceHistory:
@@ -32866,7 +33089,10 @@ components:
             - before
             type: string
           value:
-            description: The comparison value for this operator.
+            description: "The comparison value for this operator. To compare only\
+              \ some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`,\
+              \ or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`,\
+              \ an RFC3339 timestamp matches on the date only."
             example: 100
         required:
         - value
@@ -33008,25 +33234,24 @@ components:
             - not(within)
             type: string
           start:
-            description: The start value for the `within` operator.
-            example: 2021-09-22T22:00:00Z
+            $ref: "#/components/schemas/WithinCheckAttributeBlock_1_start"
           end:
-            description: The end value for the `within` operator.
-            example: 2021-09-22T22:00:00Z
+            $ref: "#/components/schemas/WithinCheckAttributeBlock_1_end"
           startInclusive:
-            description: "When `true`, the `start` value is included in the range\
-              \ for the `within` operator."
+            description: Whether the range for `within` and `not(within)` includes
+              `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
+              Defaults to the required value.
             example: true
             type: boolean
           endInclusive:
-            description: "When `true`, the `end` value is included in the range for\
-              \ the `within` operator."
+            description: Whether the range for `within` and `not(within)` includes
+              `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
+              Defaults to the required value.
             example: true
             type: boolean
           timezoneInsensitive:
-            description: "Indicates whether the `within` operator ignores time zones\
-              \ and compares the wall-clock time only. When `false`, time zones are\
-              \ taken into account."
+            description: Only `false` is valid for `within` and `not(within)`. Omitting
+              it has the same effect.
             example: false
             type: boolean
         required:
@@ -33252,10 +33477,14 @@ components:
             example: greaterThan
             type: string
           attribute:
-            description: The attribute path identifier (e.g. "$Session.Total").
+            description: "The attribute path identifier (e.g. \"$Session.Total\"),\
+              \ or a `MaskedTime` object for a day-of-week check."
             example: $Session.Total
           value:
-            description: The comparison value for scalar operators.
+            description: "The comparison value for scalar operators. To compare only\
+              \ some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`,\
+              \ or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`,\
+              \ an RFC3339 timestamp matches on the date only."
             example: 100
           min:
             description: The minimum value allowed for the `between` operator.
@@ -33264,32 +33493,36 @@ components:
             description: The maximum value allowed for the `between` operator.
             example: 100
           start:
-            description: The start value for the `within` operator.
-            example: 2021-09-22T22:00:00Z
+            $ref: "#/components/schemas/CheckAttributeBlockBase_1_start"
           end:
-            description: The end value for the `within` operator.
-            example: 2021-09-22T22:00:00Z
+            $ref: "#/components/schemas/CheckAttributeBlockBase_1_end"
           startInclusive:
-            description: "When `true`, the `start` value is included in the range\
-              \ for the `within` operator."
+            description: Whether the range for `within` and `not(within)` includes
+              `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
+              Defaults to the required value.
             example: true
             type: boolean
           endInclusive:
-            description: "When `true`, the `end` value is included in the range for\
-              \ the `within` operator."
+            description: Whether the range for `within` and `not(within)` includes
+              `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
+              Defaults to the required value.
             example: true
             type: boolean
           timezoneInsensitive:
-            description: "Indicates whether the `within` operator ignores time zones\
-              \ and compares the wall-clock time only. When `false`, time zones are\
-              \ taken into account."
+            description: Whether to compare times without converting them to the time
+              zone of the Application. Applies to `equals` and `not(equals)` with
+              a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default
+              `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects
+              ignore this property and do not convert time zones. Must be `false`
+              or omitted for `within` and `not(within)`.
             example: false
             type: boolean
           values:
             description: "The set of values to match against for list operators. For\
               \ location operators (`in`, `not(in)`), an array of objects with a `geometry`\
               \ (see `GeoJSONGeometry`) and an optional `name`, or a string reference\
-              \ to a list attribute."
+              \ to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime`\
+              \ objects with the same components."
             example:
             - name: Berlin district
               geometry:
@@ -33430,6 +33663,28 @@ components:
         - audience
         - operator
         title: CheckAudienceBlock
+    LoyaltyProgramBlockReference:
+      allOf:
+      - description: The loyalty program to use.
+        properties:
+          id:
+            description: The ID of the loyalty program.
+            example: 10
+            format: int64
+            type: integer
+          name:
+            description: The internal name of the loyalty program.
+            example: MainProgram
+            readOnly: true
+            type: string
+          title:
+            description: The display name of the loyalty program.
+            example: Main Loyalty Program
+            readOnly: true
+            type: string
+        required:
+        - id
+        title: UpdateLoyaltyProgramMembershipBlock
     CheckLoyaltyBalanceBlock:
       allOf:
       - $ref: "#/components/schemas/BaseBlock"
@@ -33449,7 +33704,9 @@ components:
             example: greaterThanOrEqual
             type: string
           program:
-            $ref: "#/components/schemas/CheckLoyaltyBalanceBlock_1_program"
+            allOf:
+            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
+            description: The loyalty program whose ledger balance is checked.
           subledger:
             description: The name of the subledger to check the balance of. Can be
               empty if this block checks the loyalty program's main ledger balance
@@ -33961,7 +34218,9 @@ components:
             example: setTo
             type: string
           program:
-            $ref: "#/components/schemas/UpdateLoyaltyPointsExpiryBlock_1_program"
+            allOf:
+            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
+            description: The loyalty program whose points' expiry is changed.
           recipient:
             description: The customer profile whose points are affected. `Current`
               targets the customer in the current session; `Advocate` targets the
@@ -34009,7 +34268,9 @@ components:
             example: join
             type: string
           program:
-            $ref: "#/components/schemas/UpdateLoyaltyProgramMembershipBlock_1_program"
+            allOf:
+            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
+            description: The loyalty program the customer joins.
           joinDate:
             description: |-
               The date and time the customer joins the program. Cannot be in the future. Accepts one of:
@@ -34063,8 +34324,10 @@ components:
           minPoints:
             description: The minimum amount of points required to enter the tier.
             example: 150
+            readOnly: true
             type: number
           upperLimit:
+            readOnly: true
             type: number
         required:
         - id
@@ -34093,6 +34356,11 @@ components:
             allOf:
             - $ref: "#/components/schemas/TierBlockReference"
             description: The tier to check for.
+          program:
+            allOf:
+            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
+            description: The loyalty program to which the the tier belongs.
+            readOnly: true
           onFailure:
             description: Promotion blocks evaluated when this block fails or returns
               false.
@@ -34206,7 +34474,9 @@ components:
             example: Bonus
             type: string
           program:
-            $ref: "#/components/schemas/AwardLoyaltyPointsBlock_1_program"
+            allOf:
+            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
+            description: The loyalty program points are added to.
           recipient:
             description: The customer profile that receives the points. `Current`
               targets the customer in the current session; `Advocate` targets the
@@ -34269,7 +34539,9 @@ components:
           \ loyalty program balance, optionally from a named subledger."
         properties:
           program:
-            $ref: "#/components/schemas/RedeemLoyaltyPointsBlock_1_program"
+            allOf:
+            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
+            description: The loyalty program whose balance points are deducted from.
           subledger:
             description: The name of the subledger to deduct points from. Can be empty
               if this block deducts from the loyalty program's main ledger instead
@@ -40797,6 +41069,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -40813,6 +41092,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
     AudienceAnalytics:
       description: The audiences and their member count.
       example:
@@ -47844,7 +48130,10 @@ components:
           example: This reward gets you one free coffee.
           type: string
         status:
-          description: The status of the reward.
+          description: |
+            The status of the reward.
+
+            **Note:** The status can be set to `active` only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect.
           enum:
           - active
           - inactive
@@ -48139,6 +48428,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -48155,6 +48451,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
       properties:
         message:
           description: A human-readable summary of why the reward unlock was rejected.
@@ -48743,6 +49046,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -48759,6 +49069,13 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
+          budgetAction: setDiscount
+          budgetLimit: 10000
+          budgetCounter: 9000
+          budgetDelta: 2000
+          budgetEntities:
+          - Campaign
+          - Profile
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -49364,13 +49681,6 @@ components:
           default: false
           description: Whether to allow concurrent runs of the job.
           type: boolean
-        overrideFilename:
-          description: "Filename that replaces the generated export filename, without\
-            \ extension."
-          example: acme-exports
-          maxLength: 255
-          pattern: "^/?[A-Za-z0-9_-][A-Za-z0-9._/-]*$"
-          type: string
       required:
       - args
       - cronSchedule
@@ -49416,12 +49726,30 @@ components:
         - created
         - id
         - status
+    ListExportJobs:
+      properties:
+        totalResultSize:
+          description: The total number of items.
+          example: 1
+          format: int64
+          type: integer
+        hasMore:
+          type: boolean
+        data:
+          items:
+            $ref: "#/components/schemas/ExportJob"
+          type: array
+          default: null
+      required:
+      - data
     UpdateExportJob:
       allOf:
       - $ref: "#/components/schemas/NewExportJob"
     ExportJobLogResult:
-      description: Result of an export job run.
+      description: Result of an export job run. A run that has not finished yet has
+        the result `running`.
       enum:
+      - running
       - success
       - failed
       type: string
@@ -49468,6 +49796,22 @@ components:
       - result
       - startedAt
       - type
+    ListExportJobLogs:
+      properties:
+        totalResultSize:
+          description: The total number of items.
+          example: 1
+          format: int64
+          type: integer
+        hasMore:
+          type: boolean
+        data:
+          items:
+            $ref: "#/components/schemas/ExportJobLog"
+          type: array
+          default: null
+      required:
+      - data
     CampaignNotificationBase:
       properties:
         NotificationType:
@@ -50166,6 +50510,16 @@ components:
             **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
           example: 30D
           type: string
+        TransactionUUID:
+          description: "The identifier of the points addition transaction in the loyalty\
+            \ ledger \nthat the expiring points come from. Each entry in `Data` refers\
+            \ to the \npoints of one addition transaction.\n\nYou can use this property\
+            \ to match the expiring points with deductions \nin the loyalty ledger.\
+            \ This shows whether the points expired unused or \nwere redeemed before\
+            \ they expired.\n"
+          example: 9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222
+          format: uuid
+          type: string
       required:
       - AmountOfExpiringPoints
       - CustomerProfileID
@@ -50251,6 +50605,16 @@ components:
 
             **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
           example: 30D
+          type: string
+        TransactionUUID:
+          description: "The identifier of the points addition transaction in the loyalty\
+            \ ledger \nthat the expiring points come from. Each entry in `Data` refers\
+            \ to the \npoints of one addition transaction.\n\nYou can use this property\
+            \ to match the expiring points with deductions \nin the loyalty ledger.\
+            \ This shows whether the points expired unused or \nwere redeemed before\
+            \ they expired.\n"
+          example: 9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222
+          format: uuid
           type: string
       required:
       - AmountOfExpiringPoints
@@ -56208,6 +56572,13 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
+            budgetAction: setDiscount
+            budgetLimit: 10000
+            budgetCounter: 9000
+            budgetDelta: 2000
+            budgetEntities:
+            - Campaign
+            - Profile
           - campaignID: 1
             campaignName: campaignName
             rulesetID: 5
@@ -56224,6 +56595,13 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
+            budgetAction: setDiscount
+            budgetLimit: 10000
+            budgetCounter: 9000
+            budgetDelta: 2000
+            budgetEntities:
+            - Campaign
+            - Profile
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
           applicationId: 322
@@ -56292,6 +56670,13 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
+            budgetAction: setDiscount
+            budgetLimit: 10000
+            budgetCounter: 9000
+            budgetDelta: 2000
+            budgetEntities:
+            - Campaign
+            - Profile
           - campaignID: 1
             campaignName: campaignName
             rulesetID: 5
@@ -56308,6 +56693,13 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
+            budgetAction: setDiscount
+            budgetLimit: 10000
+            budgetCounter: 9000
+            budgetDelta: 2000
+            budgetEntities:
+            - Campaign
+            - Profile
       properties:
         hasMore:
           type: boolean
@@ -57450,6 +57842,42 @@ components:
         type: number
       - example: "{{$Session.CartTotal * 0.1}}"
         type: string
+    WithinCheckAttributeBlock_1_start:
+      anyOf:
+      - description: An RFC3339 timestamp or an attribute reference.
+        type: string
+      - description: A relative or rounded time object.
+        type: object
+      - $ref: "#/components/schemas/MaskedTime"
+      description: "The start of the range for `within` and `not(within)`. A time\
+        \ (RFC3339 timestamp, attribute reference, or relative or rounded time object)\
+        \ or a `MaskedTime` object. The values for `start` and `end` must both be\
+        \ times, or both be `MaskedTime` objects with the same `components`, either\
+        \ `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"\
+        minute\"]`, `time` must be an RFC3339 timestamp."
+      example:
+        time: 2021-09-22T12:00:00Z
+        components:
+        - month
+        - day
+    WithinCheckAttributeBlock_1_end:
+      anyOf:
+      - description: An RFC3339 timestamp or an attribute reference.
+        type: string
+      - description: A relative or rounded time object.
+        type: object
+      - $ref: "#/components/schemas/MaskedTime"
+      description: "The end of the range for `within` and `not(within)`. A time (RFC3339\
+        \ timestamp, attribute reference, or relative or rounded time object) or a\
+        \ `MaskedTime` object. The values for `start` and `end` must both be times,\
+        \ or both be `MaskedTime` objects with the same `components`, either `[\"\
+        month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"\
+        ]`, `time` must be an RFC3339 timestamp."
+      example:
+        time: 2021-12-21T12:00:00Z
+        components:
+        - month
+        - day
     LocationCheckAttributeBlock_1_values_oneOf_inner:
       properties:
         name:
@@ -57470,26 +57898,42 @@ components:
       - description: A reference to a list attribute that contains locations.
         example: "{{$Session.AllowedZones}}"
         type: string
-    CheckLoyaltyBalanceBlock_1_program:
-      description: The loyalty program whose ledger balance is checked.
-      properties:
-        id:
-          description: The ID of the loyalty program.
-          example: 10
-          format: int64
-          type: integer
-        name:
-          description: The internal name of the loyalty program.
-          example: MainProgram
-          readOnly: true
-          type: string
-        title:
-          description: The display name of the loyalty program.
-          example: Main Loyalty Program
-          readOnly: true
-          type: string
-      required:
-      - id
+    CheckAttributeBlockBase_1_start:
+      anyOf:
+      - description: An RFC3339 timestamp or an attribute reference.
+        type: string
+      - description: A relative or rounded time object.
+        type: object
+      - $ref: "#/components/schemas/MaskedTime"
+      description: "The start of the range for `within` and `not(within)`. A time\
+        \ (RFC3339 timestamp, attribute reference, or relative or rounded time object)\
+        \ or a `MaskedTime` object. The values for `start` and `end` must both be\
+        \ times, or both be `MaskedTime` objects with the same `components`, either\
+        \ `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"\
+        minute\"]`, `time` must be an RFC3339 timestamp."
+      example:
+        time: 2021-09-22T12:00:00Z
+        components:
+        - month
+        - day
+    CheckAttributeBlockBase_1_end:
+      anyOf:
+      - description: An RFC3339 timestamp or an attribute reference.
+        type: string
+      - description: A relative or rounded time object.
+        type: object
+      - $ref: "#/components/schemas/MaskedTime"
+      description: "The end of the range for `within` and `not(within)`. A time (RFC3339\
+        \ timestamp, attribute reference, or relative or rounded time object) or a\
+        \ `MaskedTime` object. The values for `start` and `end` must both be times,\
+        \ or both be `MaskedTime` objects with the same `components`, either `[\"\
+        month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"\
+        ]`, `time` must be an RFC3339 timestamp."
+      example:
+        time: 2021-12-21T12:00:00Z
+        components:
+        - month
+        - day
     UpdateAchievementProgressBlock_1_value:
       description: "The value to update the progress by. Either a numeric scalar or\
         \ a `{{expression}}` string that resolves to a number at evaluation time."
@@ -57587,66 +58031,6 @@ components:
         type: number
       - example: "{{$Session.CartTotal * 0.1}}"
         type: string
-    UpdateLoyaltyPointsExpiryBlock_1_program:
-      description: The loyalty program whose points' expiry is changed.
-      properties:
-        id:
-          description: The ID of the loyalty program.
-          example: 10
-          format: int64
-          type: integer
-        name:
-          description: The internal name of the loyalty program.
-          example: MainProgram
-          readOnly: true
-          type: string
-        title:
-          description: The display name of the loyalty program.
-          example: Main Loyalty Program
-          readOnly: true
-          type: string
-      required:
-      - id
-    UpdateLoyaltyProgramMembershipBlock_1_program:
-      description: The loyalty program the customer joins.
-      properties:
-        id:
-          description: The ID of the loyalty program.
-          example: 10
-          format: int64
-          type: integer
-        name:
-          description: The internal name of the loyalty program.
-          example: MainProgram
-          readOnly: true
-          type: string
-        title:
-          description: The display name of the loyalty program.
-          example: Main Loyalty Program
-          readOnly: true
-          type: string
-      required:
-      - id
-    AwardLoyaltyPointsBlock_1_program:
-      description: The loyalty program points are added to.
-      properties:
-        id:
-          description: The ID of the loyalty program.
-          example: 10
-          format: int64
-          type: integer
-        name:
-          description: The internal name of the loyalty program.
-          example: MainProgram
-          readOnly: true
-          type: string
-        title:
-          description: The display name of the loyalty program.
-          example: Main Loyalty Program
-          readOnly: true
-          type: string
-      required:
-      - id
     AwardLoyaltyPointsBlock_1_value:
       description: "Number of points to award. Either a numeric scalar or a `{{expression}}`\
         \ string that resolves to a number at evaluation time."
@@ -57655,26 +58039,6 @@ components:
         type: number
       - example: "{{$Session.CartTotal * 0.1}}"
         type: string
-    RedeemLoyaltyPointsBlock_1_program:
-      description: The loyalty program whose balance points are deducted from.
-      properties:
-        id:
-          description: The ID of the loyalty program.
-          example: 10
-          format: int64
-          type: integer
-        name:
-          description: The internal name of the loyalty program.
-          example: MainProgram
-          readOnly: true
-          type: string
-        title:
-          description: The display name of the loyalty program.
-          example: Main Loyalty Program
-          readOnly: true
-          type: string
-      required:
-      - id
     RedeemLoyaltyPointsBlock_1_value:
       description: "Number of points to deduct. Either a numeric scalar or a `{{expression}}`\
         \ string that resolves to a number at evaluation time."

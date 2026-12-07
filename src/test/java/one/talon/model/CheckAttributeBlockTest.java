@@ -24,6 +24,8 @@ import java.util.Arrays;
 import java.util.List;
 import one.talon.model.BetweenCheckAttributeBlock;
 import one.talon.model.Block;
+import one.talon.model.CheckAttributeBlockBase1End;
+import one.talon.model.CheckAttributeBlockBase1Start;
 import one.talon.model.ListCheckAttributeBlock;
 import one.talon.model.ListWithCountCheckAttributeBlock;
 import one.talon.model.LocationCheckAttributeBlock;

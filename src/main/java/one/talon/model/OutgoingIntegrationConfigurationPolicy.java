@@ -61,7 +61,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class OutgoingIntegrationConfigurationPolicy extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(OutgoingIntegrationConfigurationPolicy.class.getName());
 
@@ -260,6 +260,7 @@ public class OutgoingIntegrationConfigurationPolicy extends AbstractOpenApiSchem
     public Object getActualInstance() {
         return super.getActualInstance();
     }
+
 
     /**
      * Get the actual instance of `OutgoingIntegrationBrazePolicy`. If the actual instance is not `OutgoingIntegrationBrazePolicy`,

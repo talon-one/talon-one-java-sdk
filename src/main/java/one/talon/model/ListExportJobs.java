@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import one.talon.model.ExportJob;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,83 +50,101 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * The loyalty program points are added to.
+ * ListExportJobs
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
-public class AwardLoyaltyPointsBlock1Program {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+public class ListExportJobs {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
 
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
+  public static final String SERIALIZED_NAME_TOTAL_RESULT_SIZE = "totalResultSize";
+  @SerializedName(SERIALIZED_NAME_TOTAL_RESULT_SIZE)
+  @javax.annotation.Nullable
+  private Long totalResultSize;
+
+  public static final String SERIALIZED_NAME_HAS_MORE = "hasMore";
+  @SerializedName(SERIALIZED_NAME_HAS_MORE)
+  @javax.annotation.Nullable
+  private Boolean hasMore;
+
+  public static final String SERIALIZED_NAME_DATA = "data";
+  @SerializedName(SERIALIZED_NAME_DATA)
   @javax.annotation.Nonnull
-  private Long id;
+  private List<ExportJob> data = new ArrayList<>();
 
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  @javax.annotation.Nullable
-  private String name;
-
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  @javax.annotation.Nullable
-  private String title;
-
-  public AwardLoyaltyPointsBlock1Program() {
+  public ListExportJobs() {
   }
 
-  public AwardLoyaltyPointsBlock1Program(
-     String name, 
-     String title
-  ) {
-    this();
-    this.name = name;
-    this.markPropertyAsSet(SERIALIZED_NAME_NAME);
-    this.title = title;
-    this.markPropertyAsSet(SERIALIZED_NAME_TITLE);
-  }
-
-  public AwardLoyaltyPointsBlock1Program id(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+  public ListExportJobs totalResultSize(@javax.annotation.Nullable Long totalResultSize) {
+    this.totalResultSize = totalResultSize;
+    this.markPropertyAsSet(SERIALIZED_NAME_TOTAL_RESULT_SIZE);
     return this;
   }
 
   /**
-   * The ID of the loyalty program.
-   * @return id
+   * The total number of items.
+   * @return totalResultSize
+   */
+  @javax.annotation.Nullable
+  public Long getTotalResultSize() {
+    return totalResultSize;
+  }
+
+  public void setTotalResultSize(@javax.annotation.Nullable Long totalResultSize) {
+    this.totalResultSize = totalResultSize;
+    this.markPropertyAsSet(SERIALIZED_NAME_TOTAL_RESULT_SIZE);
+  }
+
+
+  public ListExportJobs hasMore(@javax.annotation.Nullable Boolean hasMore) {
+    this.hasMore = hasMore;
+    this.markPropertyAsSet(SERIALIZED_NAME_HAS_MORE);
+    return this;
+  }
+
+  /**
+   * Get hasMore
+   * @return hasMore
+   */
+  @javax.annotation.Nullable
+  public Boolean getHasMore() {
+    return hasMore;
+  }
+
+  public void setHasMore(@javax.annotation.Nullable Boolean hasMore) {
+    this.hasMore = hasMore;
+    this.markPropertyAsSet(SERIALIZED_NAME_HAS_MORE);
+  }
+
+
+  public ListExportJobs data(@javax.annotation.Nonnull List<ExportJob> data) {
+    this.data = data;
+    this.markPropertyAsSet(SERIALIZED_NAME_DATA);
+    return this;
+  }
+
+  public ListExportJobs addDataItem(ExportJob dataItem) {
+    if (this.data == null) {
+      this.data = new ArrayList<>();
+    }
+    this.data.add(dataItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_DATA);
+    return this;
+  }
+
+  /**
+   * Get data
+   * @return data
    */
   @javax.annotation.Nonnull
-  public Long getId() {
-    return id;
+  public List<ExportJob> getData() {
+    return data;
   }
 
-  public void setId(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+  public void setData(@javax.annotation.Nonnull List<ExportJob> data) {
+    this.data = data;
+    this.markPropertyAsSet(SERIALIZED_NAME_DATA);
   }
-
-
-  /**
-   * The internal name of the loyalty program.
-   * @return name
-   */
-  @javax.annotation.Nullable
-  public String getName() {
-    return name;
-  }
-
-
-
-  /**
-   * The display name of the loyalty program.
-   * @return title
-   */
-  @javax.annotation.Nullable
-  public String getTitle() {
-    return title;
-  }
-
 
   /**
    * A container for additional, undeclared properties.
@@ -138,9 +159,9 @@ public class AwardLoyaltyPointsBlock1Program {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the AwardLoyaltyPointsBlock1Program instance itself
+   * @return the ListExportJobs instance itself
    */
-  public AwardLoyaltyPointsBlock1Program putAdditionalProperty(String key, Object value) {
+  public ListExportJobs putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -194,25 +215,25 @@ public class AwardLoyaltyPointsBlock1Program {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    AwardLoyaltyPointsBlock1Program awardLoyaltyPointsBlock1Program = (AwardLoyaltyPointsBlock1Program) o;
-    return Objects.equals(this.id, awardLoyaltyPointsBlock1Program.id) &&
-        Objects.equals(this.name, awardLoyaltyPointsBlock1Program.name) &&
-        Objects.equals(this.title, awardLoyaltyPointsBlock1Program.title)&&
-        Objects.equals(this.additionalProperties, awardLoyaltyPointsBlock1Program.additionalProperties);
+    ListExportJobs listExportJobs = (ListExportJobs) o;
+    return Objects.equals(this.totalResultSize, listExportJobs.totalResultSize) &&
+        Objects.equals(this.hasMore, listExportJobs.hasMore) &&
+        Objects.equals(this.data, listExportJobs.data)&&
+        Objects.equals(this.additionalProperties, listExportJobs.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, title, additionalProperties);
+    return Objects.hash(totalResultSize, hasMore, data, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class AwardLoyaltyPointsBlock1Program {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("class ListExportJobs {\n");
+    sb.append("    totalResultSize: ").append(toIndentedString(totalResultSize)).append("\n");
+    sb.append("    hasMore: ").append(toIndentedString(hasMore)).append("\n");
+    sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -232,37 +253,41 @@ public class AwardLoyaltyPointsBlock1Program {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("totalResultSize", "hasMore", "data"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("data"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to AwardLoyaltyPointsBlock1Program
+   * @throws IOException if the JSON Element is invalid with respect to ListExportJobs
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!AwardLoyaltyPointsBlock1Program.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in AwardLoyaltyPointsBlock1Program is not found in the empty JSON string", AwardLoyaltyPointsBlock1Program.openapiRequiredFields.toString()));
+        if (!ListExportJobs.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in ListExportJobs is not found in the empty JSON string", ListExportJobs.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : AwardLoyaltyPointsBlock1Program.openapiRequiredFields) {
+      for (String requiredField : ListExportJobs.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
-      }
-      if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) && !jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+      if (jsonObj.get("data") != null) {
+        if (!jsonObj.get("data").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `data` to be an array in the JSON string but got `%s`", jsonObj.get("data").toString()));
+        }
+        JsonArray jsonArraydata = jsonObj.getAsJsonArray("data");
+        // validate the required field `data` (array)
+        for (int i = 0; i < jsonArraydata.size(); i++) {
+          ExportJob.validateJsonElement(jsonArraydata.get(i));
+        }
       }
   }
 
@@ -270,16 +295,16 @@ public class AwardLoyaltyPointsBlock1Program {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!AwardLoyaltyPointsBlock1Program.class.isAssignableFrom(type.getRawType())) {
+       if (!ListExportJobs.class.isAssignableFrom(type.getRawType())) {
          return null; // let other model factories handle this type
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<AwardLoyaltyPointsBlock1Program> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(AwardLoyaltyPointsBlock1Program.class));
+       final TypeAdapter<ListExportJobs> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(ListExportJobs.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<AwardLoyaltyPointsBlock1Program>() {
+       return (TypeAdapter<T>) new TypeAdapter<ListExportJobs>() {
            @Override
-           public void write(JsonWriter out, AwardLoyaltyPointsBlock1Program value) throws IOException {
+           public void write(JsonWriter out, ListExportJobs value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              value.removeUnsetNullFields(obj);
              obj.remove("additionalProperties");
@@ -300,12 +325,12 @@ public class AwardLoyaltyPointsBlock1Program {
            }
 
            @Override
-           public AwardLoyaltyPointsBlock1Program read(JsonReader in) throws IOException {
+           public ListExportJobs read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             AwardLoyaltyPointsBlock1Program instance = thisAdapter.fromJsonTree(jsonObj);
+             ListExportJobs instance = thisAdapter.fromJsonTree(jsonObj);
              instance.markPropertiesAsSet(jsonObj.keySet());
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
@@ -333,18 +358,18 @@ public class AwardLoyaltyPointsBlock1Program {
   }
 
   /**
-   * Create an instance of AwardLoyaltyPointsBlock1Program given an JSON string
+   * Create an instance of ListExportJobs given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of AwardLoyaltyPointsBlock1Program
-   * @throws IOException if the JSON string is invalid with respect to AwardLoyaltyPointsBlock1Program
+   * @return An instance of ListExportJobs
+   * @throws IOException if the JSON string is invalid with respect to ListExportJobs
    */
-  public static AwardLoyaltyPointsBlock1Program fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, AwardLoyaltyPointsBlock1Program.class);
+  public static ListExportJobs fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, ListExportJobs.class);
   }
 
   /**
-   * Convert an instance of AwardLoyaltyPointsBlock1Program to an JSON string
+   * Convert an instance of ListExportJobs to an JSON string
    *
    * @return JSON string
    */

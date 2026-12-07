@@ -70,7 +70,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class SelectorStep extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(SelectorStep.class.getName());
 
@@ -387,6 +387,7 @@ public class SelectorStep extends AbstractOpenApiSchema {
         return super.getActualInstance();
     }
 
+
     /**
      * Get the actual instance of `FilterSelectorStep`. If the actual instance is not `FilterSelectorStep`,
      * the ClassCastException will be thrown.
@@ -481,6 +482,83 @@ public class SelectorStep extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("type");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("filter".equals(discriminatorValue)) {
+                    try {
+                        FilterSelectorStep.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'FilterSelectorStep'", e);
+                    }
+                }
+                if ("filterAndMapValues".equals(discriminatorValue)) {
+                    try {
+                        FilterAndMapValuesSelectorStep.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'FilterAndMapValuesSelectorStep'", e);
+                    }
+                }
+                if ("map".equals(discriminatorValue)) {
+                    try {
+                        MapSelectorStep.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'MapSelectorStep'", e);
+                    }
+                }
+                if ("reduce".equals(discriminatorValue)) {
+                    try {
+                        ReduceSelectorStep.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ReduceSelectorStep'", e);
+                    }
+                }
+                if ("reverse".equals(discriminatorValue)) {
+                    try {
+                        ReverseSelectorStep.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ReverseSelectorStep'", e);
+                    }
+                }
+                if ("select".equals(discriminatorValue)) {
+                    try {
+                        SelectSelectorStep.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'SelectSelectorStep'", e);
+                    }
+                }
+                if ("sort".equals(discriminatorValue)) {
+                    try {
+                        SortSelectorStep.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'SortSelectorStep'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with FilterSelectorStep
         try {
             FilterSelectorStep.validateJsonElement(jsonElement);

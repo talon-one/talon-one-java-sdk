@@ -51,7 +51,7 @@ import one.talon.JSON;
 /**
  * An error that ended a stream of outbound logs, such as a log entry that couldn&#39;t be read. It is the last entry and the response is incomplete.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class OutboundLogStreamErrorEntry {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
