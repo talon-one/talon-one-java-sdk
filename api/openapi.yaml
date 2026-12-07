@@ -20075,6 +20075,7 @@ components:
       - $ref: "#/components/schemas/EffectUnlockReward"
       - $ref: "#/components/schemas/EffectUseReward"
       - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      x-java-envelope-getters: true
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
