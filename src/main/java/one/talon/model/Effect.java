@@ -106,7 +106,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Effect extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(Effect.class.getName());
 
@@ -1554,6 +1554,2637 @@ public class Effect extends AbstractOpenApiSchema {
         return super.getActualInstance();
     }
 
+    // Envelope fields shared by every effect type, delegated to the actual instance.
+    // Returns null when there is no actual instance.
+
+    /**
+     * @return the `experimentId` of the actual instance, or null
+     */
+    public Long getExperimentId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getExperimentId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getExperimentId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getExperimentId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getExperimentId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getExperimentId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getExperimentId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getExperimentId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getExperimentId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getExperimentId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getExperimentId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getExperimentId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getExperimentId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getExperimentId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getExperimentId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getExperimentId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getExperimentId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getExperimentId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getExperimentId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getExperimentId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getExperimentId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getExperimentId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getExperimentId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getExperimentId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getExperimentId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getExperimentId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getExperimentId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getExperimentId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getExperimentId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getExperimentId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getExperimentId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getExperimentId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getExperimentId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getExperimentId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getExperimentId();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `campaignId` of the actual instance, or null
+     */
+    public Long getCampaignId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getCampaignId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getCampaignId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getCampaignId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getCampaignId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getCampaignId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getCampaignId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getCampaignId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getCampaignId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getCampaignId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getCampaignId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getCampaignId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getCampaignId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getCampaignId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getCampaignId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getCampaignId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getCampaignId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getCampaignId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getCampaignId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getCampaignId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getCampaignId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getCampaignId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getCampaignId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getCampaignId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getCampaignId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getCampaignId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getCampaignId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getCampaignId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getCampaignId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getCampaignId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getCampaignId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getCampaignId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getCampaignId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getCampaignId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getCampaignId();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `rulesetId` of the actual instance, or null
+     */
+    public Long getRulesetId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getRulesetId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getRulesetId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getRulesetId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getRulesetId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getRulesetId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getRulesetId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getRulesetId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getRulesetId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getRulesetId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getRulesetId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getRulesetId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getRulesetId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getRulesetId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getRulesetId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getRulesetId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getRulesetId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getRulesetId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getRulesetId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getRulesetId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getRulesetId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getRulesetId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getRulesetId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getRulesetId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getRulesetId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getRulesetId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getRulesetId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getRulesetId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getRulesetId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getRulesetId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getRulesetId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getRulesetId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getRulesetId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getRulesetId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getRulesetId();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `ruleIndex` of the actual instance, or null
+     */
+    public Long getRuleIndex() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getRuleIndex();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getRuleIndex();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `ruleName` of the actual instance, or null
+     */
+    public String getRuleName() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getRuleName();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getRuleName();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getRuleName();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getRuleName();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getRuleName();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getRuleName();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getRuleName();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getRuleName();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getRuleName();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getRuleName();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getRuleName();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getRuleName();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getRuleName();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getRuleName();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getRuleName();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getRuleName();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getRuleName();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getRuleName();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getRuleName();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getRuleName();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getRuleName();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getRuleName();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getRuleName();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getRuleName();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getRuleName();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getRuleName();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getRuleName();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getRuleName();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getRuleName();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getRuleName();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getRuleName();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getRuleName();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getRuleName();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getRuleName();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getRuleName();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getRuleName();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getRuleName();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getRuleName();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `effectType` of the actual instance, or null
+     */
+    public String getEffectType() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getEffectType().getValue();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getEffectType().getValue();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `triggeredByCoupon` of the actual instance, or null
+     */
+    public Long getTriggeredByCoupon() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getTriggeredByCoupon();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getTriggeredByCoupon();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `triggeredForCatalogItem` of the actual instance, or null
+     */
+    public Long getTriggeredForCatalogItem() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getTriggeredForCatalogItem();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getTriggeredForCatalogItem();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `conditionIndex` of the actual instance, or null
+     */
+    public Long getConditionIndex() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getConditionIndex();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getConditionIndex();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `evaluationGroupID` of the actual instance, or null
+     */
+    public Long getEvaluationGroupID() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getEvaluationGroupID();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getEvaluationGroupID();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `evaluationGroupMode` of the actual instance, or null
+     */
+    public String getEvaluationGroupMode() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getEvaluationGroupMode();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getEvaluationGroupMode();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `campaignRevisionId` of the actual instance, or null
+     */
+    public Long getCampaignRevisionId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getCampaignRevisionId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getCampaignRevisionId();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `campaignRevisionVersionId` of the actual instance, or null
+     */
+    public Long getCampaignRevisionVersionId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getCampaignRevisionVersionId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getCampaignRevisionVersionId();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `selectedPriceType` of the actual instance, or null
+     */
+    public String getSelectedPriceType() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getSelectedPriceType();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getSelectedPriceType();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `selectedPrice` of the actual instance, or null
+     */
+    public java.math.BigDecimal getSelectedPrice() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getSelectedPrice();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getSelectedPrice();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `adjustmentReferenceId` of the actual instance, or null
+     */
+    public java.util.UUID getAdjustmentReferenceId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getAdjustmentReferenceId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getAdjustmentReferenceId();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `rewardId` of the actual instance, or null
+     */
+    public Long getRewardId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getRewardId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getRewardId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getRewardId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getRewardId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getRewardId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getRewardId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getRewardId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getRewardId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getRewardId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getRewardId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getRewardId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getRewardId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getRewardId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getRewardId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getRewardId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getRewardId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getRewardId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getRewardId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getRewardId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getRewardId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getRewardId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getRewardId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getRewardId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getRewardId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getRewardId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getRewardId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getRewardId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getRewardId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getRewardId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getRewardId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getRewardId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getRewardId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getRewardId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getRewardId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getRewardId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getRewardId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getRewardId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getRewardId();
+        }
+        return null;
+    }
+
+    /**
+     * @return the `rewardIntegrationId` of the actual instance, or null
+     */
+    public String getRewardIntegrationId() {
+        Object instance = getActualInstance();
+        if (instance instanceof EffectAcceptCoupon) {
+            return ((EffectAcceptCoupon) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectAcceptReferral) {
+            return ((EffectAcceptReferral) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectAddFreeItem) {
+            return ((EffectAddFreeItem) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectAddLoyaltyPoints) {
+            return ((EffectAddLoyaltyPoints) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectAddNegativeLoyaltyPoints) {
+            return ((EffectAddNegativeLoyaltyPoints) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectAddToAudience) {
+            return ((EffectAddToAudience) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectAwardGiveaway) {
+            return ((EffectAwardGiveaway) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectBoostLoyaltyTier) {
+            return ((EffectBoostLoyaltyTier) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectCallApi) {
+            return ((EffectCallApi) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectChangeLoyaltyTierLevel) {
+            return ((EffectChangeLoyaltyTierLevel) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectCouponCreated) {
+            return ((EffectCouponCreated) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectCustomEffect) {
+            return ((EffectCustomEffect) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectDeductLoyaltyPoints) {
+            return ((EffectDeductLoyaltyPoints) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectError) {
+            return ((EffectError) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectExtendLoyaltyPointsExpiryDate) {
+            return ((EffectExtendLoyaltyPointsExpiryDate) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgress) {
+            return ((EffectIncreaseAchievementProgress) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectIncreaseAchievementProgressPerItem) {
+            return ((EffectIncreaseAchievementProgressPerItem) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectJoinLoyaltyProgram) {
+            return ((EffectJoinLoyaltyProgram) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectOffsetNegativeLoyaltyPoints) {
+            return ((EffectOffsetNegativeLoyaltyPoints) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRedeemReferral) {
+            return ((EffectRedeemReferral) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectReferralCreated) {
+            return ((EffectReferralCreated) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRejectCoupon) {
+            return ((EffectRejectCoupon) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRejectReferral) {
+            return ((EffectRejectReferral) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRemoveFromAudience) {
+            return ((EffectRemoveFromAudience) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectReserveCoupon) {
+            return ((EffectReserveCoupon) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackAddedLoyaltyPoints) {
+            return ((EffectRollbackAddedLoyaltyPoints) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackCoupon) {
+            return ((EffectRollbackCoupon) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackDeductedLoyaltyPoints) {
+            return ((EffectRollbackDeductedLoyaltyPoints) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackDiscount) {
+            return ((EffectRollbackDiscount) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgress) {
+            return ((EffectRollbackIncreasedAchievementProgress) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackIncreasedAchievementProgressPerItem) {
+            return ((EffectRollbackIncreasedAchievementProgressPerItem) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackReferral) {
+            return ((EffectRollbackReferral) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackTierBoost) {
+            return ((EffectRollbackTierBoost) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectRollbackUseReward) {
+            return ((EffectRollbackUseReward) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectSet) {
+            return ((EffectSet) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectSetDiscount) {
+            return ((EffectSetDiscount) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCost) {
+            return ((EffectSetDiscountPerAdditionalCost) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectSetDiscountPerAdditionalCostPerItem) {
+            return ((EffectSetDiscountPerAdditionalCostPerItem) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectSetDiscountPerItem) {
+            return ((EffectSetDiscountPerItem) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectSetLoyaltyPointsExpiryDate) {
+            return ((EffectSetLoyaltyPointsExpiryDate) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectShowBundleMetadata) {
+            return ((EffectShowBundleMetadata) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectShowNotification) {
+            return ((EffectShowNotification) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectStartAchievementProgress) {
+            return ((EffectStartAchievementProgress) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectUnlockReward) {
+            return ((EffectUnlockReward) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectUseReward) {
+            return ((EffectUseReward) instance).getRewardIntegrationId();
+        }
+        if (instance instanceof EffectWillAwardGiveaway) {
+            return ((EffectWillAwardGiveaway) instance).getRewardIntegrationId();
+        }
+        return null;
+    }
+
     /**
      * Get the actual instance of `EffectAcceptCoupon`. If the actual instance is not `EffectAcceptCoupon`,
      * the ClassCastException will be thrown.
@@ -2116,6 +4747,473 @@ public class Effect extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("effectType");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("acceptCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectAcceptCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAcceptCoupon'", e);
+                    }
+                }
+                if ("acceptReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectAcceptReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAcceptReferral'", e);
+                    }
+                }
+                if ("addFreeItem".equals(discriminatorValue)) {
+                    try {
+                        EffectAddFreeItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddFreeItem'", e);
+                    }
+                }
+                if ("addLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectAddLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddLoyaltyPoints'", e);
+                    }
+                }
+                if ("addNegativeLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectAddNegativeLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddNegativeLoyaltyPoints'", e);
+                    }
+                }
+                if ("addToAudience".equals(discriminatorValue)) {
+                    try {
+                        EffectAddToAudience.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddToAudience'", e);
+                    }
+                }
+                if ("awardGiveaway".equals(discriminatorValue)) {
+                    try {
+                        EffectAwardGiveaway.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAwardGiveaway'", e);
+                    }
+                }
+                if ("boostLoyaltyTier".equals(discriminatorValue)) {
+                    try {
+                        EffectBoostLoyaltyTier.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectBoostLoyaltyTier'", e);
+                    }
+                }
+                if ("callApi".equals(discriminatorValue)) {
+                    try {
+                        EffectCallApi.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectCallApi'", e);
+                    }
+                }
+                if ("changeLoyaltyTierLevel".equals(discriminatorValue)) {
+                    try {
+                        EffectChangeLoyaltyTierLevel.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectChangeLoyaltyTierLevel'", e);
+                    }
+                }
+                if ("couponCreated".equals(discriminatorValue)) {
+                    try {
+                        EffectCouponCreated.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectCouponCreated'", e);
+                    }
+                }
+                if ("customEffect".equals(discriminatorValue)) {
+                    try {
+                        EffectCustomEffect.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectCustomEffect'", e);
+                    }
+                }
+                if ("deductLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectDeductLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectDeductLoyaltyPoints'", e);
+                    }
+                }
+                if ("error".equals(discriminatorValue)) {
+                    try {
+                        EffectError.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectError'", e);
+                    }
+                }
+                if ("extendLoyaltyPointsExpiryDate".equals(discriminatorValue)) {
+                    try {
+                        EffectExtendLoyaltyPointsExpiryDate.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectExtendLoyaltyPointsExpiryDate'", e);
+                    }
+                }
+                if ("increaseAchievementProgress".equals(discriminatorValue)) {
+                    try {
+                        EffectIncreaseAchievementProgress.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectIncreaseAchievementProgress'", e);
+                    }
+                }
+                if ("increaseAchievementProgressPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectIncreaseAchievementProgressPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectIncreaseAchievementProgressPerItem'", e);
+                    }
+                }
+                if ("joinLoyaltyProgram".equals(discriminatorValue)) {
+                    try {
+                        EffectJoinLoyaltyProgram.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectJoinLoyaltyProgram'", e);
+                    }
+                }
+                if ("offsetNegativeLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectOffsetNegativeLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectOffsetNegativeLoyaltyPoints'", e);
+                    }
+                }
+                if ("redeemReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectRedeemReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRedeemReferral'", e);
+                    }
+                }
+                if ("referralCreated".equals(discriminatorValue)) {
+                    try {
+                        EffectReferralCreated.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectReferralCreated'", e);
+                    }
+                }
+                if ("rejectCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectRejectCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRejectCoupon'", e);
+                    }
+                }
+                if ("rejectReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectRejectReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRejectReferral'", e);
+                    }
+                }
+                if ("removeFromAudience".equals(discriminatorValue)) {
+                    try {
+                        EffectRemoveFromAudience.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRemoveFromAudience'", e);
+                    }
+                }
+                if ("reserveCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectReserveCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectReserveCoupon'", e);
+                    }
+                }
+                if ("rollbackAddedLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackAddedLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackAddedLoyaltyPoints'", e);
+                    }
+                }
+                if ("rollbackCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackCoupon'", e);
+                    }
+                }
+                if ("rollbackDeductedLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackDeductedLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackDeductedLoyaltyPoints'", e);
+                    }
+                }
+                if ("rollbackDiscount".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackDiscount.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackDiscount'", e);
+                    }
+                }
+                if ("rollbackIncreasedAchievementProgress".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackIncreasedAchievementProgress.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackIncreasedAchievementProgress'", e);
+                    }
+                }
+                if ("rollbackIncreasedAchievementProgressPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackIncreasedAchievementProgressPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackIncreasedAchievementProgressPerItem'", e);
+                    }
+                }
+                if ("rollbackReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackReferral'", e);
+                    }
+                }
+                if ("rollbackTierBoost".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackTierBoost.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackTierBoost'", e);
+                    }
+                }
+                if ("rollbackUseReward".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackUseReward.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackUseReward'", e);
+                    }
+                }
+                if ("set".equals(discriminatorValue)) {
+                    try {
+                        EffectSet.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSet'", e);
+                    }
+                }
+                if ("setDiscount".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscount.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscount'", e);
+                    }
+                }
+                if ("setDiscountPerAdditionalCost".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscountPerAdditionalCost.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscountPerAdditionalCost'", e);
+                    }
+                }
+                if ("setDiscountPerAdditionalCostPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscountPerAdditionalCostPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscountPerAdditionalCostPerItem'", e);
+                    }
+                }
+                if ("setDiscountPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscountPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscountPerItem'", e);
+                    }
+                }
+                if ("setLoyaltyPointsExpiryDate".equals(discriminatorValue)) {
+                    try {
+                        EffectSetLoyaltyPointsExpiryDate.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetLoyaltyPointsExpiryDate'", e);
+                    }
+                }
+                if ("showBundleMetadata".equals(discriminatorValue)) {
+                    try {
+                        EffectShowBundleMetadata.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectShowBundleMetadata'", e);
+                    }
+                }
+                if ("showNotification".equals(discriminatorValue)) {
+                    try {
+                        EffectShowNotification.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectShowNotification'", e);
+                    }
+                }
+                if ("startAchievementProgress".equals(discriminatorValue)) {
+                    try {
+                        EffectStartAchievementProgress.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectStartAchievementProgress'", e);
+                    }
+                }
+                if ("unlockReward".equals(discriminatorValue)) {
+                    try {
+                        EffectUnlockReward.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectUnlockReward'", e);
+                    }
+                }
+                if ("useReward".equals(discriminatorValue)) {
+                    try {
+                        EffectUseReward.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectUseReward'", e);
+                    }
+                }
+                if ("willAwardGiveaway".equals(discriminatorValue)) {
+                    try {
+                        EffectWillAwardGiveaway.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectWillAwardGiveaway'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with EffectAcceptCoupon
         try {
             EffectAcceptCoupon.validateJsonElement(jsonElement);

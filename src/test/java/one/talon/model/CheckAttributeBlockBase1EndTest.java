@@ -19,46 +19,41 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import one.talon.model.MaskedTime;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for UpdateLoyaltyProgramMembershipBlock1Program
+ * Model tests for CheckAttributeBlockBase1End
  */
-public class UpdateLoyaltyProgramMembershipBlock1ProgramTest {
-    private final UpdateLoyaltyProgramMembershipBlock1Program model = new UpdateLoyaltyProgramMembershipBlock1Program();
+public class CheckAttributeBlockBase1EndTest {
+    private final CheckAttributeBlockBase1End model = new CheckAttributeBlockBase1End();
 
     /**
-     * Model tests for UpdateLoyaltyProgramMembershipBlock1Program
+     * Model tests for CheckAttributeBlockBase1End
      */
     @Test
-    public void testUpdateLoyaltyProgramMembershipBlock1Program() {
-        // TODO: test UpdateLoyaltyProgramMembershipBlock1Program
+    public void testCheckAttributeBlockBase1End() {
+        // TODO: test CheckAttributeBlockBase1End
     }
 
     /**
-     * Test the property 'id'
+     * Test the property 'time'
      */
     @Test
-    public void idTest() {
-        // TODO: test id
+    public void timeTest() {
+        // TODO: test time
     }
 
     /**
-     * Test the property 'name'
+     * Test the property 'components'
      */
     @Test
-    public void nameTest() {
-        // TODO: test name
-    }
-
-    /**
-     * Test the property 'title'
-     */
-    @Test
-    public void titleTest() {
-        // TODO: test title
+    public void componentsTest() {
+        // TODO: test components
     }
 
 }

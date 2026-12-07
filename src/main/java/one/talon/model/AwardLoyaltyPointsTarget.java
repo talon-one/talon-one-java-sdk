@@ -62,7 +62,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class AwardLoyaltyPointsTarget extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(AwardLoyaltyPointsTarget.class.getName());
 
@@ -321,6 +321,7 @@ public class AwardLoyaltyPointsTarget extends AbstractOpenApiSchema {
         return super.getActualInstance();
     }
 
+
     /**
      * Get the actual instance of `AwardLoyaltyPointsCartTarget`. If the actual instance is not `AwardLoyaltyPointsCartTarget`,
      * the ClassCastException will be thrown.
@@ -391,6 +392,63 @@ public class AwardLoyaltyPointsTarget extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("type");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("allItems".equals(discriminatorValue)) {
+                    try {
+                        AwardLoyaltyPointsAllItemsTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardLoyaltyPointsAllItemsTarget'", e);
+                    }
+                }
+                if ("bundle".equals(discriminatorValue)) {
+                    try {
+                        AwardLoyaltyPointsBundleTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardLoyaltyPointsBundleTarget'", e);
+                    }
+                }
+                if ("cart".equals(discriminatorValue)) {
+                    try {
+                        AwardLoyaltyPointsCartTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardLoyaltyPointsCartTarget'", e);
+                    }
+                }
+                if ("globalFilter".equals(discriminatorValue)) {
+                    try {
+                        AwardLoyaltyPointsGlobalFilterTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardLoyaltyPointsGlobalFilterTarget'", e);
+                    }
+                }
+                if ("selector".equals(discriminatorValue)) {
+                    try {
+                        AwardLoyaltyPointsSelectorTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardLoyaltyPointsSelectorTarget'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with AwardLoyaltyPointsCartTarget
         try {
             AwardLoyaltyPointsCartTarget.validateJsonElement(jsonElement);

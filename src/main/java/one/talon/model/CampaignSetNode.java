@@ -61,7 +61,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CampaignSetNode extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(CampaignSetNode.class.getName());
 
@@ -233,6 +233,7 @@ public class CampaignSetNode extends AbstractOpenApiSchema {
         return super.getActualInstance();
     }
 
+
     /**
      * Get the actual instance of `CampaignSetBranchNode`. If the actual instance is not `CampaignSetBranchNode`,
      * the ClassCastException will be thrown.
@@ -267,6 +268,33 @@ public class CampaignSetNode extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("type");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("CAMPAIGN".equals(discriminatorValue)) {
+                    try {
+                        CampaignSetLeafNode.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'CampaignSetLeafNode'", e);
+                    }
+                }
+                if ("SET".equals(discriminatorValue)) {
+                    try {
+                        CampaignSetBranchNode.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'CampaignSetBranchNode'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with CampaignSetBranchNode
         try {
             CampaignSetBranchNode.validateJsonElement(jsonElement);

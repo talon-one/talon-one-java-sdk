@@ -51,7 +51,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CreateCouponBlock1CampaignId extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(CreateCouponBlock1CampaignId.class.getName());
 
@@ -204,6 +204,7 @@ public class CreateCouponBlock1CampaignId extends AbstractOpenApiSchema {
     public Object getActualInstance() {
         return super.getActualInstance();
     }
+
 
     /**
      * Get the actual instance of `BigDecimal`. If the actual instance is not `BigDecimal`,

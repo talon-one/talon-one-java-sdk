@@ -50,7 +50,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class SelectSelectorStepFrom extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(SelectSelectorStepFrom.class.getName());
 
@@ -203,6 +203,7 @@ public class SelectSelectorStepFrom extends AbstractOpenApiSchema {
     public Object getActualInstance() {
         return super.getActualInstance();
     }
+
 
     /**
      * Get the actual instance of `String`. If the actual instance is not `String`,

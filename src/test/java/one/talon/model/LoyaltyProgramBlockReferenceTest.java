@@ -24,17 +24,17 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for RedeemLoyaltyPointsBlock1Program
+ * Model tests for LoyaltyProgramBlockReference
  */
-public class RedeemLoyaltyPointsBlock1ProgramTest {
-    private final RedeemLoyaltyPointsBlock1Program model = new RedeemLoyaltyPointsBlock1Program();
+public class LoyaltyProgramBlockReferenceTest {
+    private final LoyaltyProgramBlockReference model = new LoyaltyProgramBlockReference();
 
     /**
-     * Model tests for RedeemLoyaltyPointsBlock1Program
+     * Model tests for LoyaltyProgramBlockReference
      */
     @Test
-    public void testRedeemLoyaltyPointsBlock1Program() {
-        // TODO: test RedeemLoyaltyPointsBlock1Program
+    public void testLoyaltyProgramBlockReference() {
+        // TODO: test LoyaltyProgramBlockReference
     }
 
     /**

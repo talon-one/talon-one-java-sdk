@@ -49,7 +49,7 @@ import one.talon.JSON;
 /**
  * The count of times the reward has been unlocked in the current period, and how many times it can still be unlocked. It is shown when the budget scope is &#x60;perReward&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class RewardBudgetLimitCounter {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();

@@ -90,6 +90,14 @@ public class AwardDiscountBlockTest {
     }
 
     /**
+     * Test the property 'scope'
+     */
+    @Test
+    public void scopeTest() {
+        // TODO: test scope
+    }
+
+    /**
      * Test the property 'target'
      */
     @Test

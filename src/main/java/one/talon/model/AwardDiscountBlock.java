@@ -53,7 +53,7 @@ import one.talon.JSON;
 /**
  * AwardDiscountBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class AwardDiscountBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -87,6 +87,65 @@ public class AwardDiscountBlock {
   @SerializedName(SERIALIZED_NAME_PARTIAL)
   @javax.annotation.Nonnull
   private Boolean partial;
+
+  /**
+   * The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target.
+   */
+  @JsonAdapter(ScopeEnum.Adapter.class)
+  public enum ScopeEnum {
+    ITEM("item"),
+    
+    CART("cart"),
+    
+    ADDITIONAL_COST("additionalCost");
+
+    private String value;
+
+    ScopeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ScopeEnum fromValue(String value) {
+      for (ScopeEnum b : ScopeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ScopeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ScopeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ScopeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ScopeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ScopeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SCOPE = "scope";
+  @SerializedName(SERIALIZED_NAME_SCOPE)
+  @javax.annotation.Nullable
+  private ScopeEnum scope;
 
   public static final String SERIALIZED_NAME_TARGET = "target";
   @SerializedName(SERIALIZED_NAME_TARGET)
@@ -218,6 +277,27 @@ public class AwardDiscountBlock {
   }
 
 
+  public AwardDiscountBlock scope(@javax.annotation.Nullable ScopeEnum scope) {
+    this.scope = scope;
+    this.markPropertyAsSet(SERIALIZED_NAME_SCOPE);
+    return this;
+  }
+
+  /**
+   * The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target.
+   * @return scope
+   */
+  @javax.annotation.Nullable
+  public ScopeEnum getScope() {
+    return scope;
+  }
+
+  public void setScope(@javax.annotation.Nullable ScopeEnum scope) {
+    this.scope = scope;
+    this.markPropertyAsSet(SERIALIZED_NAME_SCOPE);
+  }
+
+
   public AwardDiscountBlock target(@javax.annotation.Nonnull AwardDiscountTarget target) {
     this.target = target;
     this.markPropertyAsSet(SERIALIZED_NAME_TARGET);
@@ -335,6 +415,7 @@ public class AwardDiscountBlock {
         Objects.equals(this.name, awardDiscountBlock.name) &&
         Objects.equals(this.value, awardDiscountBlock.value) &&
         Objects.equals(this.partial, awardDiscountBlock.partial) &&
+        Objects.equals(this.scope, awardDiscountBlock.scope) &&
         Objects.equals(this.target, awardDiscountBlock.target) &&
         Objects.equals(this.excludedFromPriceHistory, awardDiscountBlock.excludedFromPriceHistory)&&
         Objects.equals(this.additionalProperties, awardDiscountBlock.additionalProperties);
@@ -342,7 +423,7 @@ public class AwardDiscountBlock {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, tags, name, value, partial, target, excludedFromPriceHistory, additionalProperties);
+    return Objects.hash(id, type, tags, name, value, partial, scope, target, excludedFromPriceHistory, additionalProperties);
   }
 
   @Override
@@ -355,6 +436,7 @@ public class AwardDiscountBlock {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    partial: ").append(toIndentedString(partial)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    target: ").append(toIndentedString(target)).append("\n");
     sb.append("    excludedFromPriceHistory: ").append(toIndentedString(excludedFromPriceHistory)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -376,7 +458,7 @@ public class AwardDiscountBlock {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "type", "tags", "name", "value", "partial", "target", "excludedFromPriceHistory"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "type", "tags", "name", "value", "partial", "scope", "target", "excludedFromPriceHistory"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "name", "value", "partial", "target"));
@@ -417,6 +499,13 @@ public class AwardDiscountBlock {
       }
       // validate the required field `value`
       AwardDiscountBlock1Value.validateJsonElement(jsonObj.get("value"));
+      if ((jsonObj.get("scope") != null && !jsonObj.get("scope").isJsonNull()) && !jsonObj.get("scope").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scope").toString()));
+      }
+      // validate the optional field `scope`
+      if (jsonObj.get("scope") != null && !jsonObj.get("scope").isJsonNull()) {
+        ScopeEnum.validateJsonElement(jsonObj.get("scope"));
+      }
       // validate the required field `target`
       AwardDiscountTarget.validateJsonElement(jsonObj.get("target"));
   }
