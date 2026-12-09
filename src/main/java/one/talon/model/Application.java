@@ -56,7 +56,7 @@ import one.talon.JSON;
 /**
  * Application
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Application {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -253,6 +253,11 @@ public class Application {
   @SerializedName(SERIALIZED_NAME_ENABLE_PARTIAL_DISCOUNTS)
   @javax.annotation.Nullable
   private Boolean enablePartialDiscounts;
+
+  public static final String SERIALIZED_NAME_ENABLE_PARTIAL_DISCOUNTS_FOR_CASCADING_DISCOUNTS = "enablePartialDiscountsForCascadingDiscounts";
+  @SerializedName(SERIALIZED_NAME_ENABLE_PARTIAL_DISCOUNTS_FOR_CASCADING_DISCOUNTS)
+  @javax.annotation.Nullable
+  private Boolean enablePartialDiscountsForCascadingDiscounts;
 
   /**
    * The default scope to apply &#x60;setDiscountPerItem&#x60; effects on if no scope was provided with the effect. 
@@ -707,6 +712,27 @@ public class Application {
   }
 
 
+  public Application enablePartialDiscountsForCascadingDiscounts(@javax.annotation.Nullable Boolean enablePartialDiscountsForCascadingDiscounts) {
+    this.enablePartialDiscountsForCascadingDiscounts = enablePartialDiscountsForCascadingDiscounts;
+    this.markPropertyAsSet(SERIALIZED_NAME_ENABLE_PARTIAL_DISCOUNTS_FOR_CASCADING_DISCOUNTS);
+    return this;
+  }
+
+  /**
+   * Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;. 
+   * @return enablePartialDiscountsForCascadingDiscounts
+   */
+  @javax.annotation.Nullable
+  public Boolean getEnablePartialDiscountsForCascadingDiscounts() {
+    return enablePartialDiscountsForCascadingDiscounts;
+  }
+
+  public void setEnablePartialDiscountsForCascadingDiscounts(@javax.annotation.Nullable Boolean enablePartialDiscountsForCascadingDiscounts) {
+    this.enablePartialDiscountsForCascadingDiscounts = enablePartialDiscountsForCascadingDiscounts;
+    this.markPropertyAsSet(SERIALIZED_NAME_ENABLE_PARTIAL_DISCOUNTS_FOR_CASCADING_DISCOUNTS);
+  }
+
+
   public Application defaultDiscountAdditionalCostPerItemScope(@javax.annotation.Nullable DefaultDiscountAdditionalCostPerItemScopeEnum defaultDiscountAdditionalCostPerItemScope) {
     this.defaultDiscountAdditionalCostPerItemScope = defaultDiscountAdditionalCostPerItemScope;
     this.markPropertyAsSet(SERIALIZED_NAME_DEFAULT_DISCOUNT_ADDITIONAL_COST_PER_ITEM_SCOPE);
@@ -928,6 +954,7 @@ public class Application {
         Objects.equals(this.attributesSettings, application.attributesSettings) &&
         Objects.equals(this.sandbox, application.sandbox) &&
         Objects.equals(this.enablePartialDiscounts, application.enablePartialDiscounts) &&
+        Objects.equals(this.enablePartialDiscountsForCascadingDiscounts, application.enablePartialDiscountsForCascadingDiscounts) &&
         Objects.equals(this.defaultDiscountAdditionalCostPerItemScope, application.defaultDiscountAdditionalCostPerItemScope) &&
         Objects.equals(this.defaultEvaluationGroupId, application.defaultEvaluationGroupId) &&
         Objects.equals(this.defaultCartItemFilterId, application.defaultCartItemFilterId) &&
@@ -939,7 +966,7 @@ public class Application {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, created, modified, accountId, name, description, timezone, currency, caseSensitivity, attributes, limits, defaultDiscountScope, enableCascadingDiscounts, enableFlattenedCartItems, attributesSettings, sandbox, enablePartialDiscounts, defaultDiscountAdditionalCostPerItemScope, defaultEvaluationGroupId, defaultCartItemFilterId, enableCampaignStateManagement, bestPriorPriceSettings, loyaltyPrograms, additionalProperties);
+    return Objects.hash(id, created, modified, accountId, name, description, timezone, currency, caseSensitivity, attributes, limits, defaultDiscountScope, enableCascadingDiscounts, enableFlattenedCartItems, attributesSettings, sandbox, enablePartialDiscounts, enablePartialDiscountsForCascadingDiscounts, defaultDiscountAdditionalCostPerItemScope, defaultEvaluationGroupId, defaultCartItemFilterId, enableCampaignStateManagement, bestPriorPriceSettings, loyaltyPrograms, additionalProperties);
   }
 
   @Override
@@ -963,6 +990,7 @@ public class Application {
     sb.append("    attributesSettings: ").append(toIndentedString(attributesSettings)).append("\n");
     sb.append("    sandbox: ").append(toIndentedString(sandbox)).append("\n");
     sb.append("    enablePartialDiscounts: ").append(toIndentedString(enablePartialDiscounts)).append("\n");
+    sb.append("    enablePartialDiscountsForCascadingDiscounts: ").append(toIndentedString(enablePartialDiscountsForCascadingDiscounts)).append("\n");
     sb.append("    defaultDiscountAdditionalCostPerItemScope: ").append(toIndentedString(defaultDiscountAdditionalCostPerItemScope)).append("\n");
     sb.append("    defaultEvaluationGroupId: ").append(toIndentedString(defaultEvaluationGroupId)).append("\n");
     sb.append("    defaultCartItemFilterId: ").append(toIndentedString(defaultCartItemFilterId)).append("\n");
@@ -988,7 +1016,7 @@ public class Application {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "created", "modified", "accountId", "name", "description", "timezone", "currency", "caseSensitivity", "attributes", "limits", "defaultDiscountScope", "enableCascadingDiscounts", "enableFlattenedCartItems", "attributesSettings", "sandbox", "enablePartialDiscounts", "defaultDiscountAdditionalCostPerItemScope", "defaultEvaluationGroupId", "defaultCartItemFilterId", "enableCampaignStateManagement", "bestPriorPriceSettings", "loyaltyPrograms"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "created", "modified", "accountId", "name", "description", "timezone", "currency", "caseSensitivity", "attributes", "limits", "defaultDiscountScope", "enableCascadingDiscounts", "enableFlattenedCartItems", "attributesSettings", "sandbox", "enablePartialDiscounts", "enablePartialDiscountsForCascadingDiscounts", "defaultDiscountAdditionalCostPerItemScope", "defaultEvaluationGroupId", "defaultCartItemFilterId", "enableCampaignStateManagement", "bestPriorPriceSettings", "loyaltyPrograms"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "created", "modified", "accountId", "name", "timezone", "currency", "loyaltyPrograms"));

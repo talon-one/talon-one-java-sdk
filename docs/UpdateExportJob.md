@@ -14,7 +14,6 @@
 |**timezone** | **String** | A string containing an IANA timezone descriptor. |  [optional] |
 |**enabled** | **Boolean** | Whether the export job is enabled. |  [optional] |
 |**allowConcurrentRuns** | **Boolean** | Whether to allow concurrent runs of the job. |  [optional] |
-|**overrideFilename** | **String** | Filename that replaces the generated export filename, without extension. |  [optional] |
 
 
 

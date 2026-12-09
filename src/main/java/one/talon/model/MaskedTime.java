@@ -20,7 +20,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,83 +49,75 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * The loyalty program whose ledger balance is checked.
+ * A time and the parts of it to compare. Use it as the &#x60;value&#x60; of &#x60;equals&#x60; or &#x60;not(equals)&#x60;, as list items with the same components for &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;, or as both bounds of &#x60;within&#x60; or &#x60;not(within)&#x60;. For a day-of-week check, use it as the &#x60;attribute&#x60; of &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
-public class CheckLoyaltyBalanceBlock1Program {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+public class MaskedTime {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
 
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
+  public static final String SERIALIZED_NAME_TIME = "time";
+  @SerializedName(SERIALIZED_NAME_TIME)
+  @javax.annotation.Nullable
+  private Object time = null;
+
+  public static final String SERIALIZED_NAME_COMPONENTS = "components";
+  @SerializedName(SERIALIZED_NAME_COMPONENTS)
   @javax.annotation.Nonnull
-  private Long id;
+  private List<String> components = new ArrayList<>();
 
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  @javax.annotation.Nullable
-  private String name;
-
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  @javax.annotation.Nullable
-  private String title;
-
-  public CheckLoyaltyBalanceBlock1Program() {
+  public MaskedTime() {
   }
 
-  public CheckLoyaltyBalanceBlock1Program(
-     String name, 
-     String title
-  ) {
-    this();
-    this.name = name;
-    this.markPropertyAsSet(SERIALIZED_NAME_NAME);
-    this.title = title;
-    this.markPropertyAsSet(SERIALIZED_NAME_TITLE);
-  }
-
-  public CheckLoyaltyBalanceBlock1Program id(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+  public MaskedTime time(@javax.annotation.Nullable Object time) {
+    this.time = time;
+    this.markPropertyAsSet(SERIALIZED_NAME_TIME);
     return this;
   }
 
   /**
-   * The ID of the loyalty program.
-   * @return id
+   * The time to compare.
+   * @return time
+   */
+  @javax.annotation.Nullable
+  public Object getTime() {
+    return time;
+  }
+
+  public void setTime(@javax.annotation.Nullable Object time) {
+    this.time = time;
+    this.markPropertyAsSet(SERIALIZED_NAME_TIME);
+  }
+
+
+  public MaskedTime components(@javax.annotation.Nonnull List<String> components) {
+    this.components = components;
+    this.markPropertyAsSet(SERIALIZED_NAME_COMPONENTS);
+    return this;
+  }
+
+  public MaskedTime addComponentsItem(String componentsItem) {
+    if (this.components == null) {
+      this.components = new ArrayList<>();
+    }
+    this.components.add(componentsItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_COMPONENTS);
+    return this;
+  }
+
+  /**
+   * The parts of &#x60;time&#x60; to compare: &#x60;year&#x60;, &#x60;month&#x60;, &#x60;day&#x60;, &#x60;hour&#x60; or &#x60;minute&#x60;. &#x60;equals&#x60; and &#x60;not(equals)&#x60; also accept &#x60;second&#x60; unless &#x60;timezoneInsensitive&#x60; is &#x60;true&#x60;. A day-of-week &#x60;attribute&#x60; uses &#x60;dayOfWeek&#x60;.
+   * @return components
    */
   @javax.annotation.Nonnull
-  public Long getId() {
-    return id;
+  public List<String> getComponents() {
+    return components;
   }
 
-  public void setId(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+  public void setComponents(@javax.annotation.Nonnull List<String> components) {
+    this.components = components;
+    this.markPropertyAsSet(SERIALIZED_NAME_COMPONENTS);
   }
-
-
-  /**
-   * The internal name of the loyalty program.
-   * @return name
-   */
-  @javax.annotation.Nullable
-  public String getName() {
-    return name;
-  }
-
-
-
-  /**
-   * The display name of the loyalty program.
-   * @return title
-   */
-  @javax.annotation.Nullable
-  public String getTitle() {
-    return title;
-  }
-
 
   /**
    * A container for additional, undeclared properties.
@@ -138,9 +132,9 @@ public class CheckLoyaltyBalanceBlock1Program {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the CheckLoyaltyBalanceBlock1Program instance itself
+   * @return the MaskedTime instance itself
    */
-  public CheckLoyaltyBalanceBlock1Program putAdditionalProperty(String key, Object value) {
+  public MaskedTime putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -194,25 +188,23 @@ public class CheckLoyaltyBalanceBlock1Program {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    CheckLoyaltyBalanceBlock1Program checkLoyaltyBalanceBlock1Program = (CheckLoyaltyBalanceBlock1Program) o;
-    return Objects.equals(this.id, checkLoyaltyBalanceBlock1Program.id) &&
-        Objects.equals(this.name, checkLoyaltyBalanceBlock1Program.name) &&
-        Objects.equals(this.title, checkLoyaltyBalanceBlock1Program.title)&&
-        Objects.equals(this.additionalProperties, checkLoyaltyBalanceBlock1Program.additionalProperties);
+    MaskedTime maskedTime = (MaskedTime) o;
+    return Objects.equals(this.time, maskedTime.time) &&
+        Objects.equals(this.components, maskedTime.components)&&
+        Objects.equals(this.additionalProperties, maskedTime.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, title, additionalProperties);
+    return Objects.hash(time, components, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class CheckLoyaltyBalanceBlock1Program {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("class MaskedTime {\n");
+    sb.append("    time: ").append(toIndentedString(time)).append("\n");
+    sb.append("    components: ").append(toIndentedString(components)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -232,37 +224,37 @@ public class CheckLoyaltyBalanceBlock1Program {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("time", "components"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("time", "components"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to CheckLoyaltyBalanceBlock1Program
+   * @throws IOException if the JSON Element is invalid with respect to MaskedTime
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!CheckLoyaltyBalanceBlock1Program.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in CheckLoyaltyBalanceBlock1Program is not found in the empty JSON string", CheckLoyaltyBalanceBlock1Program.openapiRequiredFields.toString()));
+        if (!MaskedTime.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in MaskedTime is not found in the empty JSON string", MaskedTime.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : CheckLoyaltyBalanceBlock1Program.openapiRequiredFields) {
+      for (String requiredField : MaskedTime.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
-      }
-      if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) && !jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+      // ensure the required json array is present
+      if (jsonObj.get("components") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("components").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `components` to be an array in the JSON string but got `%s`", jsonObj.get("components").toString()));
       }
   }
 
@@ -270,16 +262,16 @@ public class CheckLoyaltyBalanceBlock1Program {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CheckLoyaltyBalanceBlock1Program.class.isAssignableFrom(type.getRawType())) {
+       if (!MaskedTime.class.isAssignableFrom(type.getRawType())) {
          return null; // let other model factories handle this type
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<CheckLoyaltyBalanceBlock1Program> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(CheckLoyaltyBalanceBlock1Program.class));
+       final TypeAdapter<MaskedTime> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(MaskedTime.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<CheckLoyaltyBalanceBlock1Program>() {
+       return (TypeAdapter<T>) new TypeAdapter<MaskedTime>() {
            @Override
-           public void write(JsonWriter out, CheckLoyaltyBalanceBlock1Program value) throws IOException {
+           public void write(JsonWriter out, MaskedTime value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              value.removeUnsetNullFields(obj);
              obj.remove("additionalProperties");
@@ -300,12 +292,12 @@ public class CheckLoyaltyBalanceBlock1Program {
            }
 
            @Override
-           public CheckLoyaltyBalanceBlock1Program read(JsonReader in) throws IOException {
+           public MaskedTime read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             CheckLoyaltyBalanceBlock1Program instance = thisAdapter.fromJsonTree(jsonObj);
+             MaskedTime instance = thisAdapter.fromJsonTree(jsonObj);
              instance.markPropertiesAsSet(jsonObj.keySet());
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
@@ -333,18 +325,18 @@ public class CheckLoyaltyBalanceBlock1Program {
   }
 
   /**
-   * Create an instance of CheckLoyaltyBalanceBlock1Program given an JSON string
+   * Create an instance of MaskedTime given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of CheckLoyaltyBalanceBlock1Program
-   * @throws IOException if the JSON string is invalid with respect to CheckLoyaltyBalanceBlock1Program
+   * @return An instance of MaskedTime
+   * @throws IOException if the JSON string is invalid with respect to MaskedTime
    */
-  public static CheckLoyaltyBalanceBlock1Program fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, CheckLoyaltyBalanceBlock1Program.class);
+  public static MaskedTime fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, MaskedTime.class);
   }
 
   /**
-   * Convert an instance of CheckLoyaltyBalanceBlock1Program to an JSON string
+   * Convert an instance of MaskedTime to an JSON string
    *
    * @return JSON string
    */

@@ -19,22 +19,25 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import one.talon.model.Block;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for AwardLoyaltyPointsBlock1Program
+ * Model tests for CheckEventBlockBase
  */
-public class AwardLoyaltyPointsBlock1ProgramTest {
-    private final AwardLoyaltyPointsBlock1Program model = new AwardLoyaltyPointsBlock1Program();
+public class CheckEventBlockBaseTest {
+    private final CheckEventBlockBase model = new CheckEventBlockBase();
 
     /**
-     * Model tests for AwardLoyaltyPointsBlock1Program
+     * Model tests for CheckEventBlockBase
      */
     @Test
-    public void testAwardLoyaltyPointsBlock1Program() {
-        // TODO: test AwardLoyaltyPointsBlock1Program
+    public void testCheckEventBlockBase() {
+        // TODO: test CheckEventBlockBase
     }
 
     /**
@@ -46,19 +49,51 @@ public class AwardLoyaltyPointsBlock1ProgramTest {
     }
 
     /**
-     * Test the property 'name'
+     * Test the property 'type'
      */
     @Test
-    public void nameTest() {
-        // TODO: test name
+    public void typeTest() {
+        // TODO: test type
     }
 
     /**
-     * Test the property 'title'
+     * Test the property 'tags'
      */
     @Test
-    public void titleTest() {
-        // TODO: test title
+    public void tagsTest() {
+        // TODO: test tags
+    }
+
+    /**
+     * Test the property 'operator'
+     */
+    @Test
+    public void operatorTest() {
+        // TODO: test operator
+    }
+
+    /**
+     * Test the property 'eventType'
+     */
+    @Test
+    public void eventTypeTest() {
+        // TODO: test eventType
+    }
+
+    /**
+     * Test the property 'matchers'
+     */
+    @Test
+    public void matchersTest() {
+        // TODO: test matchers
+    }
+
+    /**
+     * Test the property 'onFailure'
+     */
+    @Test
+    public void onFailureTest() {
+        // TODO: test onFailure
     }
 
 }

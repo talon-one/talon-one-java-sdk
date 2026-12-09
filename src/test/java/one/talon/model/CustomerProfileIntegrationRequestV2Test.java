@@ -75,6 +75,14 @@ public class CustomerProfileIntegrationRequestV2Test {
     }
 
     /**
+     * Test the property 'loyaltyCards'
+     */
+    @Test
+    public void loyaltyCardsTest() {
+        // TODO: test loyaltyCards
+    }
+
+    /**
      * Test the property 'rewardIntegrationIds'
      */
     @Test

@@ -25,6 +25,8 @@ import java.util.Arrays;
 import java.util.List;
 import one.talon.model.BetweenCheckAttributeBlock;
 import one.talon.model.Block;
+import one.talon.model.CheckAttributeBlockBase1End;
+import one.talon.model.CheckAttributeBlockBase1Start;
 import one.talon.model.ListCheckAttributeBlock;
 import one.talon.model.ListWithCountCheckAttributeBlock;
 import one.talon.model.LocationCheckAttributeBlock;
@@ -68,7 +70,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CheckAttributeBlock extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(CheckAttributeBlock.class.getName());
 
@@ -583,6 +585,343 @@ public class CheckAttributeBlock extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("operator");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("after".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("before".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("between".equals(discriminatorValue)) {
+                    try {
+                        BetweenCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'BetweenCheckAttributeBlock'", e);
+                    }
+                }
+                if ("contains".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("containsAllOf".equals(discriminatorValue)) {
+                    try {
+                        ListCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ListCheckAttributeBlock'", e);
+                    }
+                }
+                if ("containsAtLeast".equals(discriminatorValue)) {
+                    try {
+                        ListWithCountCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ListWithCountCheckAttributeBlock'", e);
+                    }
+                }
+                if ("containsExactly".equals(discriminatorValue)) {
+                    try {
+                        ListWithCountCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ListWithCountCheckAttributeBlock'", e);
+                    }
+                }
+                if ("containsNoneOf".equals(discriminatorValue)) {
+                    try {
+                        ListCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ListCheckAttributeBlock'", e);
+                    }
+                }
+                if ("containsOneOf".equals(discriminatorValue)) {
+                    try {
+                        ListCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ListCheckAttributeBlock'", e);
+                    }
+                }
+                if ("empty".equals(discriminatorValue)) {
+                    try {
+                        UnaryCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'UnaryCheckAttributeBlock'", e);
+                    }
+                }
+                if ("endsWith".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("equals".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("exists".equals(discriminatorValue)) {
+                    try {
+                        UnaryCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'UnaryCheckAttributeBlock'", e);
+                    }
+                }
+                if ("greaterThan".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("greaterThanOrEqual".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("in".equals(discriminatorValue)) {
+                    try {
+                        LocationCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'LocationCheckAttributeBlock'", e);
+                    }
+                }
+                if ("inCollection".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("isFalse".equals(discriminatorValue)) {
+                    try {
+                        UnaryCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'UnaryCheckAttributeBlock'", e);
+                    }
+                }
+                if ("isTrue".equals(discriminatorValue)) {
+                    try {
+                        UnaryCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'UnaryCheckAttributeBlock'", e);
+                    }
+                }
+                if ("lessThan".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("lessThanOrEqual".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("matchesRegexp".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(contains)".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(empty)".equals(discriminatorValue)) {
+                    try {
+                        UnaryCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'UnaryCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(equals)".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(exists)".equals(discriminatorValue)) {
+                    try {
+                        UnaryCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'UnaryCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(in)".equals(discriminatorValue)) {
+                    try {
+                        LocationCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'LocationCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(inCollection)".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(oneOf)".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("not(within)".equals(discriminatorValue)) {
+                    try {
+                        WithinCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'WithinCheckAttributeBlock'", e);
+                    }
+                }
+                if ("oneOf".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("startsWith".equals(discriminatorValue)) {
+                    try {
+                        ScalarCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ScalarCheckAttributeBlock'", e);
+                    }
+                }
+                if ("within".equals(discriminatorValue)) {
+                    try {
+                        WithinCheckAttributeBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'WithinCheckAttributeBlock'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with ScalarCheckAttributeBlock
         try {
             ScalarCheckAttributeBlock.validateJsonElement(jsonElement);

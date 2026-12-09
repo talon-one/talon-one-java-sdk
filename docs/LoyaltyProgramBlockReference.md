@@ -1,8 +1,7 @@
 
 
-# UpdateLoyaltyProgramMembershipBlock1Program
+# LoyaltyProgramBlockReference
 
-The loyalty program the customer joins.
 
 ## Properties
 

@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import one.talon.model.Block;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,83 +50,151 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * The loyalty program whose points&#39; expiry is changed.
+ * A variant of &#x60;CheckEventBlock&#x60; for the &#x60;ofType&#x60; operator, which checks the type of the event.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
-public class UpdateLoyaltyPointsExpiryBlock1Program {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+public class OfTypeCheckEventBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
 
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
+  /**
+   * The operator applied to the event. Must be &#x60;ofType&#x60;.
+   */
+  @JsonAdapter(OperatorEnum.Adapter.class)
+  public enum OperatorEnum {
+    OF_TYPE("ofType");
+
+    private String value;
+
+    OperatorEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static OperatorEnum fromValue(String value) {
+      for (OperatorEnum b : OperatorEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<OperatorEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final OperatorEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public OperatorEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return OperatorEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OperatorEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_OPERATOR = "operator";
+  @SerializedName(SERIALIZED_NAME_OPERATOR)
+  @javax.annotation.Nullable
+  private OperatorEnum operator;
+
+  public static final String SERIALIZED_NAME_EVENT_TYPE = "eventType";
+  @SerializedName(SERIALIZED_NAME_EVENT_TYPE)
   @javax.annotation.Nonnull
-  private Long id;
+  private String eventType;
 
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
+  public static final String SERIALIZED_NAME_MATCHERS = "matchers";
+  @SerializedName(SERIALIZED_NAME_MATCHERS)
   @javax.annotation.Nullable
-  private String name;
+  private List<Block> matchers;
 
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  @javax.annotation.Nullable
-  private String title;
-
-  public UpdateLoyaltyPointsExpiryBlock1Program() {
+  public OfTypeCheckEventBlock() {
   }
 
-  public UpdateLoyaltyPointsExpiryBlock1Program(
-     String name, 
-     String title
-  ) {
-    this();
-    this.name = name;
-    this.markPropertyAsSet(SERIALIZED_NAME_NAME);
-    this.title = title;
-    this.markPropertyAsSet(SERIALIZED_NAME_TITLE);
-  }
-
-  public UpdateLoyaltyPointsExpiryBlock1Program id(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+  public OfTypeCheckEventBlock operator(@javax.annotation.Nullable OperatorEnum operator) {
+    this.operator = operator;
+    this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
     return this;
   }
 
   /**
-   * The ID of the loyalty program.
-   * @return id
+   * The operator applied to the event. Must be &#x60;ofType&#x60;.
+   * @return operator
+   */
+  @javax.annotation.Nullable
+  public OperatorEnum getOperator() {
+    return operator;
+  }
+
+  public void setOperator(@javax.annotation.Nullable OperatorEnum operator) {
+    this.operator = operator;
+    this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
+  }
+
+
+  public OfTypeCheckEventBlock eventType(@javax.annotation.Nonnull String eventType) {
+    this.eventType = eventType;
+    this.markPropertyAsSet(SERIALIZED_NAME_EVENT_TYPE);
+    return this;
+  }
+
+  /**
+   * The event type to check against.
+   * @return eventType
    */
   @javax.annotation.Nonnull
-  public Long getId() {
-    return id;
+  public String getEventType() {
+    return eventType;
   }
 
-  public void setId(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+  public void setEventType(@javax.annotation.Nonnull String eventType) {
+    this.eventType = eventType;
+    this.markPropertyAsSet(SERIALIZED_NAME_EVENT_TYPE);
   }
 
+
+  public OfTypeCheckEventBlock matchers(@javax.annotation.Nullable List<Block> matchers) {
+    this.matchers = matchers;
+    this.markPropertyAsSet(SERIALIZED_NAME_MATCHERS);
+    return this;
+  }
+
+  public OfTypeCheckEventBlock addMatchersItem(Block matchersItem) {
+    if (this.matchers == null) {
+      this.matchers = new ArrayList<>();
+    }
+    this.matchers.add(matchersItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_MATCHERS);
+    return this;
+  }
 
   /**
-   * The internal name of the loyalty program.
-   * @return name
+   * Conditions on the event&#39;s attributes. All must pass. A bare &#x60;attribute&#x60; name refers to an event attribute. In requests, each must be a &#x60;checkAttribute&#x60; block without &#x60;onFailure&#x60;.
+   * @return matchers
    */
   @javax.annotation.Nullable
-  public String getName() {
-    return name;
+  public List<Block> getMatchers() {
+    return matchers;
   }
 
-
-
-  /**
-   * The display name of the loyalty program.
-   * @return title
-   */
-  @javax.annotation.Nullable
-  public String getTitle() {
-    return title;
+  public void setMatchers(@javax.annotation.Nullable List<Block> matchers) {
+    this.matchers = matchers;
+    this.markPropertyAsSet(SERIALIZED_NAME_MATCHERS);
   }
-
 
   /**
    * A container for additional, undeclared properties.
@@ -138,9 +209,9 @@ public class UpdateLoyaltyPointsExpiryBlock1Program {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the UpdateLoyaltyPointsExpiryBlock1Program instance itself
+   * @return the OfTypeCheckEventBlock instance itself
    */
-  public UpdateLoyaltyPointsExpiryBlock1Program putAdditionalProperty(String key, Object value) {
+  public OfTypeCheckEventBlock putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -194,25 +265,25 @@ public class UpdateLoyaltyPointsExpiryBlock1Program {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    UpdateLoyaltyPointsExpiryBlock1Program updateLoyaltyPointsExpiryBlock1Program = (UpdateLoyaltyPointsExpiryBlock1Program) o;
-    return Objects.equals(this.id, updateLoyaltyPointsExpiryBlock1Program.id) &&
-        Objects.equals(this.name, updateLoyaltyPointsExpiryBlock1Program.name) &&
-        Objects.equals(this.title, updateLoyaltyPointsExpiryBlock1Program.title)&&
-        Objects.equals(this.additionalProperties, updateLoyaltyPointsExpiryBlock1Program.additionalProperties);
+    OfTypeCheckEventBlock ofTypeCheckEventBlock = (OfTypeCheckEventBlock) o;
+    return Objects.equals(this.operator, ofTypeCheckEventBlock.operator) &&
+        Objects.equals(this.eventType, ofTypeCheckEventBlock.eventType) &&
+        Objects.equals(this.matchers, ofTypeCheckEventBlock.matchers)&&
+        Objects.equals(this.additionalProperties, ofTypeCheckEventBlock.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, title, additionalProperties);
+    return Objects.hash(operator, eventType, matchers, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class UpdateLoyaltyPointsExpiryBlock1Program {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("class OfTypeCheckEventBlock {\n");
+    sb.append("    operator: ").append(toIndentedString(operator)).append("\n");
+    sb.append("    eventType: ").append(toIndentedString(eventType)).append("\n");
+    sb.append("    matchers: ").append(toIndentedString(matchers)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -232,37 +303,55 @@ public class UpdateLoyaltyPointsExpiryBlock1Program {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("operator", "eventType", "matchers"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("eventType"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to UpdateLoyaltyPointsExpiryBlock1Program
+   * @throws IOException if the JSON Element is invalid with respect to OfTypeCheckEventBlock
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!UpdateLoyaltyPointsExpiryBlock1Program.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in UpdateLoyaltyPointsExpiryBlock1Program is not found in the empty JSON string", UpdateLoyaltyPointsExpiryBlock1Program.openapiRequiredFields.toString()));
+        if (!OfTypeCheckEventBlock.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in OfTypeCheckEventBlock is not found in the empty JSON string", OfTypeCheckEventBlock.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : UpdateLoyaltyPointsExpiryBlock1Program.openapiRequiredFields) {
+      for (String requiredField : OfTypeCheckEventBlock.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      if ((jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) && !jsonObj.get("operator").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `operator` to be a primitive type in the JSON string but got `%s`", jsonObj.get("operator").toString()));
       }
-      if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) && !jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+      // validate the optional field `operator`
+      if (jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) {
+        OperatorEnum.validateJsonElement(jsonObj.get("operator"));
+      }
+      if (!jsonObj.get("eventType").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `eventType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("eventType").toString()));
+      }
+      if (jsonObj.get("matchers") != null && !jsonObj.get("matchers").isJsonNull()) {
+        JsonArray jsonArraymatchers = jsonObj.getAsJsonArray("matchers");
+        if (jsonArraymatchers != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("matchers").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `matchers` to be an array in the JSON string but got `%s`", jsonObj.get("matchers").toString()));
+          }
+
+          // validate the optional field `matchers` (array)
+          for (int i = 0; i < jsonArraymatchers.size(); i++) {
+            Block.validateJsonElement(jsonArraymatchers.get(i));
+          };
+        }
       }
   }
 
@@ -270,16 +359,16 @@ public class UpdateLoyaltyPointsExpiryBlock1Program {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!UpdateLoyaltyPointsExpiryBlock1Program.class.isAssignableFrom(type.getRawType())) {
+       if (!OfTypeCheckEventBlock.class.isAssignableFrom(type.getRawType())) {
          return null; // let other model factories handle this type
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<UpdateLoyaltyPointsExpiryBlock1Program> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(UpdateLoyaltyPointsExpiryBlock1Program.class));
+       final TypeAdapter<OfTypeCheckEventBlock> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(OfTypeCheckEventBlock.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<UpdateLoyaltyPointsExpiryBlock1Program>() {
+       return (TypeAdapter<T>) new TypeAdapter<OfTypeCheckEventBlock>() {
            @Override
-           public void write(JsonWriter out, UpdateLoyaltyPointsExpiryBlock1Program value) throws IOException {
+           public void write(JsonWriter out, OfTypeCheckEventBlock value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              value.removeUnsetNullFields(obj);
              obj.remove("additionalProperties");
@@ -300,12 +389,12 @@ public class UpdateLoyaltyPointsExpiryBlock1Program {
            }
 
            @Override
-           public UpdateLoyaltyPointsExpiryBlock1Program read(JsonReader in) throws IOException {
+           public OfTypeCheckEventBlock read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             UpdateLoyaltyPointsExpiryBlock1Program instance = thisAdapter.fromJsonTree(jsonObj);
+             OfTypeCheckEventBlock instance = thisAdapter.fromJsonTree(jsonObj);
              instance.markPropertiesAsSet(jsonObj.keySet());
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
@@ -333,18 +422,18 @@ public class UpdateLoyaltyPointsExpiryBlock1Program {
   }
 
   /**
-   * Create an instance of UpdateLoyaltyPointsExpiryBlock1Program given an JSON string
+   * Create an instance of OfTypeCheckEventBlock given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of UpdateLoyaltyPointsExpiryBlock1Program
-   * @throws IOException if the JSON string is invalid with respect to UpdateLoyaltyPointsExpiryBlock1Program
+   * @return An instance of OfTypeCheckEventBlock
+   * @throws IOException if the JSON string is invalid with respect to OfTypeCheckEventBlock
    */
-  public static UpdateLoyaltyPointsExpiryBlock1Program fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, UpdateLoyaltyPointsExpiryBlock1Program.class);
+  public static OfTypeCheckEventBlock fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, OfTypeCheckEventBlock.class);
   }
 
   /**
-   * Convert an instance of UpdateLoyaltyPointsExpiryBlock1Program to an JSON string
+   * Convert an instance of OfTypeCheckEventBlock to an JSON string
    *
    * @return JSON string
    */

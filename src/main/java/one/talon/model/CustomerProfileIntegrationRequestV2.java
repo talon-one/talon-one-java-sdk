@@ -54,7 +54,7 @@ import one.talon.JSON;
 /**
  * CustomerProfileIntegrationRequestV2
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CustomerProfileIntegrationRequestV2 {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -144,6 +144,11 @@ public class CustomerProfileIntegrationRequestV2 {
   @SerializedName(SERIALIZED_NAME_AUDIENCES_CHANGES)
   @javax.annotation.Nullable
   private ProfileAudiencesChanges audiencesChanges;
+
+  public static final String SERIALIZED_NAME_LOYALTY_CARDS = "loyaltyCards";
+  @SerializedName(SERIALIZED_NAME_LOYALTY_CARDS)
+  @javax.annotation.Nullable
+  private List<String> loyaltyCards;
 
   public static final String SERIALIZED_NAME_REWARD_INTEGRATION_IDS = "rewardIntegrationIds";
   @SerializedName(SERIALIZED_NAME_REWARD_INTEGRATION_IDS)
@@ -264,6 +269,36 @@ public class CustomerProfileIntegrationRequestV2 {
   }
 
 
+  public CustomerProfileIntegrationRequestV2 loyaltyCards(@javax.annotation.Nullable List<String> loyaltyCards) {
+    this.loyaltyCards = loyaltyCards;
+    this.markPropertyAsSet(SERIALIZED_NAME_LOYALTY_CARDS);
+    return this;
+  }
+
+  public CustomerProfileIntegrationRequestV2 addLoyaltyCardsItem(String loyaltyCardsItem) {
+    if (this.loyaltyCards == null) {
+      this.loyaltyCards = new ArrayList<>();
+    }
+    this.loyaltyCards.add(loyaltyCardsItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_LOYALTY_CARDS);
+    return this;
+  }
+
+  /**
+   * The identifier of the loyalty card linked to this customer profile. You  can provide only one loyalty card.  **Note**: This property is allowed only when the &#x60;runRuleEngine&#x60; query  parameter is &#x60;true&#x60;. Otherwise, the request fails with a &#x60;400&#x60; error. 
+   * @return loyaltyCards
+   */
+  @javax.annotation.Nullable
+  public List<String> getLoyaltyCards() {
+    return loyaltyCards;
+  }
+
+  public void setLoyaltyCards(@javax.annotation.Nullable List<String> loyaltyCards) {
+    this.loyaltyCards = loyaltyCards;
+    this.markPropertyAsSet(SERIALIZED_NAME_LOYALTY_CARDS);
+  }
+
+
   public CustomerProfileIntegrationRequestV2 rewardIntegrationIds(@javax.annotation.Nullable List<String> rewardIntegrationIds) {
     this.rewardIntegrationIds = rewardIntegrationIds;
     this.markPropertyAsSet(SERIALIZED_NAME_REWARD_INTEGRATION_IDS);
@@ -367,13 +402,14 @@ public class CustomerProfileIntegrationRequestV2 {
         Objects.equals(this.evaluableCampaignIds, customerProfileIntegrationRequestV2.evaluableCampaignIds) &&
         Objects.equals(this.responseContent, customerProfileIntegrationRequestV2.responseContent) &&
         Objects.equals(this.audiencesChanges, customerProfileIntegrationRequestV2.audiencesChanges) &&
+        Objects.equals(this.loyaltyCards, customerProfileIntegrationRequestV2.loyaltyCards) &&
         Objects.equals(this.rewardIntegrationIds, customerProfileIntegrationRequestV2.rewardIntegrationIds)&&
         Objects.equals(this.additionalProperties, customerProfileIntegrationRequestV2.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributes, evaluableCampaignIds, responseContent, audiencesChanges, rewardIntegrationIds, additionalProperties);
+    return Objects.hash(attributes, evaluableCampaignIds, responseContent, audiencesChanges, loyaltyCards, rewardIntegrationIds, additionalProperties);
   }
 
   @Override
@@ -384,6 +420,7 @@ public class CustomerProfileIntegrationRequestV2 {
     sb.append("    evaluableCampaignIds: ").append(toIndentedString(evaluableCampaignIds)).append("\n");
     sb.append("    responseContent: ").append(toIndentedString(responseContent)).append("\n");
     sb.append("    audiencesChanges: ").append(toIndentedString(audiencesChanges)).append("\n");
+    sb.append("    loyaltyCards: ").append(toIndentedString(loyaltyCards)).append("\n");
     sb.append("    rewardIntegrationIds: ").append(toIndentedString(rewardIntegrationIds)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -404,7 +441,7 @@ public class CustomerProfileIntegrationRequestV2 {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("attributes", "evaluableCampaignIds", "responseContent", "audiencesChanges", "rewardIntegrationIds"));
+    openapiFields = new HashSet<String>(Arrays.asList("attributes", "evaluableCampaignIds", "responseContent", "audiencesChanges", "loyaltyCards", "rewardIntegrationIds"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -434,6 +471,10 @@ public class CustomerProfileIntegrationRequestV2 {
       // validate the optional field `audiencesChanges`
       if (jsonObj.get("audiencesChanges") != null && !jsonObj.get("audiencesChanges").isJsonNull()) {
         ProfileAudiencesChanges.validateJsonElement(jsonObj.get("audiencesChanges"));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("loyaltyCards") != null && !jsonObj.get("loyaltyCards").isJsonNull() && !jsonObj.get("loyaltyCards").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `loyaltyCards` to be an array in the JSON string but got `%s`", jsonObj.get("loyaltyCards").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("rewardIntegrationIds") != null && !jsonObj.get("rewardIntegrationIds").isJsonNull() && !jsonObj.get("rewardIntegrationIds").isJsonArray()) {

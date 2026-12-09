@@ -20,6 +20,7 @@
 |**attributesSettings** | [**AttributesSettings**](AttributesSettings.md) |  |  [optional] |
 |**sandbox** | **Boolean** | Indicates if this is a live or sandbox Application. |  [optional] |
 |**enablePartialDiscounts** | **Boolean** | Indicates if this Application supports partial discounts. |  [optional] |
+|**enablePartialDiscountsForCascadingDiscounts** | **Boolean** | Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;.  |  [optional] |
 |**defaultDiscountAdditionalCostPerItemScope** | [**DefaultDiscountAdditionalCostPerItemScopeEnum**](#DefaultDiscountAdditionalCostPerItemScopeEnum) | The default scope to apply &#x60;setDiscountPerItem&#x60; effects on if no scope was provided with the effect.  |  [optional] |
 |**defaultEvaluationGroupId** | **Long** | The ID of the default campaign evaluation group to which new campaigns will be added unless a different group is selected when creating the campaign. |  [optional] |
 |**defaultCartItemFilterId** | **Long** | The ID of the default Cart-Item-Filter for this application. |  [optional] |

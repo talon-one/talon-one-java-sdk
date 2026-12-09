@@ -55,7 +55,7 @@ import one.talon.JSON;
 /**
  * UpdateReward
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class UpdateReward {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -71,7 +71,7 @@ public class UpdateReward {
   private String description;
 
   /**
-   * The status of the reward.
+   * The status of the reward.  **Note:** The status can be set to &#x60;active&#x60; only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect. 
    */
   @JsonAdapter(StatusEnum.Adapter.class)
   public enum StatusEnum {
@@ -209,7 +209,7 @@ public class UpdateReward {
   }
 
   /**
-   * The status of the reward.
+   * The status of the reward.  **Note:** The status can be set to &#x60;active&#x60; only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect. 
    * @return status
    */
   @javax.annotation.Nonnull

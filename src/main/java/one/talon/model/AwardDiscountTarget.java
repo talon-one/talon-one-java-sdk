@@ -66,7 +66,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class AwardDiscountTarget extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(AwardDiscountTarget.class.getName());
 
@@ -436,6 +436,73 @@ public class AwardDiscountTarget extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("type");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("additionalCost".equals(discriminatorValue)) {
+                    try {
+                        AwardDiscountAdditionalCostTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardDiscountAdditionalCostTarget'", e);
+                    }
+                }
+                if ("allItems".equals(discriminatorValue)) {
+                    try {
+                        AwardDiscountAllItemsTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardDiscountAllItemsTarget'", e);
+                    }
+                }
+                if ("bundle".equals(discriminatorValue)) {
+                    try {
+                        AwardDiscountBundleTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardDiscountBundleTarget'", e);
+                    }
+                }
+                if ("cart".equals(discriminatorValue)) {
+                    try {
+                        AwardDiscountCartTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardDiscountCartTarget'", e);
+                    }
+                }
+                if ("globalFilter".equals(discriminatorValue)) {
+                    try {
+                        AwardDiscountGlobalFilterTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardDiscountGlobalFilterTarget'", e);
+                    }
+                }
+                if ("selector".equals(discriminatorValue)) {
+                    try {
+                        AwardDiscountSelectorTarget.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'AwardDiscountSelectorTarget'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with AwardDiscountCartTarget
         try {
             AwardDiscountCartTarget.validateJsonElement(jsonElement);
