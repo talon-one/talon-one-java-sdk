@@ -54,7 +54,7 @@ import one.talon.JSON;
 /**
  * The strikethrough labels notification for an application.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class StrikethroughPriceNotification {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -149,9 +149,7 @@ public class StrikethroughPriceNotification {
    */
   @JsonAdapter(NotificationTypeEnum.Adapter.class)
   public enum NotificationTypeEnum {
-    STRIKETHROUGH_PRICE("StrikethroughPrice"),
-    
-    PRICE_ADJUSTMENT("PriceAdjustment");
+    STRIKETHROUGH_PRICE("StrikethroughPrice");
 
     private String value;
 

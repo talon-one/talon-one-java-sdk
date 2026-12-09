@@ -181,14 +181,6 @@ public class ApplicationTest {
     }
 
     /**
-     * Test the property 'enablePartialDiscountsForCascadingDiscounts'
-     */
-    @Test
-    public void enablePartialDiscountsForCascadingDiscountsTest() {
-        // TODO: test enablePartialDiscountsForCascadingDiscounts
-    }
-
-    /**
      * Test the property 'defaultDiscountAdditionalCostPerItemScope'
      */
     @Test

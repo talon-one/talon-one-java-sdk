@@ -55,7 +55,7 @@ import one.talon.JSON;
 /**
  * NewExportJob
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class NewExportJob {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -94,6 +94,11 @@ public class NewExportJob {
   @SerializedName(SERIALIZED_NAME_ALLOW_CONCURRENT_RUNS)
   @javax.annotation.Nullable
   private Boolean allowConcurrentRuns = false;
+
+  public static final String SERIALIZED_NAME_OVERRIDE_FILENAME = "overrideFilename";
+  @SerializedName(SERIALIZED_NAME_OVERRIDE_FILENAME)
+  @javax.annotation.Nullable
+  private String overrideFilename;
 
   public NewExportJob() {
   }
@@ -262,6 +267,27 @@ public class NewExportJob {
     this.markPropertyAsSet(SERIALIZED_NAME_ALLOW_CONCURRENT_RUNS);
   }
 
+
+  public NewExportJob overrideFilename(@javax.annotation.Nullable String overrideFilename) {
+    this.overrideFilename = overrideFilename;
+    this.markPropertyAsSet(SERIALIZED_NAME_OVERRIDE_FILENAME);
+    return this;
+  }
+
+  /**
+   * Filename that replaces the generated export filename, without extension.
+   * @return overrideFilename
+   */
+  @javax.annotation.Nullable
+  public String getOverrideFilename() {
+    return overrideFilename;
+  }
+
+  public void setOverrideFilename(@javax.annotation.Nullable String overrideFilename) {
+    this.overrideFilename = overrideFilename;
+    this.markPropertyAsSet(SERIALIZED_NAME_OVERRIDE_FILENAME);
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -338,13 +364,14 @@ public class NewExportJob {
         Objects.equals(this.cronSchedule, newExportJob.cronSchedule) &&
         Objects.equals(this.timezone, newExportJob.timezone) &&
         Objects.equals(this.enabled, newExportJob.enabled) &&
-        Objects.equals(this.allowConcurrentRuns, newExportJob.allowConcurrentRuns)&&
+        Objects.equals(this.allowConcurrentRuns, newExportJob.allowConcurrentRuns) &&
+        Objects.equals(this.overrideFilename, newExportJob.overrideFilename)&&
         Objects.equals(this.additionalProperties, newExportJob.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, args, destination, cronSchedule, timezone, enabled, allowConcurrentRuns, additionalProperties);
+    return Objects.hash(type, args, destination, cronSchedule, timezone, enabled, allowConcurrentRuns, overrideFilename, additionalProperties);
   }
 
   @Override
@@ -358,6 +385,7 @@ public class NewExportJob {
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    allowConcurrentRuns: ").append(toIndentedString(allowConcurrentRuns)).append("\n");
+    sb.append("    overrideFilename: ").append(toIndentedString(overrideFilename)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -377,7 +405,7 @@ public class NewExportJob {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("type", "args", "destination", "cronSchedule", "timezone", "enabled", "allowConcurrentRuns"));
+    openapiFields = new HashSet<String>(Arrays.asList("type", "args", "destination", "cronSchedule", "timezone", "enabled", "allowConcurrentRuns", "overrideFilename"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "args", "destination", "cronSchedule"));
@@ -420,6 +448,9 @@ public class NewExportJob {
       }
       if ((jsonObj.get("timezone") != null && !jsonObj.get("timezone").isJsonNull()) && !jsonObj.get("timezone").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `timezone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timezone").toString()));
+      }
+      if ((jsonObj.get("overrideFilename") != null && !jsonObj.get("overrideFilename").isJsonNull()) && !jsonObj.get("overrideFilename").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `overrideFilename` to be a primitive type in the JSON string but got `%s`", jsonObj.get("overrideFilename").toString()));
       }
   }
 

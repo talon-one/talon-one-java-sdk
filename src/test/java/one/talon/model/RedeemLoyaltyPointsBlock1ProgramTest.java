@@ -19,49 +19,46 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-import one.talon.model.ExportJobLog;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for ListExportJobLogs
+ * Model tests for RedeemLoyaltyPointsBlock1Program
  */
-public class ListExportJobLogsTest {
-    private final ListExportJobLogs model = new ListExportJobLogs();
+public class RedeemLoyaltyPointsBlock1ProgramTest {
+    private final RedeemLoyaltyPointsBlock1Program model = new RedeemLoyaltyPointsBlock1Program();
 
     /**
-     * Model tests for ListExportJobLogs
+     * Model tests for RedeemLoyaltyPointsBlock1Program
      */
     @Test
-    public void testListExportJobLogs() {
-        // TODO: test ListExportJobLogs
+    public void testRedeemLoyaltyPointsBlock1Program() {
+        // TODO: test RedeemLoyaltyPointsBlock1Program
     }
 
     /**
-     * Test the property 'totalResultSize'
+     * Test the property 'id'
      */
     @Test
-    public void totalResultSizeTest() {
-        // TODO: test totalResultSize
+    public void idTest() {
+        // TODO: test id
     }
 
     /**
-     * Test the property 'hasMore'
+     * Test the property 'name'
      */
     @Test
-    public void hasMoreTest() {
-        // TODO: test hasMore
+    public void nameTest() {
+        // TODO: test name
     }
 
     /**
-     * Test the property 'data'
+     * Test the property 'title'
      */
     @Test
-    public void dataTest() {
-        // TODO: test data
+    public void titleTest() {
+        // TODO: test title
     }
 
 }

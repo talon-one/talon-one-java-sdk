@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
-import one.talon.model.LoyaltyProgramBlockReference;
+import one.talon.model.CheckLoyaltyBalanceBlock1Program;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,7 +54,7 @@ import one.talon.JSON;
 /**
  * CheckLoyaltyBalanceBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class CheckLoyaltyBalanceBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -142,7 +142,7 @@ public class CheckLoyaltyBalanceBlock {
   public static final String SERIALIZED_NAME_PROGRAM = "program";
   @SerializedName(SERIALIZED_NAME_PROGRAM)
   @javax.annotation.Nonnull
-  private LoyaltyProgramBlockReference program;
+  private CheckLoyaltyBalanceBlock1Program program;
 
   public static final String SERIALIZED_NAME_SUBLEDGER = "subledger";
   @SerializedName(SERIALIZED_NAME_SUBLEDGER)
@@ -298,22 +298,22 @@ public class CheckLoyaltyBalanceBlock {
   }
 
 
-  public CheckLoyaltyBalanceBlock program(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public CheckLoyaltyBalanceBlock program(@javax.annotation.Nonnull CheckLoyaltyBalanceBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
     return this;
   }
 
   /**
-   * The loyalty program whose ledger balance is checked.
+   * Get program
    * @return program
    */
   @javax.annotation.Nonnull
-  public LoyaltyProgramBlockReference getProgram() {
+  public CheckLoyaltyBalanceBlock1Program getProgram() {
     return program;
   }
 
-  public void setProgram(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public void setProgram(@javax.annotation.Nonnull CheckLoyaltyBalanceBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
   }
@@ -572,7 +572,7 @@ public class CheckLoyaltyBalanceBlock {
       // validate the required field `operator`
       OperatorEnum.validateJsonElement(jsonObj.get("operator"));
       // validate the required field `program`
-      LoyaltyProgramBlockReference.validateJsonElement(jsonObj.get("program"));
+      CheckLoyaltyBalanceBlock1Program.validateJsonElement(jsonObj.get("program"));
       if (!jsonObj.get("subledger").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subledger` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subledger").toString()));
       }

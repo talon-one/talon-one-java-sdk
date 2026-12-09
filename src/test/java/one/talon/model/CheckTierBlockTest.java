@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
-import one.talon.model.LoyaltyProgramBlockReference;
 import one.talon.model.TierBlockReference;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -88,14 +87,6 @@ public class CheckTierBlockTest {
     @Test
     public void tierTest() {
         // TODO: test tier
-    }
-
-    /**
-     * Test the property 'program'
-     */
-    @Test
-    public void programTest() {
-        // TODO: test program
     }
 
     /**

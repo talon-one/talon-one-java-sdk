@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.UUID;
+import one.talon.model.Effect;
 import one.talon.model.ReserveCouponEffectProps;
 
 import com.google.gson.Gson;
@@ -52,150 +53,8 @@ import one.talon.JSON;
 /**
  * EffectReserveCoupon
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
-public class EffectReserveCoupon {
-  // Gson ignores transient state; only setters and JSON input mark properties as present.
-  private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
-
-  public static final String SERIALIZED_NAME_EXPERIMENT_ID = "experimentId";
-  @SerializedName(SERIALIZED_NAME_EXPERIMENT_ID)
-  @javax.annotation.Nullable
-  private Long experimentId;
-
-  public static final String SERIALIZED_NAME_CAMPAIGN_ID = "campaignId";
-  @SerializedName(SERIALIZED_NAME_CAMPAIGN_ID)
-  @javax.annotation.Nonnull
-  private Long campaignId;
-
-  public static final String SERIALIZED_NAME_RULESET_ID = "rulesetId";
-  @SerializedName(SERIALIZED_NAME_RULESET_ID)
-  @javax.annotation.Nonnull
-  private Long rulesetId;
-
-  public static final String SERIALIZED_NAME_RULE_INDEX = "ruleIndex";
-  @SerializedName(SERIALIZED_NAME_RULE_INDEX)
-  @javax.annotation.Nonnull
-  private Long ruleIndex;
-
-  public static final String SERIALIZED_NAME_RULE_NAME = "ruleName";
-  @SerializedName(SERIALIZED_NAME_RULE_NAME)
-  @javax.annotation.Nonnull
-  private String ruleName;
-
-  /**
-   * An effect discriminator of type &#x60;reserveCoupon&#x60;.
-   */
-  @JsonAdapter(EffectTypeEnum.Adapter.class)
-  public enum EffectTypeEnum {
-    RESERVE_COUPON("reserveCoupon");
-
-    private String value;
-
-    EffectTypeEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static EffectTypeEnum fromValue(String value) {
-      for (EffectTypeEnum b : EffectTypeEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<EffectTypeEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final EffectTypeEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public EffectTypeEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return EffectTypeEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      String value = jsonElement.getAsString();
-      EffectTypeEnum.fromValue(value);
-    }
-  }
-
-  public static final String SERIALIZED_NAME_EFFECT_TYPE = "effectType";
-  @SerializedName(SERIALIZED_NAME_EFFECT_TYPE)
-  @javax.annotation.Nonnull
-  private EffectTypeEnum effectType;
-
-  public static final String SERIALIZED_NAME_TRIGGERED_BY_COUPON = "triggeredByCoupon";
-  @SerializedName(SERIALIZED_NAME_TRIGGERED_BY_COUPON)
-  @javax.annotation.Nullable
-  private Long triggeredByCoupon;
-
-  public static final String SERIALIZED_NAME_TRIGGERED_FOR_CATALOG_ITEM = "triggeredForCatalogItem";
-  @SerializedName(SERIALIZED_NAME_TRIGGERED_FOR_CATALOG_ITEM)
-  @javax.annotation.Nullable
-  private Long triggeredForCatalogItem;
-
-  public static final String SERIALIZED_NAME_CONDITION_INDEX = "conditionIndex";
-  @SerializedName(SERIALIZED_NAME_CONDITION_INDEX)
-  @javax.annotation.Nullable
-  private Long conditionIndex;
-
-  public static final String SERIALIZED_NAME_EVALUATION_GROUP_I_D = "evaluationGroupID";
-  @SerializedName(SERIALIZED_NAME_EVALUATION_GROUP_I_D)
-  @javax.annotation.Nullable
-  private Long evaluationGroupID;
-
-  public static final String SERIALIZED_NAME_EVALUATION_GROUP_MODE = "evaluationGroupMode";
-  @SerializedName(SERIALIZED_NAME_EVALUATION_GROUP_MODE)
-  @javax.annotation.Nullable
-  private String evaluationGroupMode;
-
-  public static final String SERIALIZED_NAME_CAMPAIGN_REVISION_ID = "campaignRevisionId";
-  @SerializedName(SERIALIZED_NAME_CAMPAIGN_REVISION_ID)
-  @javax.annotation.Nullable
-  private Long campaignRevisionId;
-
-  public static final String SERIALIZED_NAME_CAMPAIGN_REVISION_VERSION_ID = "campaignRevisionVersionId";
-  @SerializedName(SERIALIZED_NAME_CAMPAIGN_REVISION_VERSION_ID)
-  @javax.annotation.Nullable
-  private Long campaignRevisionVersionId;
-
-  public static final String SERIALIZED_NAME_SELECTED_PRICE_TYPE = "selectedPriceType";
-  @SerializedName(SERIALIZED_NAME_SELECTED_PRICE_TYPE)
-  @javax.annotation.Nullable
-  private String selectedPriceType;
-
-  public static final String SERIALIZED_NAME_SELECTED_PRICE = "selectedPrice";
-  @SerializedName(SERIALIZED_NAME_SELECTED_PRICE)
-  @javax.annotation.Nullable
-  private BigDecimal selectedPrice;
-
-  public static final String SERIALIZED_NAME_ADJUSTMENT_REFERENCE_ID = "adjustmentReferenceId";
-  @SerializedName(SERIALIZED_NAME_ADJUSTMENT_REFERENCE_ID)
-  @javax.annotation.Nullable
-  private UUID adjustmentReferenceId;
-
-  public static final String SERIALIZED_NAME_REWARD_ID = "rewardId";
-  @SerializedName(SERIALIZED_NAME_REWARD_ID)
-  @javax.annotation.Nullable
-  private Long rewardId;
-
-  public static final String SERIALIZED_NAME_REWARD_INTEGRATION_ID = "rewardIntegrationId";
-  @SerializedName(SERIALIZED_NAME_REWARD_INTEGRATION_ID)
-  @javax.annotation.Nullable
-  private String rewardIntegrationId;
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+public class EffectReserveCoupon extends Effect {
 
   public static final String SERIALIZED_NAME_PROPS = "props";
   @SerializedName(SERIALIZED_NAME_PROPS)
@@ -203,385 +62,9 @@ public class EffectReserveCoupon {
   private ReserveCouponEffectProps props;
 
   public EffectReserveCoupon() {
+    this.effectType = this.getClass().getSimpleName();
+    this.effectType = "reserveCoupon";
   }
-
-  public EffectReserveCoupon experimentId(@javax.annotation.Nullable Long experimentId) {
-    this.experimentId = experimentId;
-    this.markPropertyAsSet(SERIALIZED_NAME_EXPERIMENT_ID);
-    return this;
-  }
-
-  /**
-   * The ID of the experiment that campaign belongs to.
-   * @return experimentId
-   */
-  @javax.annotation.Nullable
-  public Long getExperimentId() {
-    return experimentId;
-  }
-
-  public void setExperimentId(@javax.annotation.Nullable Long experimentId) {
-    this.experimentId = experimentId;
-    this.markPropertyAsSet(SERIALIZED_NAME_EXPERIMENT_ID);
-  }
-
-
-  public EffectReserveCoupon campaignId(@javax.annotation.Nonnull Long campaignId) {
-    this.campaignId = campaignId;
-    this.markPropertyAsSet(SERIALIZED_NAME_CAMPAIGN_ID);
-    return this;
-  }
-
-  /**
-   * The ID of the campaign that triggered this effect.
-   * @return campaignId
-   */
-  @javax.annotation.Nonnull
-  public Long getCampaignId() {
-    return campaignId;
-  }
-
-  public void setCampaignId(@javax.annotation.Nonnull Long campaignId) {
-    this.campaignId = campaignId;
-    this.markPropertyAsSet(SERIALIZED_NAME_CAMPAIGN_ID);
-  }
-
-
-  public EffectReserveCoupon rulesetId(@javax.annotation.Nonnull Long rulesetId) {
-    this.rulesetId = rulesetId;
-    this.markPropertyAsSet(SERIALIZED_NAME_RULESET_ID);
-    return this;
-  }
-
-  /**
-   * The ID of the ruleset that was active in the campaign when this effect was triggered.
-   * @return rulesetId
-   */
-  @javax.annotation.Nonnull
-  public Long getRulesetId() {
-    return rulesetId;
-  }
-
-  public void setRulesetId(@javax.annotation.Nonnull Long rulesetId) {
-    this.rulesetId = rulesetId;
-    this.markPropertyAsSet(SERIALIZED_NAME_RULESET_ID);
-  }
-
-
-  public EffectReserveCoupon ruleIndex(@javax.annotation.Nonnull Long ruleIndex) {
-    this.ruleIndex = ruleIndex;
-    this.markPropertyAsSet(SERIALIZED_NAME_RULE_INDEX);
-    return this;
-  }
-
-  /**
-   * The position of the rule that triggered this effect within the ruleset.
-   * @return ruleIndex
-   */
-  @javax.annotation.Nonnull
-  public Long getRuleIndex() {
-    return ruleIndex;
-  }
-
-  public void setRuleIndex(@javax.annotation.Nonnull Long ruleIndex) {
-    this.ruleIndex = ruleIndex;
-    this.markPropertyAsSet(SERIALIZED_NAME_RULE_INDEX);
-  }
-
-
-  public EffectReserveCoupon ruleName(@javax.annotation.Nonnull String ruleName) {
-    this.ruleName = ruleName;
-    this.markPropertyAsSet(SERIALIZED_NAME_RULE_NAME);
-    return this;
-  }
-
-  /**
-   * The name of the rule that triggered this effect.
-   * @return ruleName
-   */
-  @javax.annotation.Nonnull
-  public String getRuleName() {
-    return ruleName;
-  }
-
-  public void setRuleName(@javax.annotation.Nonnull String ruleName) {
-    this.ruleName = ruleName;
-    this.markPropertyAsSet(SERIALIZED_NAME_RULE_NAME);
-  }
-
-
-  public EffectReserveCoupon effectType(@javax.annotation.Nonnull EffectTypeEnum effectType) {
-    this.effectType = effectType;
-    this.markPropertyAsSet(SERIALIZED_NAME_EFFECT_TYPE);
-    return this;
-  }
-
-  /**
-   * An effect discriminator of type &#x60;reserveCoupon&#x60;.
-   * @return effectType
-   */
-  @javax.annotation.Nonnull
-  public EffectTypeEnum getEffectType() {
-    return effectType;
-  }
-
-  public void setEffectType(@javax.annotation.Nonnull EffectTypeEnum effectType) {
-    this.effectType = effectType;
-    this.markPropertyAsSet(SERIALIZED_NAME_EFFECT_TYPE);
-  }
-
-
-  public EffectReserveCoupon triggeredByCoupon(@javax.annotation.Nullable Long triggeredByCoupon) {
-    this.triggeredByCoupon = triggeredByCoupon;
-    this.markPropertyAsSet(SERIALIZED_NAME_TRIGGERED_BY_COUPON);
-    return this;
-  }
-
-  /**
-   * The ID of the coupon that was being evaluated when this effect was triggered.
-   * @return triggeredByCoupon
-   */
-  @javax.annotation.Nullable
-  public Long getTriggeredByCoupon() {
-    return triggeredByCoupon;
-  }
-
-  public void setTriggeredByCoupon(@javax.annotation.Nullable Long triggeredByCoupon) {
-    this.triggeredByCoupon = triggeredByCoupon;
-    this.markPropertyAsSet(SERIALIZED_NAME_TRIGGERED_BY_COUPON);
-  }
-
-
-  public EffectReserveCoupon triggeredForCatalogItem(@javax.annotation.Nullable Long triggeredForCatalogItem) {
-    this.triggeredForCatalogItem = triggeredForCatalogItem;
-    this.markPropertyAsSet(SERIALIZED_NAME_TRIGGERED_FOR_CATALOG_ITEM);
-    return this;
-  }
-
-  /**
-   * The ID of the catalog item that was being evaluated when this effect was triggered.
-   * @return triggeredForCatalogItem
-   */
-  @javax.annotation.Nullable
-  public Long getTriggeredForCatalogItem() {
-    return triggeredForCatalogItem;
-  }
-
-  public void setTriggeredForCatalogItem(@javax.annotation.Nullable Long triggeredForCatalogItem) {
-    this.triggeredForCatalogItem = triggeredForCatalogItem;
-    this.markPropertyAsSet(SERIALIZED_NAME_TRIGGERED_FOR_CATALOG_ITEM);
-  }
-
-
-  public EffectReserveCoupon conditionIndex(@javax.annotation.Nullable Long conditionIndex) {
-    this.conditionIndex = conditionIndex;
-    this.markPropertyAsSet(SERIALIZED_NAME_CONDITION_INDEX);
-    return this;
-  }
-
-  /**
-   * The index of the condition that was triggered.
-   * @return conditionIndex
-   */
-  @javax.annotation.Nullable
-  public Long getConditionIndex() {
-    return conditionIndex;
-  }
-
-  public void setConditionIndex(@javax.annotation.Nullable Long conditionIndex) {
-    this.conditionIndex = conditionIndex;
-    this.markPropertyAsSet(SERIALIZED_NAME_CONDITION_INDEX);
-  }
-
-
-  public EffectReserveCoupon evaluationGroupID(@javax.annotation.Nullable Long evaluationGroupID) {
-    this.evaluationGroupID = evaluationGroupID;
-    this.markPropertyAsSet(SERIALIZED_NAME_EVALUATION_GROUP_I_D);
-    return this;
-  }
-
-  /**
-   * The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
-   * @return evaluationGroupID
-   */
-  @javax.annotation.Nullable
-  public Long getEvaluationGroupID() {
-    return evaluationGroupID;
-  }
-
-  public void setEvaluationGroupID(@javax.annotation.Nullable Long evaluationGroupID) {
-    this.evaluationGroupID = evaluationGroupID;
-    this.markPropertyAsSet(SERIALIZED_NAME_EVALUATION_GROUP_I_D);
-  }
-
-
-  public EffectReserveCoupon evaluationGroupMode(@javax.annotation.Nullable String evaluationGroupMode) {
-    this.evaluationGroupMode = evaluationGroupMode;
-    this.markPropertyAsSet(SERIALIZED_NAME_EVALUATION_GROUP_MODE);
-    return this;
-  }
-
-  /**
-   * The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
-   * @return evaluationGroupMode
-   */
-  @javax.annotation.Nullable
-  public String getEvaluationGroupMode() {
-    return evaluationGroupMode;
-  }
-
-  public void setEvaluationGroupMode(@javax.annotation.Nullable String evaluationGroupMode) {
-    this.evaluationGroupMode = evaluationGroupMode;
-    this.markPropertyAsSet(SERIALIZED_NAME_EVALUATION_GROUP_MODE);
-  }
-
-
-  public EffectReserveCoupon campaignRevisionId(@javax.annotation.Nullable Long campaignRevisionId) {
-    this.campaignRevisionId = campaignRevisionId;
-    this.markPropertyAsSet(SERIALIZED_NAME_CAMPAIGN_REVISION_ID);
-    return this;
-  }
-
-  /**
-   * The revision ID of the campaign that was used when triggering the effect.
-   * @return campaignRevisionId
-   */
-  @javax.annotation.Nullable
-  public Long getCampaignRevisionId() {
-    return campaignRevisionId;
-  }
-
-  public void setCampaignRevisionId(@javax.annotation.Nullable Long campaignRevisionId) {
-    this.campaignRevisionId = campaignRevisionId;
-    this.markPropertyAsSet(SERIALIZED_NAME_CAMPAIGN_REVISION_ID);
-  }
-
-
-  public EffectReserveCoupon campaignRevisionVersionId(@javax.annotation.Nullable Long campaignRevisionVersionId) {
-    this.campaignRevisionVersionId = campaignRevisionVersionId;
-    this.markPropertyAsSet(SERIALIZED_NAME_CAMPAIGN_REVISION_VERSION_ID);
-    return this;
-  }
-
-  /**
-   * The revision version ID of the campaign that was used when triggering the effect.
-   * @return campaignRevisionVersionId
-   */
-  @javax.annotation.Nullable
-  public Long getCampaignRevisionVersionId() {
-    return campaignRevisionVersionId;
-  }
-
-  public void setCampaignRevisionVersionId(@javax.annotation.Nullable Long campaignRevisionVersionId) {
-    this.campaignRevisionVersionId = campaignRevisionVersionId;
-    this.markPropertyAsSet(SERIALIZED_NAME_CAMPAIGN_REVISION_VERSION_ID);
-  }
-
-
-  public EffectReserveCoupon selectedPriceType(@javax.annotation.Nullable String selectedPriceType) {
-    this.selectedPriceType = selectedPriceType;
-    this.markPropertyAsSet(SERIALIZED_NAME_SELECTED_PRICE_TYPE);
-    return this;
-  }
-
-  /**
-   * The selected price type for the SKU targeted by this effect.
-   * @return selectedPriceType
-   */
-  @javax.annotation.Nullable
-  public String getSelectedPriceType() {
-    return selectedPriceType;
-  }
-
-  public void setSelectedPriceType(@javax.annotation.Nullable String selectedPriceType) {
-    this.selectedPriceType = selectedPriceType;
-    this.markPropertyAsSet(SERIALIZED_NAME_SELECTED_PRICE_TYPE);
-  }
-
-
-  public EffectReserveCoupon selectedPrice(@javax.annotation.Nullable BigDecimal selectedPrice) {
-    this.selectedPrice = selectedPrice;
-    this.markPropertyAsSet(SERIALIZED_NAME_SELECTED_PRICE);
-    return this;
-  }
-
-  /**
-   * The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied.
-   * @return selectedPrice
-   */
-  @javax.annotation.Nullable
-  public BigDecimal getSelectedPrice() {
-    return selectedPrice;
-  }
-
-  public void setSelectedPrice(@javax.annotation.Nullable BigDecimal selectedPrice) {
-    this.selectedPrice = selectedPrice;
-    this.markPropertyAsSet(SERIALIZED_NAME_SELECTED_PRICE);
-  }
-
-
-  public EffectReserveCoupon adjustmentReferenceId(@javax.annotation.Nullable UUID adjustmentReferenceId) {
-    this.adjustmentReferenceId = adjustmentReferenceId;
-    this.markPropertyAsSet(SERIALIZED_NAME_ADJUSTMENT_REFERENCE_ID);
-    return this;
-  }
-
-  /**
-   * The reference identifier of the selected price adjustment for this SKU. This is only returned if the &#x60;selectedPrice&#x60; resulted from a price adjustment.
-   * @return adjustmentReferenceId
-   */
-  @javax.annotation.Nullable
-  public UUID getAdjustmentReferenceId() {
-    return adjustmentReferenceId;
-  }
-
-  public void setAdjustmentReferenceId(@javax.annotation.Nullable UUID adjustmentReferenceId) {
-    this.adjustmentReferenceId = adjustmentReferenceId;
-    this.markPropertyAsSet(SERIALIZED_NAME_ADJUSTMENT_REFERENCE_ID);
-  }
-
-
-  public EffectReserveCoupon rewardId(@javax.annotation.Nullable Long rewardId) {
-    this.rewardId = rewardId;
-    this.markPropertyAsSet(SERIALIZED_NAME_REWARD_ID);
-    return this;
-  }
-
-  /**
-   * The ID of the reward that was being evaluated when this effect was triggered.
-   * @return rewardId
-   */
-  @javax.annotation.Nullable
-  public Long getRewardId() {
-    return rewardId;
-  }
-
-  public void setRewardId(@javax.annotation.Nullable Long rewardId) {
-    this.rewardId = rewardId;
-    this.markPropertyAsSet(SERIALIZED_NAME_REWARD_ID);
-  }
-
-
-  public EffectReserveCoupon rewardIntegrationId(@javax.annotation.Nullable String rewardIntegrationId) {
-    this.rewardIntegrationId = rewardIntegrationId;
-    this.markPropertyAsSet(SERIALIZED_NAME_REWARD_INTEGRATION_ID);
-    return this;
-  }
-
-  /**
-   * The integration ID of the specific customer reward whose usage produced this effect.
-   * @return rewardIntegrationId
-   */
-  @javax.annotation.Nullable
-  public String getRewardIntegrationId() {
-    return rewardIntegrationId;
-  }
-
-  public void setRewardIntegrationId(@javax.annotation.Nullable String rewardIntegrationId) {
-    this.rewardIntegrationId = rewardIntegrationId;
-    this.markPropertyAsSet(SERIALIZED_NAME_REWARD_INTEGRATION_ID);
-  }
-
 
   public EffectReserveCoupon props(@javax.annotation.Nonnull ReserveCouponEffectProps props) {
     this.props = props;
@@ -604,64 +87,20 @@ public class EffectReserveCoupon {
   }
 
   /**
-   * A container for additional, undeclared properties.
-   * This is a holder for any undeclared properties as specified with
-   * the 'additionalProperties' keyword in the OAS document.
-   */
-  private Map<String, Object> additionalProperties;
-
-  /**
    * Set the additional (undeclared) property with the specified name and value.
    * If the property does not already exist, create it otherwise replace it.
+   * The bag is inherited from the superclass.
    *
    * @param key name of the property
    * @param value value of the property
    * @return the EffectReserveCoupon instance itself
    */
+  @Override
   public EffectReserveCoupon putAdditionalProperty(String key, Object value) {
-    if (this.additionalProperties == null) {
-        this.additionalProperties = new HashMap<String, Object>();
-    }
-    this.additionalProperties.put(key, value);
+    super.putAdditionalProperty(key, value);
     return this;
   }
 
-  /**
-   * Return the additional (undeclared) property.
-   *
-   * @return a map of objects
-   */
-  public Map<String, Object> getAdditionalProperties() {
-    return additionalProperties;
-  }
-
-  /**
-   * Return the additional (undeclared) property with the specified name.
-   *
-   * @param key name of the property
-   * @return an object
-   */
-  public Object getAdditionalProperty(String key) {
-    if (this.additionalProperties == null) {
-        return null;
-    }
-    return this.additionalProperties.get(key);
-  }
-
-  /** Omit null properties unless they were explicitly assigned or present in JSON input. */
-  protected final void removeUnsetNullFields(JsonObject obj) {
-    obj.entrySet().removeIf(entry -> entry.getValue().isJsonNull()
-        && !openapiExplicitlySetFields.contains(entry.getKey()));
-  }
-
-  protected final void markPropertyAsSet(String propertyName) {
-    openapiExplicitlySetFields.add(propertyName);
-  }
-
-  /** Gson populates fields directly, bypassing setters during deserialization. */
-  protected final void markPropertiesAsSet(Set<String> propertyNames) {
-    openapiExplicitlySetFields.addAll(propertyNames);
-  }
 
 
   @Override
@@ -673,57 +112,21 @@ public class EffectReserveCoupon {
       return false;
     }
     EffectReserveCoupon effectReserveCoupon = (EffectReserveCoupon) o;
-    return Objects.equals(this.experimentId, effectReserveCoupon.experimentId) &&
-        Objects.equals(this.campaignId, effectReserveCoupon.campaignId) &&
-        Objects.equals(this.rulesetId, effectReserveCoupon.rulesetId) &&
-        Objects.equals(this.ruleIndex, effectReserveCoupon.ruleIndex) &&
-        Objects.equals(this.ruleName, effectReserveCoupon.ruleName) &&
-        Objects.equals(this.effectType, effectReserveCoupon.effectType) &&
-        Objects.equals(this.triggeredByCoupon, effectReserveCoupon.triggeredByCoupon) &&
-        Objects.equals(this.triggeredForCatalogItem, effectReserveCoupon.triggeredForCatalogItem) &&
-        Objects.equals(this.conditionIndex, effectReserveCoupon.conditionIndex) &&
-        Objects.equals(this.evaluationGroupID, effectReserveCoupon.evaluationGroupID) &&
-        Objects.equals(this.evaluationGroupMode, effectReserveCoupon.evaluationGroupMode) &&
-        Objects.equals(this.campaignRevisionId, effectReserveCoupon.campaignRevisionId) &&
-        Objects.equals(this.campaignRevisionVersionId, effectReserveCoupon.campaignRevisionVersionId) &&
-        Objects.equals(this.selectedPriceType, effectReserveCoupon.selectedPriceType) &&
-        Objects.equals(this.selectedPrice, effectReserveCoupon.selectedPrice) &&
-        Objects.equals(this.adjustmentReferenceId, effectReserveCoupon.adjustmentReferenceId) &&
-        Objects.equals(this.rewardId, effectReserveCoupon.rewardId) &&
-        Objects.equals(this.rewardIntegrationId, effectReserveCoupon.rewardIntegrationId) &&
-        Objects.equals(this.props, effectReserveCoupon.props)&&
-        Objects.equals(this.additionalProperties, effectReserveCoupon.additionalProperties);
+    return Objects.equals(this.props, effectReserveCoupon.props) &&
+        super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(experimentId, campaignId, rulesetId, ruleIndex, ruleName, effectType, triggeredByCoupon, triggeredForCatalogItem, conditionIndex, evaluationGroupID, evaluationGroupMode, campaignRevisionId, campaignRevisionVersionId, selectedPriceType, selectedPrice, adjustmentReferenceId, rewardId, rewardIntegrationId, props, additionalProperties);
+    return Objects.hash(props, super.hashCode());
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EffectReserveCoupon {\n");
-    sb.append("    experimentId: ").append(toIndentedString(experimentId)).append("\n");
-    sb.append("    campaignId: ").append(toIndentedString(campaignId)).append("\n");
-    sb.append("    rulesetId: ").append(toIndentedString(rulesetId)).append("\n");
-    sb.append("    ruleIndex: ").append(toIndentedString(ruleIndex)).append("\n");
-    sb.append("    ruleName: ").append(toIndentedString(ruleName)).append("\n");
-    sb.append("    effectType: ").append(toIndentedString(effectType)).append("\n");
-    sb.append("    triggeredByCoupon: ").append(toIndentedString(triggeredByCoupon)).append("\n");
-    sb.append("    triggeredForCatalogItem: ").append(toIndentedString(triggeredForCatalogItem)).append("\n");
-    sb.append("    conditionIndex: ").append(toIndentedString(conditionIndex)).append("\n");
-    sb.append("    evaluationGroupID: ").append(toIndentedString(evaluationGroupID)).append("\n");
-    sb.append("    evaluationGroupMode: ").append(toIndentedString(evaluationGroupMode)).append("\n");
-    sb.append("    campaignRevisionId: ").append(toIndentedString(campaignRevisionId)).append("\n");
-    sb.append("    campaignRevisionVersionId: ").append(toIndentedString(campaignRevisionVersionId)).append("\n");
-    sb.append("    selectedPriceType: ").append(toIndentedString(selectedPriceType)).append("\n");
-    sb.append("    selectedPrice: ").append(toIndentedString(selectedPrice)).append("\n");
-    sb.append("    adjustmentReferenceId: ").append(toIndentedString(adjustmentReferenceId)).append("\n");
-    sb.append("    rewardId: ").append(toIndentedString(rewardId)).append("\n");
-    sb.append("    rewardIntegrationId: ").append(toIndentedString(rewardIntegrationId)).append("\n");
+    sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    props: ").append(toIndentedString(props)).append("\n");
-    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -745,7 +148,7 @@ public class EffectReserveCoupon {
     openapiFields = new HashSet<String>(Arrays.asList("experimentId", "campaignId", "rulesetId", "ruleIndex", "ruleName", "effectType", "triggeredByCoupon", "triggeredForCatalogItem", "conditionIndex", "evaluationGroupID", "evaluationGroupMode", "campaignRevisionId", "campaignRevisionVersionId", "selectedPriceType", "selectedPrice", "adjustmentReferenceId", "rewardId", "rewardIntegrationId", "props"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("campaignId", "rulesetId", "ruleIndex", "ruleName", "effectType", "props"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("props", "campaignId", "rulesetId", "ruleIndex", "ruleName", "effectType"));
   }
 
   /**
@@ -767,29 +170,6 @@ public class EffectReserveCoupon {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
-        JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("ruleName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ruleName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ruleName").toString()));
-      }
-      if (!jsonObj.get("effectType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effectType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("effectType").toString()));
-      }
-      // validate the required field `effectType`
-      EffectTypeEnum.validateJsonElement(jsonObj.get("effectType"));
-      if ((jsonObj.get("evaluationGroupMode") != null && !jsonObj.get("evaluationGroupMode").isJsonNull()) && !jsonObj.get("evaluationGroupMode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `evaluationGroupMode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("evaluationGroupMode").toString()));
-      }
-      if ((jsonObj.get("selectedPriceType") != null && !jsonObj.get("selectedPriceType").isJsonNull()) && !jsonObj.get("selectedPriceType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `selectedPriceType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("selectedPriceType").toString()));
-      }
-      if ((jsonObj.get("adjustmentReferenceId") != null && !jsonObj.get("adjustmentReferenceId").isJsonNull()) && !jsonObj.get("adjustmentReferenceId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `adjustmentReferenceId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("adjustmentReferenceId").toString()));
-      }
-      if ((jsonObj.get("rewardIntegrationId") != null && !jsonObj.get("rewardIntegrationId").isJsonNull()) && !jsonObj.get("rewardIntegrationId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rewardIntegrationId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rewardIntegrationId").toString()));
-      }
-      // validate the required field `props`
-      ReserveCouponEffectProps.validateJsonElement(jsonObj.get("props"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

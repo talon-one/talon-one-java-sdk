@@ -11,7 +11,7 @@
 |**type** | **String** | Identifies the block variant and determines which additional properties are present in it. |  |
 |**tags** | **List&lt;String&gt;** | Semantic labels attached to this block. |  [optional] [readonly] |
 |**name** | **String** | The human-readable label attached to the awarded points. |  |
-|**program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program points are added to. |  |
+|**program** | [**AwardLoyaltyPointsBlock1Program**](AwardLoyaltyPointsBlock1Program.md) |  |  |
 |**recipient** | [**RecipientEnum**](#RecipientEnum) | The customer profile that receives the points. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. |  |
 |**subledger** | **String** | The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program&#39;s main ledger instead of a subledger. |  |
 |**target** | [**AwardLoyaltyPointsTarget**](AwardLoyaltyPointsTarget.md) |  |  |

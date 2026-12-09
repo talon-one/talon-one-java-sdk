@@ -24,7 +24,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
-import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -53,7 +52,7 @@ import one.talon.JSON;
 /**
  * ExpiringPointsData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class ExpiringPointsData {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -97,11 +96,6 @@ public class ExpiringPointsData {
   @SerializedName(SERIALIZED_NAME_VALIDITY_DURATION)
   @javax.annotation.Nullable
   private String validityDuration;
-
-  public static final String SERIALIZED_NAME_TRANSACTION_U_U_I_D = "TransactionUUID";
-  @SerializedName(SERIALIZED_NAME_TRANSACTION_U_U_I_D)
-  @javax.annotation.Nullable
-  private UUID transactionUUID;
 
   public ExpiringPointsData() {
   }
@@ -274,27 +268,6 @@ public class ExpiringPointsData {
     this.markPropertyAsSet(SERIALIZED_NAME_VALIDITY_DURATION);
   }
 
-
-  public ExpiringPointsData transactionUUID(@javax.annotation.Nullable UUID transactionUUID) {
-    this.transactionUUID = transactionUUID;
-    this.markPropertyAsSet(SERIALIZED_NAME_TRANSACTION_U_U_I_D);
-    return this;
-  }
-
-  /**
-   * The identifier of the points addition transaction in the loyalty ledger  that the expiring points come from. Each entry in &#x60;Data&#x60; refers to the  points of one addition transaction.  You can use this property to match the expiring points with deductions  in the loyalty ledger. This shows whether the points expired unused or  were redeemed before they expired. 
-   * @return transactionUUID
-   */
-  @javax.annotation.Nullable
-  public UUID getTransactionUUID() {
-    return transactionUUID;
-  }
-
-  public void setTransactionUUID(@javax.annotation.Nullable UUID transactionUUID) {
-    this.transactionUUID = transactionUUID;
-    this.markPropertyAsSet(SERIALIZED_NAME_TRANSACTION_U_U_I_D);
-  }
-
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -372,14 +345,13 @@ public class ExpiringPointsData {
         Objects.equals(this.subledgerID, expiringPointsData.subledgerID) &&
         Objects.equals(this.created, expiringPointsData.created) &&
         Objects.equals(this.awaitsActivation, expiringPointsData.awaitsActivation) &&
-        Objects.equals(this.validityDuration, expiringPointsData.validityDuration) &&
-        Objects.equals(this.transactionUUID, expiringPointsData.transactionUUID)&&
+        Objects.equals(this.validityDuration, expiringPointsData.validityDuration)&&
         Objects.equals(this.additionalProperties, expiringPointsData.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(expiryDate, loyaltyProgramID, customerProfileID, amountOfExpiringPoints, subledgerID, created, awaitsActivation, validityDuration, transactionUUID, additionalProperties);
+    return Objects.hash(expiryDate, loyaltyProgramID, customerProfileID, amountOfExpiringPoints, subledgerID, created, awaitsActivation, validityDuration, additionalProperties);
   }
 
   @Override
@@ -394,7 +366,6 @@ public class ExpiringPointsData {
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    awaitsActivation: ").append(toIndentedString(awaitsActivation)).append("\n");
     sb.append("    validityDuration: ").append(toIndentedString(validityDuration)).append("\n");
-    sb.append("    transactionUUID: ").append(toIndentedString(transactionUUID)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -414,7 +385,7 @@ public class ExpiringPointsData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("ExpiryDate", "LoyaltyProgramID", "CustomerProfileID", "AmountOfExpiringPoints", "SubledgerID", "Created", "AwaitsActivation", "ValidityDuration", "TransactionUUID"));
+    openapiFields = new HashSet<String>(Arrays.asList("ExpiryDate", "LoyaltyProgramID", "CustomerProfileID", "AmountOfExpiringPoints", "SubledgerID", "Created", "AwaitsActivation", "ValidityDuration"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("ExpiryDate", "LoyaltyProgramID", "CustomerProfileID", "AmountOfExpiringPoints", "SubledgerID"));
@@ -448,9 +419,6 @@ public class ExpiringPointsData {
       }
       if ((jsonObj.get("ValidityDuration") != null && !jsonObj.get("ValidityDuration").isJsonNull()) && !jsonObj.get("ValidityDuration").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ValidityDuration` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ValidityDuration").toString()));
-      }
-      if ((jsonObj.get("TransactionUUID") != null && !jsonObj.get("TransactionUUID").isJsonNull()) && !jsonObj.get("TransactionUUID").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `TransactionUUID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("TransactionUUID").toString()));
       }
   }
 

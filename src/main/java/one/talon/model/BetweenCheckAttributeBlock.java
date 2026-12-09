@@ -24,8 +24,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
-import one.talon.model.CheckAttributeBlockBase1End;
-import one.talon.model.CheckAttributeBlockBase1Start;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -55,7 +53,7 @@ import one.talon.JSON;
 /**
  * BetweenCheckAttributeBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class BetweenCheckAttributeBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -203,12 +201,12 @@ public class BetweenCheckAttributeBlock {
   public static final String SERIALIZED_NAME_START = "start";
   @SerializedName(SERIALIZED_NAME_START)
   @javax.annotation.Nullable
-  private CheckAttributeBlockBase1Start start;
+  private Object start = null;
 
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
   @javax.annotation.Nullable
-  private CheckAttributeBlockBase1End end;
+  private Object end = null;
 
   public static final String SERIALIZED_NAME_START_INCLUSIVE = "startInclusive";
   @SerializedName(SERIALIZED_NAME_START_INCLUSIVE)
@@ -325,7 +323,7 @@ public class BetweenCheckAttributeBlock {
   }
 
   /**
-   * The attribute path identifier (e.g. \&quot;$Session.Total\&quot;), or a &#x60;MaskedTime&#x60; object for a day-of-week check.
+   * The attribute path identifier (e.g. \&quot;$Session.Total\&quot;).
    * @return attribute
    */
   @javax.annotation.Nullable
@@ -346,7 +344,7 @@ public class BetweenCheckAttributeBlock {
   }
 
   /**
-   * The comparison value for scalar operators. To compare only some parts of a time, use a &#x60;MaskedTime&#x60; object with &#x60;equals&#x60; or &#x60;not(equals)&#x60;, or a list of them with &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;. With &#x60;equals&#x60; or &#x60;not(equals)&#x60;, an RFC3339 timestamp matches on the date only.
+   * The comparison value for scalar operators.
    * @return value
    */
   @javax.annotation.Nullable
@@ -402,43 +400,43 @@ public class BetweenCheckAttributeBlock {
   }
 
 
-  public BetweenCheckAttributeBlock start(@javax.annotation.Nullable CheckAttributeBlockBase1Start start) {
+  public BetweenCheckAttributeBlock start(@javax.annotation.Nullable Object start) {
     this.start = start;
     this.markPropertyAsSet(SERIALIZED_NAME_START);
     return this;
   }
 
   /**
-   * Get start
+   * The start value for the &#x60;within&#x60; operator.
    * @return start
    */
   @javax.annotation.Nullable
-  public CheckAttributeBlockBase1Start getStart() {
+  public Object getStart() {
     return start;
   }
 
-  public void setStart(@javax.annotation.Nullable CheckAttributeBlockBase1Start start) {
+  public void setStart(@javax.annotation.Nullable Object start) {
     this.start = start;
     this.markPropertyAsSet(SERIALIZED_NAME_START);
   }
 
 
-  public BetweenCheckAttributeBlock end(@javax.annotation.Nullable CheckAttributeBlockBase1End end) {
+  public BetweenCheckAttributeBlock end(@javax.annotation.Nullable Object end) {
     this.end = end;
     this.markPropertyAsSet(SERIALIZED_NAME_END);
     return this;
   }
 
   /**
-   * Get end
+   * The end value for the &#x60;within&#x60; operator.
    * @return end
    */
   @javax.annotation.Nullable
-  public CheckAttributeBlockBase1End getEnd() {
+  public Object getEnd() {
     return end;
   }
 
-  public void setEnd(@javax.annotation.Nullable CheckAttributeBlockBase1End end) {
+  public void setEnd(@javax.annotation.Nullable Object end) {
     this.end = end;
     this.markPropertyAsSet(SERIALIZED_NAME_END);
   }
@@ -451,7 +449,7 @@ public class BetweenCheckAttributeBlock {
   }
 
   /**
-   * Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.
+   * When &#x60;true&#x60;, the &#x60;start&#x60; value is included in the range for the &#x60;within&#x60; operator.
    * @return startInclusive
    */
   @javax.annotation.Nullable
@@ -472,7 +470,7 @@ public class BetweenCheckAttributeBlock {
   }
 
   /**
-   * Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.
+   * When &#x60;true&#x60;, the &#x60;end&#x60; value is included in the range for the &#x60;within&#x60; operator.
    * @return endInclusive
    */
   @javax.annotation.Nullable
@@ -493,7 +491,7 @@ public class BetweenCheckAttributeBlock {
   }
 
   /**
-   * Whether to compare times without converting them to the time zone of the Application. Applies to &#x60;equals&#x60; and &#x60;not(equals)&#x60; with a &#x60;MaskedTime&#x60; object (default &#x60;false&#x60;) or an RFC3339 timestamp (default &#x60;true&#x60;). &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60; with a list of &#x60;MaskedTime&#x60; objects ignore this property and do not convert time zones. Must be &#x60;false&#x60; or omitted for &#x60;within&#x60; and &#x60;not(within)&#x60;.
+   * Indicates whether the &#x60;within&#x60; operator ignores time zones and compares the wall-clock time only. When &#x60;false&#x60;, time zones are taken into account.
    * @return timezoneInsensitive
    */
   @javax.annotation.Nullable
@@ -514,7 +512,7 @@ public class BetweenCheckAttributeBlock {
   }
 
   /**
-   * The set of values to match against for list operators. For location operators (&#x60;in&#x60;, &#x60;not(in)&#x60;), an array of objects with a &#x60;geometry&#x60; (see &#x60;GeoJSONGeometry&#x60;) and an optional &#x60;name&#x60;, or a string reference to a list attribute. For &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60;, a list of &#x60;MaskedTime&#x60; objects with the same components.
+   * The set of values to match against for list operators. For location operators (&#x60;in&#x60;, &#x60;not(in)&#x60;), an array of objects with a &#x60;geometry&#x60; (see &#x60;GeoJSONGeometry&#x60;) and an optional &#x60;name&#x60;, or a string reference to a list attribute.
    * @return values
    */
   @javax.annotation.Nullable
@@ -765,14 +763,6 @@ public class BetweenCheckAttributeBlock {
       }
       // validate the required field `operator`
       OperatorEnum.validateJsonElement(jsonObj.get("operator"));
-      // validate the optional field `start`
-      if (jsonObj.get("start") != null && !jsonObj.get("start").isJsonNull()) {
-        CheckAttributeBlockBase1Start.validateJsonElement(jsonObj.get("start"));
-      }
-      // validate the optional field `end`
-      if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
-        CheckAttributeBlockBase1End.validateJsonElement(jsonObj.get("end"));
-      }
       if (jsonObj.get("onFailure") != null && !jsonObj.get("onFailure").isJsonNull()) {
         JsonArray jsonArrayonFailure = jsonObj.getAsJsonArray("onFailure");
         if (jsonArrayonFailure != null) {

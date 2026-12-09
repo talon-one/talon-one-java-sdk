@@ -23,6 +23,7 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.UUID;
 import one.talon.model.AddFreeItemEffectProps;
+import one.talon.model.Effect;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

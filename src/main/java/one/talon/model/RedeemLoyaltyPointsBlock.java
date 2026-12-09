@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import one.talon.model.LoyaltyProgramBlockReference;
+import one.talon.model.RedeemLoyaltyPointsBlock1Program;
 import one.talon.model.RedeemLoyaltyPointsBlock1Value;
 
 import com.google.gson.Gson;
@@ -53,7 +53,7 @@ import one.talon.JSON;
 /**
  * RedeemLoyaltyPointsBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class RedeemLoyaltyPointsBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -76,7 +76,7 @@ public class RedeemLoyaltyPointsBlock {
   public static final String SERIALIZED_NAME_PROGRAM = "program";
   @SerializedName(SERIALIZED_NAME_PROGRAM)
   @javax.annotation.Nonnull
-  private LoyaltyProgramBlockReference program;
+  private RedeemLoyaltyPointsBlock1Program program;
 
   public static final String SERIALIZED_NAME_SUBLEDGER = "subledger";
   @SerializedName(SERIALIZED_NAME_SUBLEDGER)
@@ -150,22 +150,22 @@ public class RedeemLoyaltyPointsBlock {
 
 
 
-  public RedeemLoyaltyPointsBlock program(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public RedeemLoyaltyPointsBlock program(@javax.annotation.Nonnull RedeemLoyaltyPointsBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
     return this;
   }
 
   /**
-   * The loyalty program whose balance points are deducted from.
+   * Get program
    * @return program
    */
   @javax.annotation.Nonnull
-  public LoyaltyProgramBlockReference getProgram() {
+  public RedeemLoyaltyPointsBlock1Program getProgram() {
     return program;
   }
 
-  public void setProgram(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public void setProgram(@javax.annotation.Nonnull RedeemLoyaltyPointsBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
   }
@@ -385,7 +385,7 @@ public class RedeemLoyaltyPointsBlock {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       // validate the required field `program`
-      LoyaltyProgramBlockReference.validateJsonElement(jsonObj.get("program"));
+      RedeemLoyaltyPointsBlock1Program.validateJsonElement(jsonObj.get("program"));
       if (!jsonObj.get("subledger").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subledger` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subledger").toString()));
       }

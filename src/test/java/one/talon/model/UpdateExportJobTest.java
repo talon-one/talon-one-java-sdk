@@ -99,4 +99,12 @@ public class UpdateExportJobTest {
         // TODO: test allowConcurrentRuns
     }
 
+    /**
+     * Test the property 'overrideFilename'
+     */
+    @Test
+    public void overrideFilenameTest() {
+        // TODO: test overrideFilename
+    }
+
 }
