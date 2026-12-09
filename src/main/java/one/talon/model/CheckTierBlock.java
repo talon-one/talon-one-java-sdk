@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
-import one.talon.model.LoyaltyProgramBlockReference;
 import one.talon.model.TierBlockReference;
 
 import com.google.gson.Gson;
@@ -54,7 +53,7 @@ import one.talon.JSON;
 /**
  * CheckTierBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class CheckTierBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -141,11 +140,6 @@ public class CheckTierBlock {
   @javax.annotation.Nonnull
   private TierBlockReference tier;
 
-  public static final String SERIALIZED_NAME_PROGRAM = "program";
-  @SerializedName(SERIALIZED_NAME_PROGRAM)
-  @javax.annotation.Nullable
-  private LoyaltyProgramBlockReference program;
-
   public static final String SERIALIZED_NAME_ON_FAILURE = "onFailure";
   @SerializedName(SERIALIZED_NAME_ON_FAILURE)
   @javax.annotation.Nullable
@@ -156,16 +150,13 @@ public class CheckTierBlock {
 
   public CheckTierBlock(
      String id, 
-     List<String> tags, 
-     LoyaltyProgramBlockReference program
+     List<String> tags
   ) {
     this();
     this.id = id;
     this.markPropertyAsSet(SERIALIZED_NAME_ID);
     this.tags = tags;
     this.markPropertyAsSet(SERIALIZED_NAME_TAGS);
-    this.program = program;
-    this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
   }
 
   /**
@@ -274,17 +265,6 @@ public class CheckTierBlock {
   }
 
 
-  /**
-   * The loyalty program to which the the tier belongs.
-   * @return program
-   */
-  @javax.annotation.Nullable
-  public LoyaltyProgramBlockReference getProgram() {
-    return program;
-  }
-
-
-
   public CheckTierBlock onFailure(@javax.annotation.Nullable List<Block> onFailure) {
     this.onFailure = onFailure;
     this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
@@ -390,14 +370,13 @@ public class CheckTierBlock {
         Objects.equals(this.operator, checkTierBlock.operator) &&
         Objects.equals(this.subledger, checkTierBlock.subledger) &&
         Objects.equals(this.tier, checkTierBlock.tier) &&
-        Objects.equals(this.program, checkTierBlock.program) &&
         Objects.equals(this.onFailure, checkTierBlock.onFailure)&&
         Objects.equals(this.additionalProperties, checkTierBlock.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, tags, operator, subledger, tier, program, onFailure, additionalProperties);
+    return Objects.hash(id, type, tags, operator, subledger, tier, onFailure, additionalProperties);
   }
 
   @Override
@@ -410,7 +389,6 @@ public class CheckTierBlock {
     sb.append("    operator: ").append(toIndentedString(operator)).append("\n");
     sb.append("    subledger: ").append(toIndentedString(subledger)).append("\n");
     sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
-    sb.append("    program: ").append(toIndentedString(program)).append("\n");
     sb.append("    onFailure: ").append(toIndentedString(onFailure)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -431,7 +409,7 @@ public class CheckTierBlock {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "type", "tags", "operator", "subledger", "tier", "program", "onFailure"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "type", "tags", "operator", "subledger", "tier", "onFailure"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "operator", "subledger", "tier"));
@@ -477,10 +455,6 @@ public class CheckTierBlock {
       }
       // validate the required field `tier`
       TierBlockReference.validateJsonElement(jsonObj.get("tier"));
-      // validate the optional field `program`
-      if (jsonObj.get("program") != null && !jsonObj.get("program").isJsonNull()) {
-        LoyaltyProgramBlockReference.validateJsonElement(jsonObj.get("program"));
-      }
       if (jsonObj.get("onFailure") != null && !jsonObj.get("onFailure").isJsonNull()) {
         JsonArray jsonArrayonFailure = jsonObj.getAsJsonArray("onFailure");
         if (jsonArrayonFailure != null) {

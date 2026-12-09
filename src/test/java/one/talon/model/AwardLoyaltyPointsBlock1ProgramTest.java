@@ -19,25 +19,22 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-import one.talon.model.Block;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for CheckEventBlockBase
+ * Model tests for AwardLoyaltyPointsBlock1Program
  */
-public class CheckEventBlockBaseTest {
-    private final CheckEventBlockBase model = new CheckEventBlockBase();
+public class AwardLoyaltyPointsBlock1ProgramTest {
+    private final AwardLoyaltyPointsBlock1Program model = new AwardLoyaltyPointsBlock1Program();
 
     /**
-     * Model tests for CheckEventBlockBase
+     * Model tests for AwardLoyaltyPointsBlock1Program
      */
     @Test
-    public void testCheckEventBlockBase() {
-        // TODO: test CheckEventBlockBase
+    public void testAwardLoyaltyPointsBlock1Program() {
+        // TODO: test AwardLoyaltyPointsBlock1Program
     }
 
     /**
@@ -49,51 +46,19 @@ public class CheckEventBlockBaseTest {
     }
 
     /**
-     * Test the property 'type'
+     * Test the property 'name'
      */
     @Test
-    public void typeTest() {
-        // TODO: test type
+    public void nameTest() {
+        // TODO: test name
     }
 
     /**
-     * Test the property 'tags'
+     * Test the property 'title'
      */
     @Test
-    public void tagsTest() {
-        // TODO: test tags
-    }
-
-    /**
-     * Test the property 'operator'
-     */
-    @Test
-    public void operatorTest() {
-        // TODO: test operator
-    }
-
-    /**
-     * Test the property 'eventType'
-     */
-    @Test
-    public void eventTypeTest() {
-        // TODO: test eventType
-    }
-
-    /**
-     * Test the property 'matchers'
-     */
-    @Test
-    public void matchersTest() {
-        // TODO: test matchers
-    }
-
-    /**
-     * Test the property 'onFailure'
-     */
-    @Test
-    public void onFailureTest() {
-        // TODO: test onFailure
+    public void titleTest() {
+        // TODO: test title
     }
 
 }

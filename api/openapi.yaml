@@ -161,29 +161,18 @@ paths:
       description: |
         Get the details of the given customer session.
 
-        You can get the same data via other endpoints that also apply changes, which
-        can help you save requests and increase performance. See:
+        You can get the same data via other endpoints that also apply changes, which can help you save requests and increase performance. See:
 
-        - [Update customer
-        session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
-        - [Update customer
-        profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
+        - [Update customer session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
+        - [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
       operationId: getCustomerSession
       parameters:
       - description: |
-          The `integration ID` of the customer session. You set this ID when you
-          create a customer session.
+          The `integration ID` of the customer session. You set this ID when you create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign
-          Manager's **Sessions** menu, or via the
-
-          [List Application
-          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-          endpoint.
-
-          **Notes**:
-          - There is no length limit for this ID.
-          - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+          **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
         explode: false
         in: path
         name: customerSessionId
@@ -269,18 +258,14 @@ paths:
       operationId: updateCustomerSessionV2
       parameters:
       - description: |
-          Indicates whether to persist the changes. Changes are ignored when
-          `dry=true`.
+          Indicates whether to persist the changes. Changes are ignored when `dry=true`.
 
           When set to `true`:
-          - The endpoint considers **only** the payload that you pass when
-          **closing** the session.
+          - The endpoint considers **only** the payload that you pass when **closing** the session.
             When you do not use the `dry` parameter, the endpoint behaves as a typical PUT endpoint. Each update builds upon the previous ones.
-          - You can use the `evaluableCampaignIds` body property to select
-          specific campaigns to run.
+          - You can use the `evaluableCampaignIds` body property to select specific campaigns to run.
 
-          [See the
-          docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).
+          [See the docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).
         explode: true
         in: query
         name: dry
@@ -289,19 +274,11 @@ paths:
           type: boolean
         style: form
       - description: |
-          The `integration ID` of the customer session. You set this ID when you
-          create a customer session.
+          The `integration ID` of the customer session. You set this ID when you create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign
-          Manager's **Sessions** menu, or via the
-
-          [List Application
-          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-          endpoint.
-
-          **Notes**:
-          - There is no length limit for this ID.
-          - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+          **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
         explode: false
         in: path
         name: customerSessionId
@@ -507,9 +484,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/updateCustomerSessionV2_409_response"
-          description: |
-            Too many requests or limit reached - Avoid parallel requests. See the
-            [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests).
+          description: "Too many requests or limit reached - Avoid parallel requests.\
+            \ See the [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests)."
       security:
       - api_key_v1: []
       summary: Update customer session
@@ -535,8 +511,7 @@ paths:
       operationId: returnCartItems
       parameters:
       - description: |
-          Indicates whether to persist the changes. Changes are ignored when
-          `dry=true`.
+          Indicates whether to persist the changes. Changes are ignored when `dry=true`.
         explode: true
         in: query
         name: dry
@@ -545,15 +520,10 @@ paths:
           type: boolean
         style: form
       - description: |
-          The `integration ID` of the customer session. You set this ID when you
-          create a customer session.
+          The `integration ID` of the customer session. You set this ID when you create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign
-          Manager's **Sessions** menu, or via the
-
-          [List Application
-          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-          endpoint.
+          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
         explode: false
         in: path
         name: customerSessionId
@@ -562,8 +532,7 @@ paths:
           type: string
         style: simple
       - description: |
-          When set to `true`, reevaluates the updated session after items are returned.
-          Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.
+          When set to `true`, reevaluates the updated session after items are returned. Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.
         explode: true
         in: query
         name: runRuleEngine
@@ -700,15 +669,10 @@ paths:
       operationId: reopenCustomerSession
       parameters:
       - description: |
-          The `integration ID` of the customer session. You set this ID when you
-          create a customer session.
+          The `integration ID` of the customer session. You set this ID when you create a customer session.
 
-          You can see existing customer session integration IDs in the Campaign
-          Manager's **Sessions** menu, or via the
-
-          [List Application
-          session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-          endpoint.
+          You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+          [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
         explode: false
         in: path
         name: customerSessionId
@@ -818,17 +782,11 @@ paths:
       parameters:
       - description: |
           The integration identifier for this customer profile. Must be:
-
           - Unique within the deployment.
-
-          - Stable for the customer. Do not use an ID that the customer can update
-          themselves. For example, you can use a database ID.
-
+          - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.
 
           Once set, you cannot update this identifier.
-
-          **Note**:
-          It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+          **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
         explode: false
         in: path
         name: integrationId
@@ -840,8 +798,7 @@ paths:
           Indicates whether to run the Rule Engine.
 
           If `true`, the response includes:
-          - The effects generated by the triggered campaigns are returned in the
-          `effects` property.
+          - The effects generated by the triggered campaigns are returned in the `effects` property.
           - The created coupons and referral objects.
 
           If `false`:
@@ -857,11 +814,9 @@ paths:
           type: boolean
         style: form
       - description: |
-          (Only works when `runRuleEngine=true`) Indicates whether to persist the
-          changes. Changes are ignored when `dry=true`.
+          (Only works when `runRuleEngine=true`) Indicates whether to persist the changes. Changes are ignored when `dry=true`.
 
-          When set to `true`, you can use the `evaluableCampaignIds` body property
-          to select specific campaigns to run.
+          When set to `true`, you can use the `evaluableCampaignIds` body property to select specific campaigns to run.
         explode: true
         in: query
         name: dry
@@ -994,9 +949,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/updateCustomerProfileV2_409_response"
-          description: |
-            Too many requests or limit reached - Avoid parallel requests. See the
-            [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests).
+          description: "Too many requests or limit reached - Avoid parallel requests.\
+            \ See the [docs](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one#managing-parallel-requests)."
       security:
       - api_key_v1: []
       summary: Update customer profile
@@ -1353,12 +1307,9 @@ paths:
       - application/json
     put:
       description: |
-        Update the name of the given audience created by a third-party integration.
-        Sending a request to this endpoint does **not** trigger the Rule Engine.
+        Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.
 
-
-        To update the audience's members, use the [Update customer
-        profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
+        To update the audience's members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
       operationId: updateAudienceV2
       parameters:
       - description: The ID of the audience.
@@ -1491,8 +1442,7 @@ paths:
   /v2/audience_customers/{audienceId}/attributes:
     put:
       description: |
-        Update the specified profile attributes to the provided values for all
-        customers in the specified audience.
+        Update the specified profile attributes to the provided values for all customers in the specified audience.
       operationId: updateAudienceCustomersAttributes
       parameters:
       - description: The ID of the audience.
@@ -4486,8 +4436,6 @@ paths:
     post:
       description: |
         Create a campaign. A campaign is part of an Application and contains a set of rules.
-
-        You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
       operationId: createCampaign
       parameters:
       - $ref: "#/components/parameters/applicationId"
@@ -4734,10 +4682,9 @@ paths:
   /v2/applications/{applicationId}/campaigns/{campaignId}/rulesets:
     post:
       description: |-
-        Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign.
-        Only the first block of a rule can be a condition. Every other block must be an effect.
+        Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.
 
-        You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
+        Only the first block of a rule can be a condition. Every other block must be an effect.
       operationId: createRulesetV2
       parameters:
       - $ref: "#/components/parameters/applicationId"
@@ -11208,20 +11155,6 @@ paths:
                       - attr: size
                         op: GT
                         value: "45"
-              addPriceAdjustment:
-                summary: Add a price adjustment to an item in the catalog
-                value:
-                  actions:
-                  - type: ADD_PRICE_ADJUSTMENT
-                    payload:
-                      sku: "0000001234"
-                      adjustments:
-                      - priceType: Member Price
-                        price: 30
-                        referenceId: e6783d24-19f8-4c5a-8107-b68ade5fcfe
-                        effectiveFrom: 2026-10-20T15:00:00+02:00
-                        effectiveUntil: 2026-12-30T16:00:00+02:00
-                        contextId: special-sale
             schema:
               $ref: "#/components/schemas/CatalogSyncRequest"
         description: body
@@ -15647,10 +15580,7 @@ components:
         type: string
       style: form
     batchId:
-      description: |
-        Batch ID in coupon notification payloads to filter results by.
-
-        The value may contain `*` wildcards, for example `batch-2026*`. Without a wildcard, the value must match exactly. Matching is case-sensitive.
+      description: Batch ID in coupon notification payloads to filter results by.
       explode: true
       in: query
       name: batchId
@@ -15700,10 +15630,7 @@ components:
         type: string
       style: form
     couponCode:
-      description: |
-        Coupon code in coupon notification payloads to filter results by.
-
-        The value may contain `*` wildcards, for example `SUMMER*`. Without a wildcard, the value must match exactly. Matching is case-sensitive.
+      description: Coupon code in coupon notification payloads to filter results by.
       explode: true
       in: query
       name: couponCode
@@ -15734,10 +15661,7 @@ components:
         type: string
       style: form
     sku:
-      description: |
-        SKU in strikethrough notification payloads to filter results by. Results include notifications where at least one item matches.
-
-        The value may contain `*` wildcards, for example `SKU-*`. Without a wildcard, the value must match exactly. Matching is case-sensitive.
+      description: SKU in strikethrough notification payloads to filter results by.
       explode: true
       in: query
       name: sku
@@ -15955,29 +15879,6 @@ components:
     NewRulesetV2:
       content:
         application/json:
-          examples:
-            Full request:
-              summary: Check the event type
-              value:
-                promotionRules:
-                - title: Gold plan sign-up
-                  blocks:
-                  - type: checkEvent
-                    operator: ofType
-                    eventType: signup_completed
-                    matchers:
-                    - type: checkAttribute
-                      attribute: plan
-                      operator: equals
-                      value: gold
-            checkConnectedSession:
-              summary: Check for a connected session
-              value:
-                promotionRules:
-                - title: Event with a session
-                  blocks:
-                  - type: checkEvent
-                    operator: connectedToSession
           schema:
             $ref: "#/components/schemas/RulesetV2"
       description: body
@@ -16532,31 +16433,6 @@ components:
             $ref: "#/components/schemas/LoyaltyLedgerEntry"
           type: array
           default: null
-    MaskedTime:
-      description: "A time and the parts of it to compare. Use it as the `value` of\
-        \ `equals` or `not(equals)`, as list items with the same components for `oneOf`\
-        \ or `not(oneOf)`, or as both bounds of `within` or `not(within)`. For a day-of-week\
-        \ check, use it as the `attribute` of `oneOf` or `not(oneOf)`."
-      properties:
-        time:
-          description: The time to compare.
-          example: 2024-05-01T00:00:00Z
-        components:
-          description: "The parts of `time` to compare: `year`, `month`, `day`, `hour`\
-            \ or `minute`. `equals` and `not(equals)` also accept `second` unless\
-            \ `timezoneInsensitive` is `true`. A day-of-week `attribute` uses `dayOfWeek`."
-          example:
-          - year
-          - month
-          - day
-          items:
-            type: string
-          type: array
-          default: null
-      required:
-      - components
-      - time
-      title: MaskedTime
     NewAccountSignUp:
       allOf:
       - $ref: "#/components/schemas/LoginParams"
@@ -16617,8 +16493,6 @@ components:
           description: The type of notification.
           enum:
           - StrikethroughPrice
-          - PriceAdjustment
-          example: StrikethroughPrice
           type: string
         sentAt:
           description: Timestamp when the notification was sent by Talon.One. There
@@ -17354,113 +17228,79 @@ components:
         additionalCostTotal: 20
         cartItemAdditionalCostTotal: 15
         updated: 2020-02-08T14:15:22Z
-    EffectEntity:
-      description: "Definition of all properties that are present on all effects,\
-        \ independent of their type."
-      properties:
-        experimentId:
-          description: The ID of the experiment that campaign belongs to.
-          example: 12
-          format: int64
-          type: integer
-        campaignId:
-          description: The ID of the campaign that triggered this effect.
-          example: 244
-          format: int64
-          type: integer
-        rulesetId:
-          description: The ID of the ruleset that was active in the campaign when
-            this effect was triggered.
-          example: 73
-          format: int64
-          type: integer
-        ruleIndex:
-          description: The position of the rule that triggered this effect within
-            the ruleset.
-          example: 2
-          format: int64
-          type: integer
-        ruleName:
-          description: The name of the rule that triggered this effect.
-          example: Give 20% discount
-          type: string
-        effectType:
-          description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
-          example: rejectCoupon
-          type: string
-        triggeredByCoupon:
-          description: The ID of the coupon that was being evaluated when this effect
-            was triggered.
-          example: 4928
-          format: int64
-          type: integer
-        triggeredForCatalogItem:
-          description: The ID of the catalog item that was being evaluated when this
-            effect was triggered.
-          example: 786
-          format: int64
-          type: integer
-        conditionIndex:
-          description: The index of the condition that was triggered.
-          example: 786
-          format: int64
-          type: integer
-        evaluationGroupID:
-          description: "The ID of the evaluation group. For more information, see\
-            \ [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
-          example: 3
-          format: int64
-          type: integer
-        evaluationGroupMode:
-          description: "The evaluation mode of the evaluation group. For more information,\
-            \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
-          example: stackable
-          type: string
-        campaignRevisionId:
-          description: The revision ID of the campaign that was used when triggering
-            the effect.
-          example: 1
-          format: int64
-          type: integer
-        campaignRevisionVersionId:
-          description: The revision version ID of the campaign that was used when
-            triggering the effect.
-          example: 5
-          format: int64
-          type: integer
-        selectedPriceType:
-          description: The selected price type for the SKU targeted by this effect.
-          example: member
-          type: string
-        selectedPrice:
-          description: "The value of the selected price type to apply to the SKU targeted\
-            \ by this effect, before any discounts are applied."
-          example: 100
-          type: number
-        adjustmentReferenceId:
-          description: The reference identifier of the selected price adjustment for
-            this SKU. This is only returned if the `selectedPrice` resulted from a
-            price adjustment.
-          example: 68851723-e6fa-488f-ace9-112581e6c19b
-          format: uuid
-          type: string
-        rewardId:
-          description: The ID of the reward that was being evaluated when this effect
-            was triggered.
-          example: 7
-          format: int64
-          type: integer
-        rewardIntegrationId:
-          description: The integration ID of the specific customer reward whose usage
-            produced this effect.
-          example: reward-unlock-123
-          type: string
-      required:
-      - campaignId
-      - effectType
-      - ruleIndex
-      - ruleName
-      - rulesetId
+    Effect:
+      allOf:
+      - $ref: "#/components/schemas/EffectEntity"
+      description: The base type for all effects. Effect-specific models inherit these
+        shared properties.
+      discriminator:
+        mapping:
+          acceptCoupon: "#/components/schemas/EffectAcceptCoupon"
+          acceptReferral: "#/components/schemas/EffectAcceptReferral"
+          addFreeItem: "#/components/schemas/EffectAddFreeItem"
+          addLoyaltyPoints: "#/components/schemas/EffectAddLoyaltyPoints"
+          addNegativeLoyaltyPoints: "#/components/schemas/EffectAddNegativeLoyaltyPoints"
+          addToAudience: "#/components/schemas/EffectAddToAudience"
+          awardGiveaway: "#/components/schemas/EffectAwardGiveaway"
+          boostLoyaltyTier: "#/components/schemas/EffectBoostLoyaltyTier"
+          callApi: "#/components/schemas/EffectCallApi"
+          changeLoyaltyTierLevel: "#/components/schemas/EffectChangeLoyaltyTierLevel"
+          couponCreated: "#/components/schemas/EffectCouponCreated"
+          customEffect: "#/components/schemas/EffectCustomEffect"
+          deductLoyaltyPoints: "#/components/schemas/EffectDeductLoyaltyPoints"
+          error: "#/components/schemas/EffectError"
+          extendLoyaltyPointsExpiryDate: "#/components/schemas/EffectExtendLoyaltyPointsExpiryDate"
+          increaseAchievementProgress: "#/components/schemas/EffectIncreaseAchievementProgress"
+          increaseAchievementProgressPerItem: "#/components/schemas/EffectIncreaseAchievementProgressPerItem"
+          joinLoyaltyProgram: "#/components/schemas/EffectJoinLoyaltyProgram"
+          offsetNegativeLoyaltyPoints: "#/components/schemas/EffectOffsetNegativeLoyaltyPoints"
+          redeemReferral: "#/components/schemas/EffectRedeemReferral"
+          referralCreated: "#/components/schemas/EffectReferralCreated"
+          rejectCoupon: "#/components/schemas/EffectRejectCoupon"
+          rejectReferral: "#/components/schemas/EffectRejectReferral"
+          removeFromAudience: "#/components/schemas/EffectRemoveFromAudience"
+          reserveCoupon: "#/components/schemas/EffectReserveCoupon"
+          rollbackAddedLoyaltyPoints: "#/components/schemas/EffectRollbackAddedLoyaltyPoints"
+          rollbackCoupon: "#/components/schemas/EffectRollbackCoupon"
+          rollbackDeductedLoyaltyPoints: "#/components/schemas/EffectRollbackDeductedLoyaltyPoints"
+          rollbackDiscount: "#/components/schemas/EffectRollbackDiscount"
+          rollbackIncreasedAchievementProgress: "#/components/schemas/EffectRollbackIncreasedAchievementProgress"
+          rollbackIncreasedAchievementProgressPerItem: "#/components/schemas/EffectRollbackIncreasedAchievementProgressPerItem"
+          rollbackReferral: "#/components/schemas/EffectRollbackReferral"
+          rollbackTierBoost: "#/components/schemas/EffectRollbackTierBoost"
+          rollbackUseReward: "#/components/schemas/EffectRollbackUseReward"
+          set: "#/components/schemas/EffectSet"
+          setDiscount: "#/components/schemas/EffectSetDiscount"
+          setDiscountPerAdditionalCost: "#/components/schemas/EffectSetDiscountPerAdditionalCost"
+          setDiscountPerAdditionalCostPerItem: "#/components/schemas/EffectSetDiscountPerAdditionalCostPerItem"
+          setDiscountPerItem: "#/components/schemas/EffectSetDiscountPerItem"
+          setLoyaltyPointsExpiryDate: "#/components/schemas/EffectSetLoyaltyPointsExpiryDate"
+          showBundleMetadata: "#/components/schemas/EffectShowBundleMetadata"
+          showNotification: "#/components/schemas/EffectShowNotification"
+          startAchievementProgress: "#/components/schemas/EffectStartAchievementProgress"
+          unlockReward: "#/components/schemas/EffectUnlockReward"
+          useReward: "#/components/schemas/EffectUseReward"
+          willAwardGiveaway: "#/components/schemas/EffectWillAwardGiveaway"
+        propertyName: effectType
+      example:
+        experimentId: 12
+        campaignId: 244
+        rulesetId: 73
+        ruleIndex: 2
+        ruleName: Give 20% discount
+        effectType: rejectCoupon
+        triggeredByCoupon: 4928
+        triggeredForCatalogItem: 786
+        conditionIndex: 786
+        evaluationGroupID: 3
+        evaluationGroupMode: stackable
+        campaignRevisionId: 1
+        campaignRevisionVersionId: 5
+        selectedPriceType: member
+        selectedPrice: 100
+        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
+        rewardId: 7
+        rewardIntegrationId: reward-unlock-123
     AcceptCouponEffectProps:
       description: |-
         This effect indicates that the coupon code supplied was valid.
@@ -17498,30 +17338,21 @@ components:
       title: rollbackCoupon
     EffectRollbackCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackCoupon`.
-            enum:
-            - rollbackCoupon
-            type: string
           props:
             $ref: "#/components/schemas/RollbackCouponEffectProps"
         required:
         - effectType
         - props
         title: rollbackCoupon
+      x-talon-discriminator-value: rollbackCoupon
     EffectAcceptCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `acceptCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `acceptCoupon`.
-            enum:
-            - acceptCoupon
-            type: string
           props:
             $ref: "#/components/schemas/AcceptCouponEffectProps"
         required:
@@ -17530,27 +17361,7 @@ components:
         title: acceptCoupon
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackCoupon"
-      example:
-        experimentId: 12
-        campaignId: 244
-        rulesetId: 73
-        ruleIndex: 2
-        ruleName: Give 20% discount
-        effectType: acceptCoupon
-        triggeredByCoupon: 4928
-        triggeredForCatalogItem: 786
-        conditionIndex: 786
-        evaluationGroupID: 3
-        evaluationGroupMode: stackable
-        campaignRevisionId: 1
-        campaignRevisionVersionId: 5
-        selectedPriceType: member
-        selectedPrice: 100
-        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
-        rewardId: 7
-        rewardIntegrationId: reward-unlock-123
-        props:
-          value: COUP-XYZ789
+      x-talon-discriminator-value: acceptCoupon
     AcceptReferralEffectProps:
       description: |-
         This effect indicates that the referral code supplied is valid.
@@ -17585,30 +17396,21 @@ components:
       title: rollbackReferral
     EffectRollbackReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackReferral`.
-            enum:
-            - rollbackReferral
-            type: string
           props:
             $ref: "#/components/schemas/RollbackReferralEffectProps"
         required:
         - effectType
         - props
         title: rollbackReferral
+      x-talon-discriminator-value: rollbackReferral
     EffectAcceptReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `acceptReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `acceptReferral`.
-            enum:
-            - acceptReferral
-            type: string
           props:
             $ref: "#/components/schemas/AcceptReferralEffectProps"
         required:
@@ -17617,6 +17419,7 @@ components:
         title: acceptReferral
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackReferral"
+      x-talon-discriminator-value: acceptReferral
     AddFreeItemEffectProps:
       description: "This effect indicates that a free item should be added to the\
         \ shopping cart in the current session. In this example, add the SKU to the\
@@ -17643,20 +17446,16 @@ components:
       title: addFreeItem
     EffectAddFreeItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addFreeItem` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `addFreeItem`.
-            enum:
-            - addFreeItem
-            type: string
           props:
             $ref: "#/components/schemas/AddFreeItemEffectProps"
         required:
         - effectType
         - props
         title: addFreeItem
+      x-talon-discriminator-value: addFreeItem
     LoyaltyCardIdentifier:
       description: |
         The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`.
@@ -17835,31 +17634,22 @@ components:
       title: rollbackAddedLoyaltyPoints
     EffectRollbackAddedLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackAddedLoyaltyPoints` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackAddedLoyaltyPoints`.
-            enum:
-            - rollbackAddedLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/RollbackAddedLoyaltyPointsEffectProps"
         required:
         - effectType
         - props
         title: rollbackAddedLoyaltyPoints
+      x-talon-discriminator-value: rollbackAddedLoyaltyPoints
     EffectAddLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addLoyaltyPoints` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `addLoyaltyPoints`.
-            enum:
-            - addLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/AddLoyaltyPointsEffectProps"
         required:
@@ -17868,20 +17658,18 @@ components:
         title: addLoyaltyPoints
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackAddedLoyaltyPoints"
+      x-talon-discriminator-value: addLoyaltyPoints
     EffectAddNegativeLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addNegativeLoyaltyPoints` effect and its properties. See\
           \ [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
-        properties:
-          effectType:
-            description: An effect discriminator of type `addNegativeLoyaltyPoints`.
-            enum:
-            - addNegativeLoyaltyPoints
-            type: string
         required:
         - effectType
+        - props
         title: addNegativeLoyaltyPoints
+        type: object
+      x-talon-discriminator-value: addNegativeLoyaltyPoints
     AddToAudienceEffectProps:
       description: "This effect is triggered when a rule containing an [Update audience](https://docs.talon.one/docs/product/rules/effects/use-effects#update-an-audience)\
         \ effect with **Add customer to an audience** selected is validated. It indicates\
@@ -17915,20 +17703,16 @@ components:
       title: addToAudience
     EffectAddToAudience:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `addToAudience` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `addToAudience`.
-            enum:
-            - addToAudience
-            type: string
           props:
             $ref: "#/components/schemas/AddToAudienceEffectProps"
         required:
         - effectType
         - props
         title: addToAudience
+      x-talon-discriminator-value: addToAudience
     AwardGiveawayEffectProps:
       description: "This effect indicates the awarded giveaway item and to which profile\
         \ the item was awarded. Learn more about [giveaways](https://docs.talon.one/docs/product/giveaways/overview)."
@@ -17971,20 +17755,16 @@ components:
       title: awardGiveaway
     EffectAwardGiveaway:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `awardGiveaway` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `awardGiveaway`.
-            enum:
-            - awardGiveaway
-            type: string
           props:
             $ref: "#/components/schemas/AwardGiveawayEffectProps"
         required:
         - effectType
         - props
         title: awardGiveaway
+      x-talon-discriminator-value: awardGiveaway
     BoostLoyaltyTierEffectProps:
       description: "This effect indicates that the customer was temporarily placed\
         \ in a higher loyalty tier for a specified period, without any change to their\
@@ -18072,31 +17852,22 @@ components:
       title: rollbackTierBoost
     EffectRollbackTierBoost:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackTierBoost` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect of type `rollbackTierBoost`.
-            enum:
-            - rollbackTierBoost
-            type: string
           props:
             $ref: "#/components/schemas/RollbackTierBoostEffectProps"
         required:
         - effectType
         - props
         title: rollbackTierBoost
+      x-talon-discriminator-value: rollbackTierBoost
     EffectBoostLoyaltyTier:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `boostLoyaltyTier` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `boostLoyaltyTier`.
-            enum:
-            - boostLoyaltyTier
-            type: string
           props:
             $ref: "#/components/schemas/BoostLoyaltyTierEffectProps"
         required:
@@ -18105,6 +17876,7 @@ components:
         title: boostLoyaltyTier
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackTierBoost"
+      x-talon-discriminator-value: boostLoyaltyTier
     TriggerWebhookEffectProps:
       description: "This effect is triggered when a rule containing a [webhook effect](https://docs.talon.one/docs/product/rules/effects/available-effects#webhooks)\
         \ is validated. The details are shared with you for your information only.\
@@ -18125,20 +17897,16 @@ components:
       title: triggerWebhook
     EffectCallApi:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `callApi` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `callApi`.
-            enum:
-            - callApi
-            type: string
           props:
             $ref: "#/components/schemas/TriggerWebhookEffectProps"
         required:
         - effectType
         - props
         title: callApi
+      x-talon-discriminator-value: callApi
     ChangeLoyaltyTierLevelEffectProps:
       description: |-
         This effect indicates that a customer's loyalty tier has been upgraded.
@@ -18181,21 +17949,17 @@ components:
       title: changeLoyaltyTierLevel
     EffectChangeLoyaltyTierLevel:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `changeLoyaltyTierLevel` effect and its properties. See\
           \ [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `changeLoyaltyTierLevel`.
-            enum:
-            - changeLoyaltyTierLevel
-            type: string
           props:
             $ref: "#/components/schemas/ChangeLoyaltyTierLevelEffectProps"
         required:
         - effectType
         - props
         title: changeLoyaltyTierLevel
+      x-talon-discriminator-value: changeLoyaltyTierLevel
     CouponCreatedEffectProps:
       description: |-
         This effect indicates that a coupon was created.
@@ -18220,20 +17984,16 @@ components:
       title: couponCreated
     EffectCouponCreated:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `couponCreated` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `couponCreated`.
-            enum:
-            - couponCreated
-            type: string
           props:
             $ref: "#/components/schemas/CouponCreatedEffectProps"
         required:
         - effectType
         - props
         title: couponCreated
+      x-talon-discriminator-value: couponCreated
     CustomEffectProps:
       description: |-
         If you want to return data as an effect but no effect matches your use case, you can [create a custom effect](https://docs.talon.one/docs/dev/tutorials/create-custom-effects).
@@ -18291,20 +18051,16 @@ components:
       title: customEffect
     EffectCustomEffect:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `customEffect` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `customEffect`.
-            enum:
-            - customEffect
-            type: string
           props:
             $ref: "#/components/schemas/CustomEffectProps"
         required:
         - effectType
         - props
         title: customEffect
+      x-talon-discriminator-value: customEffect
     DeductLoyaltyPointsEffectProps:
       description: |-
         This effect is triggered when a customer redeems loyalty points. The points are deducted from their active point balance.
@@ -18425,32 +18181,23 @@ components:
       title: rollbackDeductedLoyaltyPoints
     EffectRollbackDeductedLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackDeductedLoyaltyPoints` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackDeductedLoyaltyPoints`.
-            enum:
-            - rollbackDeductedLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/RollbackDeductedLoyaltyPointsEffectProps"
         required:
         - effectType
         - props
         title: rollbackDeductedLoyaltyPoints
+      x-talon-discriminator-value: rollbackDeductedLoyaltyPoints
     EffectDeductLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `deductLoyaltyPoints` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `deductLoyaltyPoints`.
-            enum:
-            - deductLoyaltyPoints
-            type: string
           props:
             $ref: "#/components/schemas/DeductLoyaltyPointsEffectProps"
         required:
@@ -18459,6 +18206,7 @@ components:
         title: deductLoyaltyPoints
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDeductedLoyaltyPoints"
+      x-talon-discriminator-value: deductLoyaltyPoints
     ErrorEffectProps:
       description: This effect is triggered whenever an error occurs during rule evaluation.
         This effect only provides information about what the error is.
@@ -18473,20 +18221,16 @@ components:
       title: error
     EffectError:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `error` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `error`.
-            enum:
-            - error
-            type: string
           props:
             $ref: "#/components/schemas/ErrorEffectProps"
         required:
         - effectType
         - props
         title: error
+      x-talon-discriminator-value: error
     LoyaltyLedgerEntryExpiryDateChange:
       description: The properties specific to effects for changing the expiry dates
         of loyalty ledger entries.
@@ -18564,21 +18308,17 @@ components:
       title: extendLoyaltyPointsExpiryDate
     EffectExtendLoyaltyPointsExpiryDate:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `extendLoyaltyPointsExpiryDate` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `extendLoyaltyPointsExpiryDate`.
-            enum:
-            - extendLoyaltyPointsExpiryDate
-            type: string
           props:
             $ref: "#/components/schemas/ExtendLoyaltyPointsExpiryDateEffectProps"
         required:
         - effectType
         - props
         title: extendLoyaltyPointsExpiryDate
+      x-talon-discriminator-value: extendLoyaltyPointsExpiryDate
     IncreaseAchievementProgressEffectProps:
       description: |-
         This effect indicates that the customer's progress in an achievement was updated during the current session. It is triggered when a rule using the [Update customer progress](https://docs.talon.one/docs/product/rules/effects/use-effects#update-customer-progress) effect is successfully validated.
@@ -18678,32 +18418,23 @@ components:
       title: rollbackIncreasedAchievementProgress
     EffectRollbackIncreasedAchievementProgress:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackIncreasedAchievementProgress` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackIncreasedAchievementProgress`.
-            enum:
-            - rollbackIncreasedAchievementProgress
-            type: string
           props:
             $ref: "#/components/schemas/RollbackIncreasedAchievementProgressEffectProps"
         required:
         - effectType
         - props
         title: rollbackIncreasedAchievementProgress
+      x-talon-discriminator-value: rollbackIncreasedAchievementProgress
     EffectIncreaseAchievementProgress:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `increaseAchievementProgress` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `increaseAchievementProgress`.
-            enum:
-            - increaseAchievementProgress
-            type: string
           props:
             $ref: "#/components/schemas/IncreaseAchievementProgressEffectProps"
         required:
@@ -18712,6 +18443,7 @@ components:
         title: increaseAchievementProgress
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackIncreasedAchievementProgress"
+      x-talon-discriminator-value: increaseAchievementProgress
     IncreaseAchievementProgressPerItemEffectProps:
       description: |-
         This effect schema is returned when you use the **Update customer progress per item** effect in a rule.
@@ -18794,21 +18526,17 @@ components:
       title: increaseAchievementProgressPerItem
     EffectIncreaseAchievementProgressPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `increaseAchievementProgressPerItem` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `increaseAchievementProgressPerItem`.
-            enum:
-            - increaseAchievementProgressPerItem
-            type: string
           props:
             $ref: "#/components/schemas/IncreaseAchievementProgressPerItemEffectProps"
         required:
         - effectType
         - props
         title: increaseAchievementProgressPerItem
+      x-talon-discriminator-value: increaseAchievementProgressPerItem
     JoinLoyaltyProgramEffectProps:
       description: |
         This effect indicates that a customer profile was joined to a profile-based loyalty program with the specified join date.
@@ -18838,35 +18566,28 @@ components:
       title: joinLoyaltyProgram
     EffectJoinLoyaltyProgram:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `joinLoyaltyProgram` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `joinLoyaltyProgram`.
-            enum:
-            - joinLoyaltyProgram
-            type: string
           props:
             $ref: "#/components/schemas/JoinLoyaltyProgramEffectProps"
         required:
         - effectType
         - props
         title: joinLoyaltyProgram
+      x-talon-discriminator-value: joinLoyaltyProgram
     EffectOffsetNegativeLoyaltyPoints:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `offsetNegativeLoyaltyPoints` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
-        properties:
-          effectType:
-            description: An effect discriminator of type `offsetNegativeLoyaltyPoints`.
-            enum:
-            - offsetNegativeLoyaltyPoints
-            type: string
         required:
         - effectType
+        - props
         title: offsetNegativeLoyaltyPoints
+        type: object
+      x-talon-discriminator-value: offsetNegativeLoyaltyPoints
     RedeemReferralEffectProps:
       deprecated: true
       description: |
@@ -18889,14 +18610,9 @@ components:
       title: redeemReferral
     EffectRedeemReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `redeemReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `redeemReferral`.
-            enum:
-            - redeemReferral
-            type: string
           props:
             $ref: "#/components/schemas/RedeemReferralEffectProps"
         required:
@@ -18905,6 +18621,7 @@ components:
         title: redeemReferral
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackReferral"
+      x-talon-discriminator-value: redeemReferral
     ReferralCreatedEffectProps:
       description: "The `referralCreated` effect behaves similarly to [couponCreated](https://docs.talon.one/docs/dev/integration-api/api-effects#couponcreated).\
         \ If the `friendProfileIntegrationId` parameter is empty, the referral code\
@@ -18920,20 +18637,16 @@ components:
       title: referralCreated
     EffectReferralCreated:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `referralCreated` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `referralCreated`.
-            enum:
-            - referralCreated
-            type: string
           props:
             $ref: "#/components/schemas/ReferralCreatedEffectProps"
         required:
         - effectType
         - props
         title: referralCreated
+      x-talon-discriminator-value: referralCreated
     RejectCouponEffectProps:
       description: |-
         This effect indicates that the coupon code supplied couldn't be used.
@@ -18996,20 +18709,16 @@ components:
       title: rejectCoupon
     EffectRejectCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rejectCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rejectCoupon`.
-            enum:
-            - rejectCoupon
-            type: string
           props:
             $ref: "#/components/schemas/RejectCouponEffectProps"
         required:
         - effectType
         - props
         title: rejectCoupon
+      x-talon-discriminator-value: rejectCoupon
     RejectReferralEffectProps:
       description: This effect indicates that the provided referral code is invalid.
       example:
@@ -19070,20 +18779,16 @@ components:
       title: rejectReferral
     EffectRejectReferral:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rejectReferral` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rejectReferral`.
-            enum:
-            - rejectReferral
-            type: string
           props:
             $ref: "#/components/schemas/RejectReferralEffectProps"
         required:
         - effectType
         - props
         title: rejectReferral
+      x-talon-discriminator-value: rejectReferral
     RemoveFromAudienceEffectProps:
       description: "This effect is triggered when a rule containing an [Update audience](https://docs.talon.one/docs/product/rules/effects/use-effects#update-an-audience)\
         \ effect with **Remove customer from an audience** selected is validated.\
@@ -19117,21 +18822,17 @@ components:
       title: removeFromAudience
     EffectRemoveFromAudience:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `removeFromAudience` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `removeFromAudience`.
-            enum:
-            - removeFromAudience
-            type: string
           props:
             $ref: "#/components/schemas/RemoveFromAudienceEffectProps"
         required:
         - effectType
         - props
         title: removeFromAudience
+      x-talon-discriminator-value: removeFromAudience
     ReserveCouponEffectProps:
       description: |-
         This effect indicates that the given coupon code was reserved for the given customer.
@@ -19159,20 +18860,16 @@ components:
       title: reserveCoupon
     EffectReserveCoupon:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `reserveCoupon` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `reserveCoupon`.
-            enum:
-            - reserveCoupon
-            type: string
           props:
             $ref: "#/components/schemas/ReserveCouponEffectProps"
         required:
         - effectType
         - props
         title: reserveCoupon
+      x-talon-discriminator-value: reserveCoupon
     RollbackDiscountEffectProps:
       description: |-
         This effect indicates that a discounted session, cart item, or additional cost has been cancelled or partially returned. This effect can only happen when you set the status of a session to `cancel` or the status changes to `partially_returned`.
@@ -19225,20 +18922,16 @@ components:
       title: rollbackDiscount
     EffectRollbackDiscount:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackDiscount` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackDiscount`.
-            enum:
-            - rollbackDiscount
-            type: string
           props:
             $ref: "#/components/schemas/RollbackDiscountEffectProps"
         required:
         - effectType
         - props
         title: rollbackDiscount
+      x-talon-discriminator-value: rollbackDiscount
     RollbackIncreasedAchievementProgressPerItemEffectProps:
       description: |-
         This effect schema is returned when you cancel or [reopen a customer session](https://docs.talon.one/integration-api#tag/Customer-sessions/operation/reopenCustomerSession) that previously validated the **Update customer progress per item** effect.
@@ -19314,21 +19007,17 @@ components:
       title: rollbackIncreasedAchievementProgressPerItem
     EffectRollbackIncreasedAchievementProgressPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackIncreasedAchievementProgressPerItem` effect and\
           \ its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackIncreasedAchievementProgressPerItem`.
-            enum:
-            - rollbackIncreasedAchievementProgressPerItem
-            type: string
           props:
             $ref: "#/components/schemas/RollbackIncreasedAchievementProgressPerItemEffectProps"
         required:
         - effectType
         - props
         title: rollbackIncreasedAchievementProgressPerItem
+      x-talon-discriminator-value: rollbackIncreasedAchievementProgressPerItem
     RollbackUseRewardEffectProps:
       description: This effect is triggered when a reward usage has been rolled back
         by a session cancellation.
@@ -19358,21 +19047,17 @@ components:
       title: rollbackUseReward
     EffectRollbackUseReward:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `rollbackUseReward` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `rollbackUseReward`.
-            enum:
-            - rollbackUseReward
-            type: string
           props:
             $ref: "#/components/schemas/RollbackUseRewardEffectProps"
         required:
         - effectType
         - props
         title: rollbackUseReward
+      x-talon-discriminator-value: rollbackUseReward
     UpdateAttributeEffectProps:
       description: "This effect indicates that a rule containing an [Update attribute\
         \ value](https://docs.talon.one/docs/product/rules/effects/available-effects#update-effects)\
@@ -19394,20 +19079,16 @@ components:
       title: set
     EffectSet:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `set` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `set`.
-            enum:
-            - set
-            type: string
           props:
             $ref: "#/components/schemas/UpdateAttributeEffectProps"
         required:
         - effectType
         - props
         title: set
+      x-talon-discriminator-value: set
     SetDiscountEffectProps:
       description: |-
         This effect indicates that a discount should be set on the total shopping cart value of the current order with the given label and amount.
@@ -19447,14 +19128,9 @@ components:
       title: setDiscount
     EffectSetDiscount:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscount` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscount`.
-            enum:
-            - setDiscount
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountEffectProps"
         required:
@@ -19463,6 +19139,7 @@ components:
         title: setDiscount
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-talon-discriminator-value: setDiscount
     SetDiscountPerAdditionalCostEffectProps:
       description: |-
         This effect indicates that a discount that should be applied on a specific additional cost. It is triggered whenever a rule containing a **Discount additional cost** effect is validated.
@@ -19500,15 +19177,10 @@ components:
       title: setDiscountPerAdditionalCost
     EffectSetDiscountPerAdditionalCost:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscountPerAdditionalCost` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscountPerAdditionalCost`.
-            enum:
-            - setDiscountPerAdditionalCost
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountPerAdditionalCostEffectProps"
         required:
@@ -19517,6 +19189,7 @@ components:
         title: setDiscountPerAdditionalCost
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-talon-discriminator-value: setDiscountPerAdditionalCost
     SetDiscountPerAdditionalCostPerItemEffectProps:
       description: |-
         This effect indicates that a discount of a specific additional cost within a specific item should be applied. It gets triggered whenever a rule containing a **Discount additional cost per item** effect is validated.
@@ -19567,15 +19240,10 @@ components:
       title: setDiscountPerAdditionalCostPerItem
     EffectSetDiscountPerAdditionalCostPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscountPerAdditionalCostPerItem` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscountPerAdditionalCostPerItem`.
-            enum:
-            - setDiscountPerAdditionalCostPerItem
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountPerAdditionalCostPerItemEffectProps"
         required:
@@ -19584,6 +19252,7 @@ components:
         title: setDiscountPerAdditionalCostPerItem
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-talon-discriminator-value: setDiscountPerAdditionalCostPerItem
     SetDiscountPerItemEffectProps:
       description: |-
         This effect schema is returned when you use the **Discount individual items**, **Discount individual items pro rata**, or **Discount individual item in bundles** effect in a rule.
@@ -19675,15 +19344,10 @@ components:
       title: setDiscountPerItem
     EffectSetDiscountPerItem:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setDiscountPerItem` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setDiscountPerItem`.
-            enum:
-            - setDiscountPerItem
-            type: string
           props:
             $ref: "#/components/schemas/SetDiscountPerItemEffectProps"
         required:
@@ -19692,6 +19356,7 @@ components:
         title: setDiscountPerItem
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-talon-discriminator-value: setDiscountPerItem
     SetLoyaltyPointsExpiryDateEffectProps:
       description: |
         This effect updates the expiry date of all active, pending, and unlimited point transactions to a specific date.
@@ -19728,21 +19393,17 @@ components:
       title: setLoyaltyPointsExpiryDate
     EffectSetLoyaltyPointsExpiryDate:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `setLoyaltyPointsExpiryDate` effect and its properties.\
           \ See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `setLoyaltyPointsExpiryDate`.
-            enum:
-            - setLoyaltyPointsExpiryDate
-            type: string
           props:
             $ref: "#/components/schemas/SetLoyaltyPointsExpiryDateEffectProps"
         required:
         - effectType
         - props
         title: setLoyaltyPointsExpiryDate
+      x-talon-discriminator-value: setLoyaltyPointsExpiryDate
     ShowBundleMetadataEffectProps:
       deprecated: true
       description: |-
@@ -19784,21 +19445,17 @@ components:
       title: showBundleMetadata
     EffectShowBundleMetadata:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `showBundleMetadata` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `showBundleMetadata`.
-            enum:
-            - showBundleMetadata
-            type: string
           props:
             $ref: "#/components/schemas/ShowBundleMetadataEffectProps"
         required:
         - effectType
         - props
         title: showBundleMetadata
+      x-talon-discriminator-value: showBundleMetadata
     ShowNotificationEffectProps:
       description: |-
         You can use notifications to inform customers of certain events. There are four types of notification messages:
@@ -19832,20 +19489,16 @@ components:
       title: showNotification
     EffectShowNotification:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `showNotification` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `showNotification`.
-            enum:
-            - showNotification
-            type: string
           props:
             $ref: "#/components/schemas/ShowNotificationEffectProps"
         required:
         - effectType
         - props
         title: showNotification
+      x-talon-discriminator-value: showNotification
     StartAchievementProgressEffectProps:
       description: "This effect indicates that the customer's progress in an achievement\
         \ was started during \nthe current session. The Rule Engine creates a progress\
@@ -19932,21 +19585,17 @@ components:
       title: startAchievementProgress
     EffectStartAchievementProgress:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `startAchievementProgress` effect and its properties. See\
           \ [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `startAchievementProgress`.
-            enum:
-            - startAchievementProgress
-            type: string
           props:
             $ref: "#/components/schemas/StartAchievementProgressEffectProps"
         required:
         - effectType
         - props
         title: startAchievementProgress
+      x-talon-discriminator-value: startAchievementProgress
     UnlockRewardEffectProps:
       description: The properties specific to the "unlockReward" effect. This gets
         triggered whenever a validated rule unlocks a reward for a customer profile.
@@ -19999,20 +19648,16 @@ components:
       title: unlockReward
     EffectUnlockReward:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `unlockReward` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `unlockReward`.
-            enum:
-            - unlockReward
-            type: string
           props:
             $ref: "#/components/schemas/UnlockRewardEffectProps"
         required:
         - effectType
         - props
         title: unlockReward
+      x-talon-discriminator-value: unlockReward
     UseRewardEffectProps:
       description: This effect is triggered when a rule that uses a customer's unlocked
         reward is validated during session evaluation.
@@ -20042,14 +19687,9 @@ components:
       title: useReward
     EffectUseReward:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `useReward` effect and its properties. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `useReward`.
-            enum:
-            - useReward
-            type: string
           props:
             $ref: "#/components/schemas/UseRewardEffectProps"
         required:
@@ -20058,6 +19698,7 @@ components:
         title: useReward
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackUseReward"
+      x-talon-discriminator-value: useReward
     WillAwardGiveawayEffectProps:
       description: |-
         The equivalent of the `awardGiveaway` effect but returned when updating a session with any state other than `closed`. This ensures no giveaway codes are leaked when they are still not guaranteed to be awarded.
@@ -20089,118 +19730,125 @@ components:
       title: willAwardGiveaway
     EffectWillAwardGiveaway:
       allOf:
-      - $ref: "#/components/schemas/EffectEntity"
+      - $ref: "#/components/schemas/Effect"
       - description: "The `willAwardGiveaway` effect and its properties. See [API\
           \ effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
         properties:
-          effectType:
-            description: An effect discriminator of type `willAwardGiveaway`.
-            enum:
-            - willAwardGiveaway
-            type: string
           props:
             $ref: "#/components/schemas/WillAwardGiveawayEffectProps"
         required:
         - effectType
         - props
         title: willAwardGiveaway
-    Effect:
-      discriminator:
-        mapping:
-          acceptCoupon: "#/components/schemas/EffectAcceptCoupon"
-          acceptReferral: "#/components/schemas/EffectAcceptReferral"
-          addFreeItem: "#/components/schemas/EffectAddFreeItem"
-          addLoyaltyPoints: "#/components/schemas/EffectAddLoyaltyPoints"
-          addNegativeLoyaltyPoints: "#/components/schemas/EffectAddNegativeLoyaltyPoints"
-          addToAudience: "#/components/schemas/EffectAddToAudience"
-          awardGiveaway: "#/components/schemas/EffectAwardGiveaway"
-          boostLoyaltyTier: "#/components/schemas/EffectBoostLoyaltyTier"
-          callApi: "#/components/schemas/EffectCallApi"
-          changeLoyaltyTierLevel: "#/components/schemas/EffectChangeLoyaltyTierLevel"
-          couponCreated: "#/components/schemas/EffectCouponCreated"
-          customEffect: "#/components/schemas/EffectCustomEffect"
-          deductLoyaltyPoints: "#/components/schemas/EffectDeductLoyaltyPoints"
-          error: "#/components/schemas/EffectError"
-          extendLoyaltyPointsExpiryDate: "#/components/schemas/EffectExtendLoyaltyPointsExpiryDate"
-          increaseAchievementProgress: "#/components/schemas/EffectIncreaseAchievementProgress"
-          increaseAchievementProgressPerItem: "#/components/schemas/EffectIncreaseAchievementProgressPerItem"
-          joinLoyaltyProgram: "#/components/schemas/EffectJoinLoyaltyProgram"
-          offsetNegativeLoyaltyPoints: "#/components/schemas/EffectOffsetNegativeLoyaltyPoints"
-          redeemReferral: "#/components/schemas/EffectRedeemReferral"
-          referralCreated: "#/components/schemas/EffectReferralCreated"
-          rejectCoupon: "#/components/schemas/EffectRejectCoupon"
-          rejectReferral: "#/components/schemas/EffectRejectReferral"
-          removeFromAudience: "#/components/schemas/EffectRemoveFromAudience"
-          reserveCoupon: "#/components/schemas/EffectReserveCoupon"
-          rollbackAddedLoyaltyPoints: "#/components/schemas/EffectRollbackAddedLoyaltyPoints"
-          rollbackCoupon: "#/components/schemas/EffectRollbackCoupon"
-          rollbackDeductedLoyaltyPoints: "#/components/schemas/EffectRollbackDeductedLoyaltyPoints"
-          rollbackDiscount: "#/components/schemas/EffectRollbackDiscount"
-          rollbackIncreasedAchievementProgress: "#/components/schemas/EffectRollbackIncreasedAchievementProgress"
-          rollbackIncreasedAchievementProgressPerItem: "#/components/schemas/EffectRollbackIncreasedAchievementProgressPerItem"
-          rollbackReferral: "#/components/schemas/EffectRollbackReferral"
-          rollbackTierBoost: "#/components/schemas/EffectRollbackTierBoost"
-          rollbackUseReward: "#/components/schemas/EffectRollbackUseReward"
-          set: "#/components/schemas/EffectSet"
-          setDiscount: "#/components/schemas/EffectSetDiscount"
-          setDiscountPerAdditionalCost: "#/components/schemas/EffectSetDiscountPerAdditionalCost"
-          setDiscountPerAdditionalCostPerItem: "#/components/schemas/EffectSetDiscountPerAdditionalCostPerItem"
-          setDiscountPerItem: "#/components/schemas/EffectSetDiscountPerItem"
-          setLoyaltyPointsExpiryDate: "#/components/schemas/EffectSetLoyaltyPointsExpiryDate"
-          showBundleMetadata: "#/components/schemas/EffectShowBundleMetadata"
-          showNotification: "#/components/schemas/EffectShowNotification"
-          startAchievementProgress: "#/components/schemas/EffectStartAchievementProgress"
-          unlockReward: "#/components/schemas/EffectUnlockReward"
-          useReward: "#/components/schemas/EffectUseReward"
-          willAwardGiveaway: "#/components/schemas/EffectWillAwardGiveaway"
-        propertyName: effectType
-      oneOf:
-      - $ref: "#/components/schemas/EffectAcceptCoupon"
-      - $ref: "#/components/schemas/EffectAcceptReferral"
-      - $ref: "#/components/schemas/EffectAddFreeItem"
-      - $ref: "#/components/schemas/EffectAddLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectAddNegativeLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectAddToAudience"
-      - $ref: "#/components/schemas/EffectAwardGiveaway"
-      - $ref: "#/components/schemas/EffectBoostLoyaltyTier"
-      - $ref: "#/components/schemas/EffectCallApi"
-      - $ref: "#/components/schemas/EffectChangeLoyaltyTierLevel"
-      - $ref: "#/components/schemas/EffectCouponCreated"
-      - $ref: "#/components/schemas/EffectCustomEffect"
-      - $ref: "#/components/schemas/EffectDeductLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectError"
-      - $ref: "#/components/schemas/EffectExtendLoyaltyPointsExpiryDate"
-      - $ref: "#/components/schemas/EffectIncreaseAchievementProgress"
-      - $ref: "#/components/schemas/EffectIncreaseAchievementProgressPerItem"
-      - $ref: "#/components/schemas/EffectJoinLoyaltyProgram"
-      - $ref: "#/components/schemas/EffectOffsetNegativeLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectRedeemReferral"
-      - $ref: "#/components/schemas/EffectReferralCreated"
-      - $ref: "#/components/schemas/EffectRejectCoupon"
-      - $ref: "#/components/schemas/EffectRejectReferral"
-      - $ref: "#/components/schemas/EffectRemoveFromAudience"
-      - $ref: "#/components/schemas/EffectReserveCoupon"
-      - $ref: "#/components/schemas/EffectRollbackAddedLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectRollbackCoupon"
-      - $ref: "#/components/schemas/EffectRollbackDeductedLoyaltyPoints"
-      - $ref: "#/components/schemas/EffectRollbackDiscount"
-      - $ref: "#/components/schemas/EffectRollbackIncreasedAchievementProgress"
-      - $ref: "#/components/schemas/EffectRollbackIncreasedAchievementProgressPerItem"
-      - $ref: "#/components/schemas/EffectRollbackReferral"
-      - $ref: "#/components/schemas/EffectRollbackTierBoost"
-      - $ref: "#/components/schemas/EffectRollbackUseReward"
-      - $ref: "#/components/schemas/EffectSet"
-      - $ref: "#/components/schemas/EffectSetDiscount"
-      - $ref: "#/components/schemas/EffectSetDiscountPerAdditionalCost"
-      - $ref: "#/components/schemas/EffectSetDiscountPerAdditionalCostPerItem"
-      - $ref: "#/components/schemas/EffectSetDiscountPerItem"
-      - $ref: "#/components/schemas/EffectSetLoyaltyPointsExpiryDate"
-      - $ref: "#/components/schemas/EffectShowBundleMetadata"
-      - $ref: "#/components/schemas/EffectShowNotification"
-      - $ref: "#/components/schemas/EffectStartAchievementProgress"
-      - $ref: "#/components/schemas/EffectUnlockReward"
-      - $ref: "#/components/schemas/EffectUseReward"
-      - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      x-talon-discriminator-value: willAwardGiveaway
+    EffectEntity:
+      description: "Definition of all properties that are present on all effects,\
+        \ independent of their type."
+      properties:
+        experimentId:
+          description: The ID of the experiment that campaign belongs to.
+          example: 12
+          format: int64
+          type: integer
+        campaignId:
+          description: The ID of the campaign that triggered this effect.
+          example: 244
+          format: int64
+          type: integer
+        rulesetId:
+          description: The ID of the ruleset that was active in the campaign when
+            this effect was triggered.
+          example: 73
+          format: int64
+          type: integer
+        ruleIndex:
+          description: The position of the rule that triggered this effect within
+            the ruleset.
+          example: 2
+          format: int64
+          type: integer
+        ruleName:
+          description: The name of the rule that triggered this effect.
+          example: Give 20% discount
+          type: string
+        effectType:
+          description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
+          example: rejectCoupon
+          type: string
+          x-setter-visibility: protected
+        triggeredByCoupon:
+          description: The ID of the coupon that was being evaluated when this effect
+            was triggered.
+          example: 4928
+          format: int64
+          type: integer
+        triggeredForCatalogItem:
+          description: The ID of the catalog item that was being evaluated when this
+            effect was triggered.
+          example: 786
+          format: int64
+          type: integer
+        conditionIndex:
+          description: The index of the condition that was triggered.
+          example: 786
+          format: int64
+          type: integer
+        evaluationGroupID:
+          description: "The ID of the evaluation group. For more information, see\
+            \ [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: 3
+          format: int64
+          type: integer
+        evaluationGroupMode:
+          description: "The evaluation mode of the evaluation group. For more information,\
+            \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: stackable
+          type: string
+        campaignRevisionId:
+          description: The revision ID of the campaign that was used when triggering
+            the effect.
+          example: 1
+          format: int64
+          type: integer
+        campaignRevisionVersionId:
+          description: The revision version ID of the campaign that was used when
+            triggering the effect.
+          example: 5
+          format: int64
+          type: integer
+        selectedPriceType:
+          description: The selected price type for the SKU targeted by this effect.
+          example: member
+          type: string
+        selectedPrice:
+          description: "The value of the selected price type to apply to the SKU targeted\
+            \ by this effect, before any discounts are applied."
+          example: 100
+          type: number
+        adjustmentReferenceId:
+          description: The reference identifier of the selected price adjustment for
+            this SKU. This is only returned if the `selectedPrice` resulted from a
+            price adjustment.
+          example: 68851723-e6fa-488f-ace9-112581e6c19b
+          format: uuid
+          type: string
+        rewardId:
+          description: The ID of the reward that was being evaluated when this effect
+            was triggered.
+          example: 7
+          format: int64
+          type: integer
+        rewardIntegrationId:
+          description: The integration ID of the specific customer reward whose usage
+            produced this effect.
+          example: reward-unlock-123
+          type: string
+      required:
+      - campaignId
+      - effectType
+      - ruleIndex
+      - ruleName
+      - rulesetId
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
@@ -20311,7 +19959,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -20324,14 +19972,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -20344,8 +19990,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerSession:
           $ref: "#/components/schemas/CustomerSessionV2"
@@ -20464,7 +20108,9 @@ components:
           format: int64
           type: integer
     IntegrationRequest:
-      description: The body of a V2 integration API request (customer session update).
+      description: "The body of a V2 integration API request (customer session update).\
+        \ Next to the customer session details, this contains an optional listing\
+        \ of extra properties that should be returned in the response."
       example:
         customerSession: ""
         responseContent:
@@ -21952,15 +21598,11 @@ components:
             \ \nit was not selected for evaluation. For example, another campaign\
             \ in the \nsame evaluation group took precedence.\n\n- `AUDIENCE_NOT_MATCHED`:\
             \ The campaign was not evaluated because the \ncustomer profile is not\
-            \ a member of any audience that the campaign targets.\n\n- `STORE_NOT_MATCHED`:\
-            \ The campaign was not evaluated because it is linked\nto specific stores,\
-            \ and the session contains no `storeIntegrationId` or the store is not\
-            \ linked\nto the campaign.\n"
+            \ a member of any audience that the campaign targets.\n"
           enum:
           - ALL_RULES_FAILED
           - SKIPPED
           - AUDIENCE_NOT_MATCHED
-          - STORE_NOT_MATCHED
           type: string
       required:
       - failureCode
@@ -22241,13 +21883,6 @@ components:
         details: details
         evaluationGroupID: 3
         evaluationGroupMode: stackable
-        budgetAction: setDiscount
-        budgetLimit: 10000
-        budgetCounter: 9000
-        budgetDelta: 2000
-        budgetEntities:
-        - Campaign
-        - Profile
       properties:
         campaignID:
           description: The ID of the campaign that contains the rule that failed.
@@ -22319,41 +21954,6 @@ components:
             \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
           example: stackable
           type: string
-        budgetAction:
-          description: The limitable action of the budget limit that was reached.
-          example: setDiscount
-          type: string
-        budgetLimit:
-          description: The configured budget limit that was reached.
-          example: 10000
-          type: number
-        budgetCounter:
-          description: The value of the budget counter at the time the limit was reached.
-          example: 9000
-          type: number
-        budgetDelta:
-          description: The value that the budget counter was about to be increased
-            by when the budget limit was reached. Adding this value to `budgetCounter`
-            will exceed `budgetLimit`.
-          example: 2000
-          type: number
-        budgetEntities:
-          description: The entities that the reached budget limit applies to.
-          example:
-          - Campaign
-          - Profile
-          items:
-            enum:
-            - Campaign
-            - Coupon
-            - Referral
-            - Profile
-            - Identifier
-            - Store
-            - Session
-            type: string
-          type: array
-          default: null
       required:
       - campaignID
       - campaignName
@@ -24039,7 +23639,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24052,14 +23652,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24072,8 +23670,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -24091,13 +23687,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -24114,13 +23703,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -24379,7 +23961,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24392,14 +23974,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24412,8 +23992,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         effects:
           description: "The effects generated by the rules in your running campaigns.\
@@ -24477,24 +24055,14 @@ components:
       - $ref: "#/components/schemas/NewCustomerProfile"
       - $ref: "#/components/schemas/EvaluableCampaignIds"
       - $ref: "#/components/schemas/ResponseContentObject"
-      - description: The body of a V2 integration API request.
+      - description: "The body of a V2 integration API request (customer profile update).\
+          \ Next to the customer profile details, this contains an optional listing\
+          \ of extra properties that should be returned in the response."
         properties:
           audiencesChanges:
             allOf:
             - $ref: "#/components/schemas/ProfileAudiencesChanges"
             description: Audiences memberships changes for this profile.
-          loyaltyCards:
-            description: "The identifier of the loyalty card linked to this customer\
-              \ profile. You \ncan provide only one loyalty card.\n\n**Note**: This\
-              \ property is allowed only when the `runRuleEngine` query \nparameter\
-              \ is `true`. Otherwise, the request fails with a `400` error.\n"
-            example:
-            - loyalty-card-1
-            items:
-              type: string
-            maxItems: 1
-            type: array
-            default: null
           rewardIntegrationIds:
             description: |
               The integration IDs of the unlocked rewards that can be used in this request.
@@ -24516,8 +24084,6 @@ components:
         - triggeredCampaigns
         - customerProfile
         audiencesChanges: ""
-        loyaltyCards:
-        - loyalty-card-1
         rewardIntegrationIds:
         - 5c0b5e6d-3f8a-4c2b-9f1e-2a7d6b4c8e90
     CustomerProfileIntegrationResponseV2:
@@ -25012,13 +24578,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -25035,13 +24594,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         campaignEligibility:
         - applicationId: 322
           id: 4
@@ -25169,7 +24721,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -25182,14 +24734,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -25202,8 +24752,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -26326,11 +25874,6 @@ components:
           description: Indicates if this Application supports partial discounts.
           example: false
           type: boolean
-        enablePartialDiscountsForCascadingDiscounts:
-          description: |
-            Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`.
-          example: false
-          type: boolean
         defaultDiscountAdditionalCostPerItemScope:
           description: |
             The default scope to apply `setDiscountPerItem` effects on if no scope was provided with the effect.
@@ -26745,7 +26288,6 @@ components:
             - coupons
         sandbox: true
         enablePartialDiscounts: false
-        enablePartialDiscountsForCascadingDiscounts: false
         defaultDiscountAdditionalCostPerItemScope: price
         defaultEvaluationGroupId: 3
         defaultCartItemFilterId: 3
@@ -27137,9 +26679,10 @@ components:
           minLength: 1
           type: string
         loyaltyCardId:
-          description: "The identifier of the loyalty card the pass is issued for.\n\
-            \n **Note**: Required for card-based loyalty programs. The card must be\
-            \ active \n and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile).\n"
+          description: |
+            The identifier of the loyalty card the pass is issued for.
+
+            **Note**: Only applicable for card-based loyalty programs.
           example: summer-loyalty-0e2f
           type: string
         platform:
@@ -27643,7 +27186,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27656,14 +27199,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27676,8 +27217,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -27695,13 +27234,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -27718,13 +27250,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -29784,11 +29309,6 @@ components:
           type: boolean
         enablePartialDiscounts:
           description: Indicates if this Application supports partial discounts.
-          example: false
-          type: boolean
-        enablePartialDiscountsForCascadingDiscounts:
-          description: |
-            Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`.
           example: false
           type: boolean
         defaultDiscountAdditionalCostPerItemScope:
@@ -32852,30 +32372,6 @@ components:
               exceeds the configured budget.
             example: false
             type: boolean
-          scope:
-            description: |-
-              The scope the discount applies to. Determined by the `target`.
-
-
-              For a `cart` target, the discount applies to the whole session:
-              - `item` applies to the cart items only.
-              - `additionalCost` applies to the additional costs only.
-              - `cart` applies to both cart items and additional costs.
-
-              For per-item targets (`allItems`, `selector`, `globalFilter`, and `bundle`), the discount applies to each matched item:
-              - `item` applies to the item's price, excluding its additional costs.
-              - `additionalCost` applies to the item's additional costs only.
-              - `cart` applies to the item's price and its additional costs.
-
-
-              If omitted, the Application's default discount scope is used. Not supported for prorated targets or for
-              the `additionalCost` target.
-            enum:
-            - item
-            - cart
-            - additionalCost
-            example: cart
-            type: string
           target:
             $ref: "#/components/schemas/AwardDiscountTarget"
           excludedFromPriceHistory:
@@ -33124,10 +32620,7 @@ components:
             - before
             type: string
           value:
-            description: "The comparison value for this operator. To compare only\
-              \ some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`,\
-              \ or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`,\
-              \ an RFC3339 timestamp matches on the date only."
+            description: The comparison value for this operator.
             example: 100
         required:
         - value
@@ -33269,24 +32762,25 @@ components:
             - not(within)
             type: string
           start:
-            $ref: "#/components/schemas/WithinCheckAttributeBlock_1_start"
+            description: The start value for the `within` operator.
+            example: 2021-09-22T22:00:00Z
           end:
-            $ref: "#/components/schemas/WithinCheckAttributeBlock_1_end"
+            description: The end value for the `within` operator.
+            example: 2021-09-22T22:00:00Z
           startInclusive:
-            description: Whether the range for `within` and `not(within)` includes
-              `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
-              Defaults to the required value.
+            description: "When `true`, the `start` value is included in the range\
+              \ for the `within` operator."
             example: true
             type: boolean
           endInclusive:
-            description: Whether the range for `within` and `not(within)` includes
-              `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
-              Defaults to the required value.
+            description: "When `true`, the `end` value is included in the range for\
+              \ the `within` operator."
             example: true
             type: boolean
           timezoneInsensitive:
-            description: Only `false` is valid for `within` and `not(within)`. Omitting
-              it has the same effect.
+            description: "Indicates whether the `within` operator ignores time zones\
+              \ and compares the wall-clock time only. When `false`, time zones are\
+              \ taken into account."
             example: false
             type: boolean
         required:
@@ -33512,14 +33006,10 @@ components:
             example: greaterThan
             type: string
           attribute:
-            description: "The attribute path identifier (e.g. \"$Session.Total\"),\
-              \ or a `MaskedTime` object for a day-of-week check."
+            description: The attribute path identifier (e.g. "$Session.Total").
             example: $Session.Total
           value:
-            description: "The comparison value for scalar operators. To compare only\
-              \ some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`,\
-              \ or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`,\
-              \ an RFC3339 timestamp matches on the date only."
+            description: The comparison value for scalar operators.
             example: 100
           min:
             description: The minimum value allowed for the `between` operator.
@@ -33528,36 +33018,32 @@ components:
             description: The maximum value allowed for the `between` operator.
             example: 100
           start:
-            $ref: "#/components/schemas/CheckAttributeBlockBase_1_start"
+            description: The start value for the `within` operator.
+            example: 2021-09-22T22:00:00Z
           end:
-            $ref: "#/components/schemas/CheckAttributeBlockBase_1_end"
+            description: The end value for the `within` operator.
+            example: 2021-09-22T22:00:00Z
           startInclusive:
-            description: Whether the range for `within` and `not(within)` includes
-              `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
-              Defaults to the required value.
+            description: "When `true`, the `start` value is included in the range\
+              \ for the `within` operator."
             example: true
             type: boolean
           endInclusive:
-            description: Whether the range for `within` and `not(within)` includes
-              `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise.
-              Defaults to the required value.
+            description: "When `true`, the `end` value is included in the range for\
+              \ the `within` operator."
             example: true
             type: boolean
           timezoneInsensitive:
-            description: Whether to compare times without converting them to the time
-              zone of the Application. Applies to `equals` and `not(equals)` with
-              a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default
-              `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects
-              ignore this property and do not convert time zones. Must be `false`
-              or omitted for `within` and `not(within)`.
+            description: "Indicates whether the `within` operator ignores time zones\
+              \ and compares the wall-clock time only. When `false`, time zones are\
+              \ taken into account."
             example: false
             type: boolean
           values:
             description: "The set of values to match against for list operators. For\
               \ location operators (`in`, `not(in)`), an array of objects with a `geometry`\
               \ (see `GeoJSONGeometry`) and an optional `name`, or a string reference\
-              \ to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime`\
-              \ objects with the same components."
+              \ to a list attribute."
             example:
             - name: Berlin district
               geometry:
@@ -33698,28 +33184,6 @@ components:
         - audience
         - operator
         title: CheckAudienceBlock
-    LoyaltyProgramBlockReference:
-      allOf:
-      - description: The loyalty program to use.
-        properties:
-          id:
-            description: The ID of the loyalty program.
-            example: 10
-            format: int64
-            type: integer
-          name:
-            description: The internal name of the loyalty program.
-            example: MainProgram
-            readOnly: true
-            type: string
-          title:
-            description: The display name of the loyalty program.
-            example: Main Loyalty Program
-            readOnly: true
-            type: string
-        required:
-        - id
-        title: UpdateLoyaltyProgramMembershipBlock
     CheckLoyaltyBalanceBlock:
       allOf:
       - $ref: "#/components/schemas/BaseBlock"
@@ -33739,9 +33203,7 @@ components:
             example: greaterThanOrEqual
             type: string
           program:
-            allOf:
-            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
-            description: The loyalty program whose ledger balance is checked.
+            $ref: "#/components/schemas/CheckLoyaltyBalanceBlock_1_program"
           subledger:
             description: The name of the subledger to check the balance of. Can be
               empty if this block checks the loyalty program's main ledger balance
@@ -34040,63 +33502,16 @@ components:
         - customEffect
         - target
         title: TriggerCustomEffectBlock
-    OfTypeCheckEventBlock:
-      description: "A variant of `CheckEventBlock` for the `ofType` operator, which\
-        \ checks the type of the event."
-      properties:
-        operator:
-          description: The operator applied to the event. Must be `ofType`.
-          enum:
-          - ofType
-          example: ofType
-          type: string
-        eventType:
-          description: The event type to check against.
-          example: profileCreated
-          type: string
-        matchers:
-          description: "Conditions on the event's attributes. All must pass. A bare\
-            \ `attribute` name refers to an event attribute. In requests, each must\
-            \ be a `checkAttribute` block without `onFailure`."
-          items:
-            $ref: "#/components/schemas/Block"
-          type: array
-          default: null
-      required:
-      - eventType
-      title: OfTypeCheckEventBlock
-    ConnectedToSessionCheckEventBlock:
-      description: "A variant of `CheckEventBlock` for the `connectedToSession` operator,\
-        \ which checks whether the event has a connected session."
-      properties:
-        operator:
-          description: The operator applied to the event. Must be `connectedToSession`.
-          enum:
-          - connectedToSession
-          example: connectedToSession
-          type: string
-      title: ConnectedToSessionCheckEventBlock
-    CheckEventBlockBase:
+    CheckEventBlock:
       allOf:
       - $ref: "#/components/schemas/BaseBlock"
-      - description: A block that checks the current event.
+      - description: A block that validates the event type.
         properties:
-          operator:
-            description: The operator applied to the event.
-            enum:
-            - ofType
-            - connectedToSession
-            example: ofType
-            type: string
           eventType:
-            description: The event type to check against. Required for `ofType` and
-              not allowed for `connectedToSession`.
+            description: The event type to check against.
             example: profileCreated
             type: string
           matchers:
-            description: "Conditions on the event's attributes. All must pass. A bare\
-              \ `attribute` name refers to an event attribute. Not allowed for `connectedToSession`.\
-              \ In requests, each must be a `checkAttribute` block without `onFailure`."
             items:
               $ref: "#/components/schemas/Block"
             type: array
@@ -34109,28 +33524,8 @@ components:
             type: array
             default: null
         required:
-        - operator
-        title: CheckEventBlockBase
-    CheckEventBlock:
-      allOf:
-      - $ref: "#/components/schemas/CheckEventBlockBase"
-      - properties:
-          type:
-            description: A block discriminator of type `checkEvent`.
-            enum:
-            - checkEvent
-            example: checkEvent
-            type: string
-        required:
-        - type
-      discriminator:
-        mapping:
-          ofType: "#/components/schemas/OfTypeCheckEventBlock"
-          connectedToSession: "#/components/schemas/ConnectedToSessionCheckEventBlock"
-        propertyName: operator
-      oneOf:
-      - $ref: "#/components/schemas/OfTypeCheckEventBlock"
-      - $ref: "#/components/schemas/ConnectedToSessionCheckEventBlock"
+        - eventType
+        title: CheckEventBlock
     CheckAchievementBlock:
       allOf:
       - $ref: "#/components/schemas/BaseBlock"
@@ -34320,9 +33715,7 @@ components:
             example: setTo
             type: string
           program:
-            allOf:
-            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
-            description: The loyalty program whose points' expiry is changed.
+            $ref: "#/components/schemas/UpdateLoyaltyPointsExpiryBlock_1_program"
           recipient:
             description: The customer profile whose points are affected. `Current`
               targets the customer in the current session; `Advocate` targets the
@@ -34370,9 +33763,7 @@ components:
             example: join
             type: string
           program:
-            allOf:
-            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
-            description: The loyalty program the customer joins.
+            $ref: "#/components/schemas/UpdateLoyaltyProgramMembershipBlock_1_program"
           joinDate:
             description: |-
               The date and time the customer joins the program. Cannot be in the future. Accepts one of:
@@ -34426,10 +33817,8 @@ components:
           minPoints:
             description: The minimum amount of points required to enter the tier.
             example: 150
-            readOnly: true
             type: number
           upperLimit:
-            readOnly: true
             type: number
         required:
         - id
@@ -34458,11 +33847,6 @@ components:
             allOf:
             - $ref: "#/components/schemas/TierBlockReference"
             description: The tier to check for.
-          program:
-            allOf:
-            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
-            description: The loyalty program to which the the tier belongs.
-            readOnly: true
           onFailure:
             description: Promotion blocks evaluated when this block fails or returns
               false.
@@ -34576,9 +33960,7 @@ components:
             example: Bonus
             type: string
           program:
-            allOf:
-            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
-            description: The loyalty program points are added to.
+            $ref: "#/components/schemas/AwardLoyaltyPointsBlock_1_program"
           recipient:
             description: The customer profile that receives the points. `Current`
               targets the customer in the current session; `Advocate` targets the
@@ -34641,9 +34023,7 @@ components:
           \ loyalty program balance, optionally from a named subledger."
         properties:
           program:
-            allOf:
-            - $ref: "#/components/schemas/LoyaltyProgramBlockReference"
-            description: The loyalty program whose balance points are deducted from.
+            $ref: "#/components/schemas/RedeemLoyaltyPointsBlock_1_program"
           subledger:
             description: The name of the subledger to deduct points from. Can be empty
               if this block deducts from the loyalty program's main ledger instead
@@ -41119,7 +40499,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -41132,14 +40512,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -41152,8 +40530,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -41171,13 +40547,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -41194,13 +40563,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
     AudienceAnalytics:
       description: The audiences and their member count.
       example:
@@ -48232,10 +47594,7 @@ components:
           example: This reward gets you one free coffee.
           type: string
         status:
-          description: |
-            The status of the reward.
-
-            **Note:** The status can be set to `active` only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect.
+          description: The status of the reward.
           enum:
           - active
           - inactive
@@ -48454,7 +47813,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48467,14 +47826,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48487,8 +47844,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerProfile:
           allOf:
@@ -48530,13 +47885,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -48553,13 +47901,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
       properties:
         message:
           description: A human-readable summary of why the reward unlock was rejected.
@@ -49096,7 +48437,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -49109,14 +48450,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -49129,8 +48468,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -49148,13 +48485,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         - campaignID: 1
           campaignName: campaignName
           rulesetID: 5
@@ -49171,13 +48501,6 @@ components:
           details: details
           evaluationGroupID: 3
           evaluationGroupMode: stackable
-          budgetAction: setDiscount
-          budgetLimit: 10000
-          budgetCounter: 9000
-          budgetDelta: 2000
-          budgetEntities:
-          - Campaign
-          - Profile
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -49783,6 +49106,13 @@ components:
           default: false
           description: Whether to allow concurrent runs of the job.
           type: boolean
+        overrideFilename:
+          description: "Filename that replaces the generated export filename, without\
+            \ extension."
+          example: acme-exports
+          maxLength: 255
+          pattern: "^/?[A-Za-z0-9_-][A-Za-z0-9._/-]*$"
+          type: string
       required:
       - args
       - cronSchedule
@@ -49828,30 +49158,12 @@ components:
         - created
         - id
         - status
-    ListExportJobs:
-      properties:
-        totalResultSize:
-          description: The total number of items.
-          example: 1
-          format: int64
-          type: integer
-        hasMore:
-          type: boolean
-        data:
-          items:
-            $ref: "#/components/schemas/ExportJob"
-          type: array
-          default: null
-      required:
-      - data
     UpdateExportJob:
       allOf:
       - $ref: "#/components/schemas/NewExportJob"
     ExportJobLogResult:
-      description: Result of an export job run. A run that has not finished yet has
-        the result `running`.
+      description: Result of an export job run.
       enum:
-      - running
       - success
       - failed
       type: string
@@ -49898,22 +49210,6 @@ components:
       - result
       - startedAt
       - type
-    ListExportJobLogs:
-      properties:
-        totalResultSize:
-          description: The total number of items.
-          example: 1
-          format: int64
-          type: integer
-        hasMore:
-          type: boolean
-        data:
-          items:
-            $ref: "#/components/schemas/ExportJobLog"
-          type: array
-          default: null
-      required:
-      - data
     CampaignNotificationBase:
       properties:
         NotificationType:
@@ -50295,9 +49591,8 @@ components:
         payload:
           description: The arbitrary properties associated with this trigger type.
           example:
-            accountId: 1
-            catalogId: 10
-            catalogVersion: 10
+            catalogId: 2
+            catalogVersion: 100
           type: object
       required:
       - id
@@ -50613,16 +49908,6 @@ components:
             **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
           example: 30D
           type: string
-        TransactionUUID:
-          description: "The identifier of the points addition transaction in the loyalty\
-            \ ledger \nthat the expiring points come from. Each entry in `Data` refers\
-            \ to the \npoints of one addition transaction.\n\nYou can use this property\
-            \ to match the expiring points with deductions \nin the loyalty ledger.\
-            \ This shows whether the points expired unused or \nwere redeemed before\
-            \ they expired.\n"
-          example: 9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222
-          format: uuid
-          type: string
       required:
       - AmountOfExpiringPoints
       - CustomerProfileID
@@ -50708,16 +49993,6 @@ components:
 
             **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
           example: 30D
-          type: string
-        TransactionUUID:
-          description: "The identifier of the points addition transaction in the loyalty\
-            \ ledger \nthat the expiring points come from. Each entry in `Data` refers\
-            \ to the \npoints of one addition transaction.\n\nYou can use this property\
-            \ to match the expiring points with deductions \nin the loyalty ledger.\
-            \ This shows whether the points expired unused or \nwere redeemed before\
-            \ they expired.\n"
-          example: 9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222
-          format: uuid
           type: string
       required:
       - AmountOfExpiringPoints
@@ -52633,7 +51908,6 @@ components:
               - coupons
           sandbox: true
           enablePartialDiscounts: false
-          enablePartialDiscountsForCascadingDiscounts: false
           defaultDiscountAdditionalCostPerItemScope: price
           defaultEvaluationGroupId: 3
           defaultCartItemFilterId: 3
@@ -52837,7 +52111,6 @@ components:
               - coupons
           sandbox: true
           enablePartialDiscounts: false
-          enablePartialDiscountsForCascadingDiscounts: false
           defaultDiscountAdditionalCostPerItemScope: price
           defaultEvaluationGroupId: 3
           defaultCartItemFilterId: 3
@@ -56625,7 +55898,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56638,14 +55911,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56658,8 +55929,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName
@@ -56677,13 +55946,6 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
-            budgetAction: setDiscount
-            budgetLimit: 10000
-            budgetCounter: 9000
-            budgetDelta: 2000
-            budgetEntities:
-            - Campaign
-            - Profile
           - campaignID: 1
             campaignName: campaignName
             rulesetID: 5
@@ -56700,13 +55962,6 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
-            budgetAction: setDiscount
-            budgetLimit: 10000
-            budgetCounter: 9000
-            budgetDelta: 2000
-            budgetEntities:
-            - Campaign
-            - Profile
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
           applicationId: 322
@@ -56723,7 +55978,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56736,14 +55991,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56756,8 +56009,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName
@@ -56775,13 +56026,6 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
-            budgetAction: setDiscount
-            budgetLimit: 10000
-            budgetCounter: 9000
-            budgetDelta: 2000
-            budgetEntities:
-            - Campaign
-            - Profile
           - campaignID: 1
             campaignName: campaignName
             rulesetID: 5
@@ -56798,13 +56042,6 @@ components:
             details: details
             evaluationGroupID: 3
             evaluationGroupMode: stackable
-            budgetAction: setDiscount
-            budgetLimit: 10000
-            budgetCounter: 9000
-            budgetDelta: 2000
-            budgetEntities:
-            - Campaign
-            - Profile
       properties:
         hasMore:
           type: boolean
@@ -57947,42 +57184,6 @@ components:
         type: number
       - example: "{{$Session.CartTotal * 0.1}}"
         type: string
-    WithinCheckAttributeBlock_1_start:
-      anyOf:
-      - description: An RFC3339 timestamp or an attribute reference.
-        type: string
-      - description: A relative or rounded time object.
-        type: object
-      - $ref: "#/components/schemas/MaskedTime"
-      description: "The start of the range for `within` and `not(within)`. A time\
-        \ (RFC3339 timestamp, attribute reference, or relative or rounded time object)\
-        \ or a `MaskedTime` object. The values for `start` and `end` must both be\
-        \ times, or both be `MaskedTime` objects with the same `components`, either\
-        \ `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"\
-        minute\"]`, `time` must be an RFC3339 timestamp."
-      example:
-        time: 2021-09-22T12:00:00Z
-        components:
-        - month
-        - day
-    WithinCheckAttributeBlock_1_end:
-      anyOf:
-      - description: An RFC3339 timestamp or an attribute reference.
-        type: string
-      - description: A relative or rounded time object.
-        type: object
-      - $ref: "#/components/schemas/MaskedTime"
-      description: "The end of the range for `within` and `not(within)`. A time (RFC3339\
-        \ timestamp, attribute reference, or relative or rounded time object) or a\
-        \ `MaskedTime` object. The values for `start` and `end` must both be times,\
-        \ or both be `MaskedTime` objects with the same `components`, either `[\"\
-        month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"\
-        ]`, `time` must be an RFC3339 timestamp."
-      example:
-        time: 2021-12-21T12:00:00Z
-        components:
-        - month
-        - day
     LocationCheckAttributeBlock_1_values_oneOf_inner:
       properties:
         name:
@@ -58003,42 +57204,26 @@ components:
       - description: A reference to a list attribute that contains locations.
         example: "{{$Session.AllowedZones}}"
         type: string
-    CheckAttributeBlockBase_1_start:
-      anyOf:
-      - description: An RFC3339 timestamp or an attribute reference.
-        type: string
-      - description: A relative or rounded time object.
-        type: object
-      - $ref: "#/components/schemas/MaskedTime"
-      description: "The start of the range for `within` and `not(within)`. A time\
-        \ (RFC3339 timestamp, attribute reference, or relative or rounded time object)\
-        \ or a `MaskedTime` object. The values for `start` and `end` must both be\
-        \ times, or both be `MaskedTime` objects with the same `components`, either\
-        \ `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"\
-        minute\"]`, `time` must be an RFC3339 timestamp."
-      example:
-        time: 2021-09-22T12:00:00Z
-        components:
-        - month
-        - day
-    CheckAttributeBlockBase_1_end:
-      anyOf:
-      - description: An RFC3339 timestamp or an attribute reference.
-        type: string
-      - description: A relative or rounded time object.
-        type: object
-      - $ref: "#/components/schemas/MaskedTime"
-      description: "The end of the range for `within` and `not(within)`. A time (RFC3339\
-        \ timestamp, attribute reference, or relative or rounded time object) or a\
-        \ `MaskedTime` object. The values for `start` and `end` must both be times,\
-        \ or both be `MaskedTime` objects with the same `components`, either `[\"\
-        month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"\
-        ]`, `time` must be an RFC3339 timestamp."
-      example:
-        time: 2021-12-21T12:00:00Z
-        components:
-        - month
-        - day
+    CheckLoyaltyBalanceBlock_1_program:
+      description: The loyalty program whose ledger balance is checked.
+      properties:
+        id:
+          description: The ID of the loyalty program.
+          example: 10
+          format: int64
+          type: integer
+        name:
+          description: The internal name of the loyalty program.
+          example: MainProgram
+          readOnly: true
+          type: string
+        title:
+          description: The display name of the loyalty program.
+          example: Main Loyalty Program
+          readOnly: true
+          type: string
+      required:
+      - id
     UpdateAchievementProgressBlock_1_value:
       description: "The value to update the progress by. Either a numeric scalar or\
         \ a `{{expression}}` string that resolves to a number at evaluation time."
@@ -58136,6 +57321,66 @@ components:
         type: number
       - example: "{{$Session.CartTotal * 0.1}}"
         type: string
+    UpdateLoyaltyPointsExpiryBlock_1_program:
+      description: The loyalty program whose points' expiry is changed.
+      properties:
+        id:
+          description: The ID of the loyalty program.
+          example: 10
+          format: int64
+          type: integer
+        name:
+          description: The internal name of the loyalty program.
+          example: MainProgram
+          readOnly: true
+          type: string
+        title:
+          description: The display name of the loyalty program.
+          example: Main Loyalty Program
+          readOnly: true
+          type: string
+      required:
+      - id
+    UpdateLoyaltyProgramMembershipBlock_1_program:
+      description: The loyalty program the customer joins.
+      properties:
+        id:
+          description: The ID of the loyalty program.
+          example: 10
+          format: int64
+          type: integer
+        name:
+          description: The internal name of the loyalty program.
+          example: MainProgram
+          readOnly: true
+          type: string
+        title:
+          description: The display name of the loyalty program.
+          example: Main Loyalty Program
+          readOnly: true
+          type: string
+      required:
+      - id
+    AwardLoyaltyPointsBlock_1_program:
+      description: The loyalty program points are added to.
+      properties:
+        id:
+          description: The ID of the loyalty program.
+          example: 10
+          format: int64
+          type: integer
+        name:
+          description: The internal name of the loyalty program.
+          example: MainProgram
+          readOnly: true
+          type: string
+        title:
+          description: The display name of the loyalty program.
+          example: Main Loyalty Program
+          readOnly: true
+          type: string
+      required:
+      - id
     AwardLoyaltyPointsBlock_1_value:
       description: "Number of points to award. Either a numeric scalar or a `{{expression}}`\
         \ string that resolves to a number at evaluation time."
@@ -58144,6 +57389,26 @@ components:
         type: number
       - example: "{{$Session.CartTotal * 0.1}}"
         type: string
+    RedeemLoyaltyPointsBlock_1_program:
+      description: The loyalty program whose balance points are deducted from.
+      properties:
+        id:
+          description: The ID of the loyalty program.
+          example: 10
+          format: int64
+          type: integer
+        name:
+          description: The internal name of the loyalty program.
+          example: MainProgram
+          readOnly: true
+          type: string
+        title:
+          description: The display name of the loyalty program.
+          example: Main Loyalty Program
+          readOnly: true
+          type: string
+      required:
+      - id
     RedeemLoyaltyPointsBlock_1_value:
       description: "Number of points to deduct. Either a numeric scalar or a `{{expression}}`\
         \ string that resolves to a number at evaluation time."

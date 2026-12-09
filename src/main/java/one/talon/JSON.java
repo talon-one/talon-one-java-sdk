@@ -222,17 +222,6 @@ public class JSON {
                                 getDiscriminatorValue(readElement, "operator"));
                     }
           })
-                .registerTypeSelector(one.talon.model.CheckEventBlock.class, new TypeSelector<one.talon.model.CheckEventBlock>() {
-                    @Override
-                    public Class<? extends one.talon.model.CheckEventBlock> getClassForElement(JsonElement readElement) {
-                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
-                        classByDiscriminatorValue.put("connectedToSession", one.talon.model.ConnectedToSessionCheckEventBlock.class);
-                        classByDiscriminatorValue.put("ofType", one.talon.model.OfTypeCheckEventBlock.class);
-                        classByDiscriminatorValue.put("CheckEventBlock", one.talon.model.CheckEventBlock.class);
-                        return getClassByDiscriminator(classByDiscriminatorValue,
-                                getDiscriminatorValue(readElement, "operator"));
-                    }
-          })
                 .registerTypeSelector(one.talon.model.Effect.class, new TypeSelector<one.talon.model.Effect>() {
                     @Override
                     public Class<? extends one.talon.model.Effect> getClassForElement(JsonElement readElement) {
@@ -284,6 +273,420 @@ public class JSON {
                         classByDiscriminatorValue.put("useReward", one.talon.model.EffectUseReward.class);
                         classByDiscriminatorValue.put("willAwardGiveaway", one.talon.model.EffectWillAwardGiveaway.class);
                         classByDiscriminatorValue.put("Effect", one.talon.model.Effect.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectAcceptCoupon.class, new TypeSelector<one.talon.model.EffectAcceptCoupon>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectAcceptCoupon> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectAcceptCoupon", one.talon.model.EffectAcceptCoupon.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectAcceptReferral.class, new TypeSelector<one.talon.model.EffectAcceptReferral>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectAcceptReferral> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectAcceptReferral", one.talon.model.EffectAcceptReferral.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectAddFreeItem.class, new TypeSelector<one.talon.model.EffectAddFreeItem>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectAddFreeItem> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectAddFreeItem", one.talon.model.EffectAddFreeItem.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectAddLoyaltyPoints.class, new TypeSelector<one.talon.model.EffectAddLoyaltyPoints>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectAddLoyaltyPoints> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectAddLoyaltyPoints", one.talon.model.EffectAddLoyaltyPoints.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectAddNegativeLoyaltyPoints.class, new TypeSelector<one.talon.model.EffectAddNegativeLoyaltyPoints>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectAddNegativeLoyaltyPoints> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectAddNegativeLoyaltyPoints", one.talon.model.EffectAddNegativeLoyaltyPoints.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectAddToAudience.class, new TypeSelector<one.talon.model.EffectAddToAudience>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectAddToAudience> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectAddToAudience", one.talon.model.EffectAddToAudience.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectAwardGiveaway.class, new TypeSelector<one.talon.model.EffectAwardGiveaway>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectAwardGiveaway> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectAwardGiveaway", one.talon.model.EffectAwardGiveaway.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectBoostLoyaltyTier.class, new TypeSelector<one.talon.model.EffectBoostLoyaltyTier>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectBoostLoyaltyTier> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectBoostLoyaltyTier", one.talon.model.EffectBoostLoyaltyTier.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectCallApi.class, new TypeSelector<one.talon.model.EffectCallApi>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectCallApi> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectCallApi", one.talon.model.EffectCallApi.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectChangeLoyaltyTierLevel.class, new TypeSelector<one.talon.model.EffectChangeLoyaltyTierLevel>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectChangeLoyaltyTierLevel> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectChangeLoyaltyTierLevel", one.talon.model.EffectChangeLoyaltyTierLevel.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectCouponCreated.class, new TypeSelector<one.talon.model.EffectCouponCreated>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectCouponCreated> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectCouponCreated", one.talon.model.EffectCouponCreated.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectCustomEffect.class, new TypeSelector<one.talon.model.EffectCustomEffect>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectCustomEffect> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectCustomEffect", one.talon.model.EffectCustomEffect.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectDeductLoyaltyPoints.class, new TypeSelector<one.talon.model.EffectDeductLoyaltyPoints>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectDeductLoyaltyPoints> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectDeductLoyaltyPoints", one.talon.model.EffectDeductLoyaltyPoints.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectError.class, new TypeSelector<one.talon.model.EffectError>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectError> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectError", one.talon.model.EffectError.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectExtendLoyaltyPointsExpiryDate.class, new TypeSelector<one.talon.model.EffectExtendLoyaltyPointsExpiryDate>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectExtendLoyaltyPointsExpiryDate> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectExtendLoyaltyPointsExpiryDate", one.talon.model.EffectExtendLoyaltyPointsExpiryDate.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectIncreaseAchievementProgress.class, new TypeSelector<one.talon.model.EffectIncreaseAchievementProgress>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectIncreaseAchievementProgress> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectIncreaseAchievementProgress", one.talon.model.EffectIncreaseAchievementProgress.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectIncreaseAchievementProgressPerItem.class, new TypeSelector<one.talon.model.EffectIncreaseAchievementProgressPerItem>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectIncreaseAchievementProgressPerItem> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectIncreaseAchievementProgressPerItem", one.talon.model.EffectIncreaseAchievementProgressPerItem.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectJoinLoyaltyProgram.class, new TypeSelector<one.talon.model.EffectJoinLoyaltyProgram>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectJoinLoyaltyProgram> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectJoinLoyaltyProgram", one.talon.model.EffectJoinLoyaltyProgram.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectOffsetNegativeLoyaltyPoints.class, new TypeSelector<one.talon.model.EffectOffsetNegativeLoyaltyPoints>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectOffsetNegativeLoyaltyPoints> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectOffsetNegativeLoyaltyPoints", one.talon.model.EffectOffsetNegativeLoyaltyPoints.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRedeemReferral.class, new TypeSelector<one.talon.model.EffectRedeemReferral>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRedeemReferral> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRedeemReferral", one.talon.model.EffectRedeemReferral.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectReferralCreated.class, new TypeSelector<one.talon.model.EffectReferralCreated>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectReferralCreated> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectReferralCreated", one.talon.model.EffectReferralCreated.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRejectCoupon.class, new TypeSelector<one.talon.model.EffectRejectCoupon>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRejectCoupon> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRejectCoupon", one.talon.model.EffectRejectCoupon.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRejectReferral.class, new TypeSelector<one.talon.model.EffectRejectReferral>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRejectReferral> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRejectReferral", one.talon.model.EffectRejectReferral.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRemoveFromAudience.class, new TypeSelector<one.talon.model.EffectRemoveFromAudience>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRemoveFromAudience> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRemoveFromAudience", one.talon.model.EffectRemoveFromAudience.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectReserveCoupon.class, new TypeSelector<one.talon.model.EffectReserveCoupon>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectReserveCoupon> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectReserveCoupon", one.talon.model.EffectReserveCoupon.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackAddedLoyaltyPoints.class, new TypeSelector<one.talon.model.EffectRollbackAddedLoyaltyPoints>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackAddedLoyaltyPoints> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackAddedLoyaltyPoints", one.talon.model.EffectRollbackAddedLoyaltyPoints.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackCoupon.class, new TypeSelector<one.talon.model.EffectRollbackCoupon>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackCoupon> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackCoupon", one.talon.model.EffectRollbackCoupon.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackDeductedLoyaltyPoints.class, new TypeSelector<one.talon.model.EffectRollbackDeductedLoyaltyPoints>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackDeductedLoyaltyPoints> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackDeductedLoyaltyPoints", one.talon.model.EffectRollbackDeductedLoyaltyPoints.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackDiscount.class, new TypeSelector<one.talon.model.EffectRollbackDiscount>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackDiscount> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackDiscount", one.talon.model.EffectRollbackDiscount.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackIncreasedAchievementProgress.class, new TypeSelector<one.talon.model.EffectRollbackIncreasedAchievementProgress>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackIncreasedAchievementProgress> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackIncreasedAchievementProgress", one.talon.model.EffectRollbackIncreasedAchievementProgress.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackIncreasedAchievementProgressPerItem.class, new TypeSelector<one.talon.model.EffectRollbackIncreasedAchievementProgressPerItem>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackIncreasedAchievementProgressPerItem> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackIncreasedAchievementProgressPerItem", one.talon.model.EffectRollbackIncreasedAchievementProgressPerItem.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackReferral.class, new TypeSelector<one.talon.model.EffectRollbackReferral>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackReferral> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackReferral", one.talon.model.EffectRollbackReferral.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackTierBoost.class, new TypeSelector<one.talon.model.EffectRollbackTierBoost>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackTierBoost> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackTierBoost", one.talon.model.EffectRollbackTierBoost.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectRollbackUseReward.class, new TypeSelector<one.talon.model.EffectRollbackUseReward>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectRollbackUseReward> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectRollbackUseReward", one.talon.model.EffectRollbackUseReward.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectSet.class, new TypeSelector<one.talon.model.EffectSet>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectSet> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectSet", one.talon.model.EffectSet.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectSetDiscount.class, new TypeSelector<one.talon.model.EffectSetDiscount>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectSetDiscount> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectSetDiscount", one.talon.model.EffectSetDiscount.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectSetDiscountPerAdditionalCost.class, new TypeSelector<one.talon.model.EffectSetDiscountPerAdditionalCost>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectSetDiscountPerAdditionalCost> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectSetDiscountPerAdditionalCost", one.talon.model.EffectSetDiscountPerAdditionalCost.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectSetDiscountPerAdditionalCostPerItem.class, new TypeSelector<one.talon.model.EffectSetDiscountPerAdditionalCostPerItem>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectSetDiscountPerAdditionalCostPerItem> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectSetDiscountPerAdditionalCostPerItem", one.talon.model.EffectSetDiscountPerAdditionalCostPerItem.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectSetDiscountPerItem.class, new TypeSelector<one.talon.model.EffectSetDiscountPerItem>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectSetDiscountPerItem> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectSetDiscountPerItem", one.talon.model.EffectSetDiscountPerItem.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectSetLoyaltyPointsExpiryDate.class, new TypeSelector<one.talon.model.EffectSetLoyaltyPointsExpiryDate>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectSetLoyaltyPointsExpiryDate> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectSetLoyaltyPointsExpiryDate", one.talon.model.EffectSetLoyaltyPointsExpiryDate.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectShowBundleMetadata.class, new TypeSelector<one.talon.model.EffectShowBundleMetadata>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectShowBundleMetadata> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectShowBundleMetadata", one.talon.model.EffectShowBundleMetadata.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectShowNotification.class, new TypeSelector<one.talon.model.EffectShowNotification>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectShowNotification> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectShowNotification", one.talon.model.EffectShowNotification.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectStartAchievementProgress.class, new TypeSelector<one.talon.model.EffectStartAchievementProgress>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectStartAchievementProgress> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectStartAchievementProgress", one.talon.model.EffectStartAchievementProgress.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectUnlockReward.class, new TypeSelector<one.talon.model.EffectUnlockReward>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectUnlockReward> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectUnlockReward", one.talon.model.EffectUnlockReward.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectUseReward.class, new TypeSelector<one.talon.model.EffectUseReward>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectUseReward> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectUseReward", one.talon.model.EffectUseReward.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "effectType"));
+                    }
+          })
+                .registerTypeSelector(one.talon.model.EffectWillAwardGiveaway.class, new TypeSelector<one.talon.model.EffectWillAwardGiveaway>() {
+                    @Override
+                    public Class<? extends one.talon.model.EffectWillAwardGiveaway> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EffectWillAwardGiveaway", one.talon.model.EffectWillAwardGiveaway.class);
                         return getClassByDiscriminator(classByDiscriminatorValue,
                                 getDiscriminatorValue(readElement, "effectType"));
                     }
@@ -523,6 +926,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.AwardItemBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.AwardLoyaltyPointsAllItemsTarget.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.AwardLoyaltyPointsBlock.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.AwardLoyaltyPointsBlock1Program.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.AwardLoyaltyPointsBlock1Value.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.AwardLoyaltyPointsBundleTarget.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.AwardLoyaltyPointsCartTarget.CustomTypeAdapterFactory());
@@ -627,14 +1031,12 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckAchievementBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckAttributeBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckAttributeBlockBase.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckAttributeBlockBase1End.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckAttributeBlockBase1Start.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckAudienceBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckBudgetBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckCouponBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckEventBlock.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckEventBlockBase.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckLoyaltyBalanceBlock.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckLoyaltyBalanceBlock1Program.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckLoyaltyCardBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckReferralBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CheckTierBlock.CustomTypeAdapterFactory());
@@ -643,7 +1045,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CollectionItem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CollectionWithoutPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ConfirmRisksRequest.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ConnectedToSessionCheckEventBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.Coupon.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CouponCodeExpiringNotification.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.CouponCodeExpiringNotificationData.CustomTypeAdapterFactory());
@@ -966,8 +1367,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListCatalogItems200Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListCheckAttributeBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListExperiments200Response.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListExportJobLogs.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListExportJobs.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListGiveawaysPool200Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListStores200Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ListWithCountCheckAttributeBlock.CustomTypeAdapterFactory());
@@ -1012,7 +1411,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.LoyaltyPointsPendingToActiveNotificationPolicy.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.LoyaltyProgram.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.LoyaltyProgramBalance.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.LoyaltyProgramBlockReference.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.LoyaltyProgramEntity.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.LoyaltyProgramLedgers.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.LoyaltyProgramTransaction.CustomTypeAdapterFactory());
@@ -1033,7 +1431,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ManagementKey.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ManagerConfig.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.MapSelectorStep.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.MaskedTime.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.MessageLogEntries.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.MessageLogEntry.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.MessageLogRequest.CustomTypeAdapterFactory());
@@ -1131,7 +1528,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.Notification.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.NotificationActivation.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.NotificationListItem.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.OfTypeCheckEventBlock.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.OktaEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.OktaEventPayload.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.OktaEventPayloadData.CustomTypeAdapterFactory());
@@ -1184,6 +1580,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.ProjectedTier.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.PromoteExperiment.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.RedeemLoyaltyPointsBlock.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.RedeemLoyaltyPointsBlock1Program.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.RedeemLoyaltyPointsBlock1Value.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.RedeemReferralEffectProps.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.RedeemableCoupon.CustomTypeAdapterFactory());
@@ -1380,8 +1777,10 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyCard.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyCardRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyPointsExpiryBlock.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyPointsExpiryBlock1Program.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyProgram.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyProgramMembershipBlock.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyProgramMembershipBlock1Program.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdateLoyaltyProgramTier.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdatePicklist.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.UpdatePriceType.CustomTypeAdapterFactory());
@@ -1413,8 +1812,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.WebhookWithOutgoingIntegrationDetails.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.WillAwardGiveawayEffectProps.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new one.talon.model.WithinCheckAttributeBlock.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.WithinCheckAttributeBlock1End.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new one.talon.model.WithinCheckAttributeBlock1Start.CustomTypeAdapterFactory());
         gson = gsonBuilder.create();
     }
 

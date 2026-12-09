@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
-import one.talon.model.LoyaltyProgramBlockReference;
+import one.talon.model.UpdateLoyaltyPointsExpiryBlock1Program;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -53,7 +53,7 @@ import one.talon.JSON;
 /**
  * UpdateLoyaltyPointsExpiryBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class UpdateLoyaltyPointsExpiryBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -133,7 +133,7 @@ public class UpdateLoyaltyPointsExpiryBlock {
   public static final String SERIALIZED_NAME_PROGRAM = "program";
   @SerializedName(SERIALIZED_NAME_PROGRAM)
   @javax.annotation.Nonnull
-  private LoyaltyProgramBlockReference program;
+  private UpdateLoyaltyPointsExpiryBlock1Program program;
 
   /**
    * The customer profile whose points are affected. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program.
@@ -285,22 +285,22 @@ public class UpdateLoyaltyPointsExpiryBlock {
   }
 
 
-  public UpdateLoyaltyPointsExpiryBlock program(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public UpdateLoyaltyPointsExpiryBlock program(@javax.annotation.Nonnull UpdateLoyaltyPointsExpiryBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
     return this;
   }
 
   /**
-   * The loyalty program whose points&#39; expiry is changed.
+   * Get program
    * @return program
    */
   @javax.annotation.Nonnull
-  public LoyaltyProgramBlockReference getProgram() {
+  public UpdateLoyaltyPointsExpiryBlock1Program getProgram() {
     return program;
   }
 
-  public void setProgram(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public void setProgram(@javax.annotation.Nonnull UpdateLoyaltyPointsExpiryBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
   }
@@ -559,7 +559,7 @@ public class UpdateLoyaltyPointsExpiryBlock {
       // validate the required field `operator`
       OperatorEnum.validateJsonElement(jsonObj.get("operator"));
       // validate the required field `program`
-      LoyaltyProgramBlockReference.validateJsonElement(jsonObj.get("program"));
+      UpdateLoyaltyPointsExpiryBlock1Program.validateJsonElement(jsonObj.get("program"));
       if (!jsonObj.get("recipient").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `recipient` to be a primitive type in the JSON string but got `%s`", jsonObj.get("recipient").toString()));
       }

@@ -66,7 +66,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class IntegrationHubPaginatedEventPayloadDataInner extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(IntegrationHubPaginatedEventPayloadDataInner.class.getName());
 
@@ -362,73 +362,6 @@ public class IntegrationHubPaginatedEventPayloadDataInner extends AbstractOpenAp
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        if (jsonElement.isJsonObject()) {
-            JsonObject jsonObject = jsonElement.getAsJsonObject();
-            JsonElement discriminatorElement = jsonObject.get("EventType");
-            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
-                String discriminatorValue = discriminatorElement.getAsString();
-                if ("CouponCreated".equals(discriminatorValue)) {
-                    try {
-                        IntegrationHubEventPayloadCouponBasedNotifications.validateJsonElement(jsonElement);
-                        return;
-                    } catch (IOException e) {
-                        throw e;
-                    } catch (Exception e) {
-                        throw new IOException("Failed to validate against the discriminated schema 'IntegrationHubEventPayloadCouponBasedNotifications'", e);
-                    }
-                }
-                if ("CouponDeleted".equals(discriminatorValue)) {
-                    try {
-                        IntegrationHubEventPayloadCouponBasedNotifications.validateJsonElement(jsonElement);
-                        return;
-                    } catch (IOException e) {
-                        throw e;
-                    } catch (Exception e) {
-                        throw new IOException("Failed to validate against the discriminated schema 'IntegrationHubEventPayloadCouponBasedNotifications'", e);
-                    }
-                }
-                if ("CouponUpdated".equals(discriminatorValue)) {
-                    try {
-                        IntegrationHubEventPayloadCouponBasedNotifications.validateJsonElement(jsonElement);
-                        return;
-                    } catch (IOException e) {
-                        throw e;
-                    } catch (Exception e) {
-                        throw new IOException("Failed to validate against the discriminated schema 'IntegrationHubEventPayloadCouponBasedNotifications'", e);
-                    }
-                }
-                if ("LoyaltyPointsChanged".equals(discriminatorValue)) {
-                    try {
-                        IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification.validateJsonElement(jsonElement);
-                        return;
-                    } catch (IOException e) {
-                        throw e;
-                    } catch (Exception e) {
-                        throw new IOException("Failed to validate against the discriminated schema 'IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification'", e);
-                    }
-                }
-                if ("LoyaltyTierDowngrade".equals(discriminatorValue)) {
-                    try {
-                        IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification.validateJsonElement(jsonElement);
-                        return;
-                    } catch (IOException e) {
-                        throw e;
-                    } catch (Exception e) {
-                        throw new IOException("Failed to validate against the discriminated schema 'IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification'", e);
-                    }
-                }
-                if ("LoyaltyTierUpgrade".equals(discriminatorValue)) {
-                    try {
-                        IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.validateJsonElement(jsonElement);
-                        return;
-                    } catch (IOException e) {
-                        throw e;
-                    } catch (Exception e) {
-                        throw new IOException("Failed to validate against the discriminated schema 'IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification'", e);
-                    }
-                }
-            }
-        }
         // validate the json string with IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification
         try {
             IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification.validateJsonElement(jsonElement);

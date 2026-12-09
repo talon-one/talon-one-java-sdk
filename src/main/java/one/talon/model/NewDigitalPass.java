@@ -52,7 +52,7 @@ import one.talon.JSON;
 /**
  * NewDigitalPass
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class NewDigitalPass {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -213,7 +213,7 @@ public class NewDigitalPass {
   }
 
   /**
-   * The identifier of the loyalty card the pass is issued for.   **Note**: Required for card-based loyalty programs. The card must be active   and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile). 
+   * The identifier of the loyalty card the pass is issued for.  **Note**: Only applicable for card-based loyalty programs. 
    * @return loyaltyCardId
    */
   @javax.annotation.Nullable

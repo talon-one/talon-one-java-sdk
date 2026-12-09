@@ -24,12 +24,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Result of an export job run. A run that has not finished yet has the result &#x60;running&#x60;.
+ * Result of an export job run.
  */
 @JsonAdapter(ExportJobLogResult.Adapter.class)
 public enum ExportJobLogResult {
-  
-  RUNNING("running"),
   
   SUCCESS("success"),
   

@@ -331,7 +331,7 @@ public class ManagementApiTest {
     /**
      * Create campaign
      *
-     * Create a campaign. A campaign is part of an Application and contains a set of rules.  You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset). 
+     * Create a campaign. A campaign is part of an Application and contains a set of rules. 
      *
      * @throws ApiException if the Api call fails
      */
@@ -502,7 +502,7 @@ public class ManagementApiTest {
     /**
      * Create ruleset (V2)
      *
-     * Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign. Only the first block of a rule can be a condition. Every other block must be an effect.  You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
+     * Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.  Only the first block of a rule can be a condition. Every other block must be an effect.
      *
      * @throws ApiException if the Api call fails
      */

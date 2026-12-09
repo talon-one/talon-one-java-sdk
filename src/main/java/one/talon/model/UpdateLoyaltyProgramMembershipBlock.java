@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import one.talon.model.LoyaltyProgramBlockReference;
+import one.talon.model.UpdateLoyaltyProgramMembershipBlock1Program;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,7 +52,7 @@ import one.talon.JSON;
 /**
  * UpdateLoyaltyProgramMembershipBlock
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class UpdateLoyaltyProgramMembershipBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -130,7 +130,7 @@ public class UpdateLoyaltyProgramMembershipBlock {
   public static final String SERIALIZED_NAME_PROGRAM = "program";
   @SerializedName(SERIALIZED_NAME_PROGRAM)
   @javax.annotation.Nonnull
-  private LoyaltyProgramBlockReference program;
+  private UpdateLoyaltyProgramMembershipBlock1Program program;
 
   public static final String SERIALIZED_NAME_JOIN_DATE = "joinDate";
   @SerializedName(SERIALIZED_NAME_JOIN_DATE)
@@ -215,22 +215,22 @@ public class UpdateLoyaltyProgramMembershipBlock {
   }
 
 
-  public UpdateLoyaltyProgramMembershipBlock program(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public UpdateLoyaltyProgramMembershipBlock program(@javax.annotation.Nonnull UpdateLoyaltyProgramMembershipBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
     return this;
   }
 
   /**
-   * The loyalty program the customer joins.
+   * Get program
    * @return program
    */
   @javax.annotation.Nonnull
-  public LoyaltyProgramBlockReference getProgram() {
+  public UpdateLoyaltyProgramMembershipBlock1Program getProgram() {
     return program;
   }
 
-  public void setProgram(@javax.annotation.Nonnull LoyaltyProgramBlockReference program) {
+  public void setProgram(@javax.annotation.Nonnull UpdateLoyaltyProgramMembershipBlock1Program program) {
     this.program = program;
     this.markPropertyAsSet(SERIALIZED_NAME_PROGRAM);
   }
@@ -411,7 +411,7 @@ public class UpdateLoyaltyProgramMembershipBlock {
       // validate the required field `operator`
       OperatorEnum.validateJsonElement(jsonObj.get("operator"));
       // validate the required field `program`
-      LoyaltyProgramBlockReference.validateJsonElement(jsonObj.get("program"));
+      UpdateLoyaltyProgramMembershipBlock1Program.validateJsonElement(jsonObj.get("program"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

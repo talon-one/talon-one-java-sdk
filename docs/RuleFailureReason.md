@@ -24,25 +24,6 @@ Details about why a rule failed.
 |**details** | **String** | More details about the failure. |  [optional] |
 |**evaluationGroupID** | **Long** | The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). |  [optional] |
 |**evaluationGroupMode** | **String** | The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). |  [optional] |
-|**budgetAction** | **String** | The limitable action of the budget limit that was reached. |  [optional] |
-|**budgetLimit** | **BigDecimal** | The configured budget limit that was reached. |  [optional] |
-|**budgetCounter** | **BigDecimal** | The value of the budget counter at the time the limit was reached. |  [optional] |
-|**budgetDelta** | **BigDecimal** | The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;. |  [optional] |
-|**budgetEntities** | [**List&lt;BudgetEntitiesEnum&gt;**](#List&lt;BudgetEntitiesEnum&gt;) | The entities that the reached budget limit applies to. |  [optional] |
-
-
-
-## Enum: List&lt;BudgetEntitiesEnum&gt;
-
-| Name | Value |
-|---- | -----|
-| CAMPAIGN | &quot;Campaign&quot; |
-| COUPON | &quot;Coupon&quot; |
-| REFERRAL | &quot;Referral&quot; |
-| PROFILE | &quot;Profile&quot; |
-| IDENTIFIER | &quot;Identifier&quot; |
-| STORE | &quot;Store&quot; |
-| SESSION | &quot;Session&quot; |
 
 
 

@@ -19,40 +19,46 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for MaskedTime
+ * Model tests for UpdateLoyaltyPointsExpiryBlock1Program
  */
-public class MaskedTimeTest {
-    private final MaskedTime model = new MaskedTime();
+public class UpdateLoyaltyPointsExpiryBlock1ProgramTest {
+    private final UpdateLoyaltyPointsExpiryBlock1Program model = new UpdateLoyaltyPointsExpiryBlock1Program();
 
     /**
-     * Model tests for MaskedTime
+     * Model tests for UpdateLoyaltyPointsExpiryBlock1Program
      */
     @Test
-    public void testMaskedTime() {
-        // TODO: test MaskedTime
+    public void testUpdateLoyaltyPointsExpiryBlock1Program() {
+        // TODO: test UpdateLoyaltyPointsExpiryBlock1Program
     }
 
     /**
-     * Test the property 'time'
+     * Test the property 'id'
      */
     @Test
-    public void timeTest() {
-        // TODO: test time
+    public void idTest() {
+        // TODO: test id
     }
 
     /**
-     * Test the property 'components'
+     * Test the property 'name'
      */
     @Test
-    public void componentsTest() {
-        // TODO: test components
+    public void nameTest() {
+        // TODO: test name
+    }
+
+    /**
+     * Test the property 'title'
+     */
+    @Test
+    public void titleTest() {
+        // TODO: test title
     }
 
 }
