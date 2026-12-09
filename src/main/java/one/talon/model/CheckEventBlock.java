@@ -25,471 +25,313 @@ import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonNull;
-import com.google.gson.JsonParseException;
-import com.google.gson.TypeAdapterFactory;
-import com.google.gson.reflect.TypeToken;
-import com.google.gson.TypeAdapter;
-import com.google.gson.stream.JsonReader;
-import com.google.gson.stream.JsonWriter;
-import java.io.IOException;
 
-import java.util.HashMap;
+
+import java.io.IOException;
+import java.lang.reflect.Type;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
+import com.google.gson.TypeAdapter;
+import com.google.gson.TypeAdapterFactory;
+import com.google.gson.reflect.TypeToken;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-/**
- * CheckEventBlock
- */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
-public class CheckEventBlock {
-  // Gson ignores transient state; only setters and JSON input mark properties as present.
-  private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+public class CheckEventBlock extends AbstractOpenApiSchema {
+    private static final Logger log = Logger.getLogger(CheckEventBlock.class.getName());
 
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  @javax.annotation.Nullable
-  private String id;
+    public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
+        @SuppressWarnings("unchecked")
+        @Override
+        public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
+            if (!CheckEventBlock.class.isAssignableFrom(type.getRawType())) {
+                return null; // this class only serializes 'CheckEventBlock' and its subtypes
+            }
+            final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
+            final TypeAdapter<OfTypeCheckEventBlock> adapterOfTypeCheckEventBlock = gson.getAdapter(TypeToken.get(OfTypeCheckEventBlock.class));
+            final TypeAdapter<ConnectedToSessionCheckEventBlock> adapterConnectedToSessionCheckEventBlock = gson.getAdapter(TypeToken.get(ConnectedToSessionCheckEventBlock.class));
 
-  public static final String SERIALIZED_NAME_TYPE = "type";
-  @SerializedName(SERIALIZED_NAME_TYPE)
-  @javax.annotation.Nonnull
-  private String type;
+            return (TypeAdapter<T>) new TypeAdapter<CheckEventBlock>() {
+                private void writeJsonElement(JsonWriter out, JsonElement value) throws IOException {
+                    boolean originalSerializeNulls = out.getSerializeNulls();
+                    try {
+                        out.setSerializeNulls(true);
+                        elementAdapter.write(out, value);
+                    } finally {
+                        out.setSerializeNulls(originalSerializeNulls);
+                    }
+                }
 
-  public static final String SERIALIZED_NAME_TAGS = "tags";
-  @SerializedName(SERIALIZED_NAME_TAGS)
-  @javax.annotation.Nullable
-  private List<String> tags;
+                @Override
+                public void write(JsonWriter out, CheckEventBlock value) throws IOException {
+                    if (value == null || value.getActualInstance() == null) {
+                        writeJsonElement(out, null);
+                        return;
+                    }
 
-  public static final String SERIALIZED_NAME_EVENT_TYPE = "eventType";
-  @SerializedName(SERIALIZED_NAME_EVENT_TYPE)
-  @javax.annotation.Nonnull
-  private String eventType;
+                    // check if the actual instance is of the type `OfTypeCheckEventBlock`
+                    if (value.getActualInstance() instanceof OfTypeCheckEventBlock) {
+                        JsonElement element = adapterOfTypeCheckEventBlock.toJsonTree((OfTypeCheckEventBlock)value.getActualInstance());
+                        writeJsonElement(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ConnectedToSessionCheckEventBlock`
+                    if (value.getActualInstance() instanceof ConnectedToSessionCheckEventBlock) {
+                        JsonElement element = adapterConnectedToSessionCheckEventBlock.toJsonTree((ConnectedToSessionCheckEventBlock)value.getActualInstance());
+                        writeJsonElement(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: CheckEventBlockBase, Object");
+                }
 
-  public static final String SERIALIZED_NAME_MATCHERS = "matchers";
-  @SerializedName(SERIALIZED_NAME_MATCHERS)
-  @javax.annotation.Nullable
-  private List<Block> matchers;
+                @Override
+                public CheckEventBlock read(JsonReader in) throws IOException {
+                    Object deserialized = null;
+                    JsonElement jsonElement = elementAdapter.read(in);
 
-  public static final String SERIALIZED_NAME_ON_FAILURE = "onFailure";
-  @SerializedName(SERIALIZED_NAME_ON_FAILURE)
-  @javax.annotation.Nullable
-  private List<Block> onFailure;
+                    JsonObject jsonObject = jsonElement.getAsJsonObject();
 
-  public CheckEventBlock() {
-  }
+                    // use discriminator value for faster oneOf lookup
+                    CheckEventBlock newCheckEventBlock = new CheckEventBlock();
+                    if (jsonObject.get("operator") == null) {
+                        log.log(Level.WARNING, "Failed to lookup discriminator value for CheckEventBlock as `operator` was not found in the payload or the payload is empty.");
+                    } else  {
+                        // look up the discriminator value in the field `operator`
+                        switch (jsonObject.get("operator").getAsString()) {
+                            case "connectedToSession":
+                                deserialized = adapterConnectedToSessionCheckEventBlock.fromJsonTree(jsonObject);
+                                newCheckEventBlock.setActualInstance(deserialized);
+                                return newCheckEventBlock;
+                            case "ofType":
+                                deserialized = adapterOfTypeCheckEventBlock.fromJsonTree(jsonObject);
+                                newCheckEventBlock.setActualInstance(deserialized);
+                                return newCheckEventBlock;
+                            default:
+                                log.log(Level.WARNING, String.format(java.util.Locale.ROOT, "Failed to lookup discriminator value `%s` for CheckEventBlock. Possible values: connectedToSession ofType", jsonObject.get("operator").getAsString()));
+                        }
+                    }
 
-  public CheckEventBlock(
-     String id, 
-     List<String> tags
-  ) {
-    this();
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
-    this.tags = tags;
-    this.markPropertyAsSet(SERIALIZED_NAME_TAGS);
-  }
+                    int match = 0;
+                    ArrayList<String> errorMessages = new ArrayList<>();
+                    TypeAdapter actualAdapter = elementAdapter;
 
-  /**
-   * Unique identifier for this block.
-   * @return id
-   */
-  @javax.annotation.Nullable
-  public String getId() {
-    return id;
-  }
+                    // deserialize OfTypeCheckEventBlock
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        OfTypeCheckEventBlock.validateJsonElement(jsonElement);
+                        actualAdapter = adapterOfTypeCheckEventBlock;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'OfTypeCheckEventBlock'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OfTypeCheckEventBlock failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'OfTypeCheckEventBlock'", e);
+                    }
+                    // deserialize ConnectedToSessionCheckEventBlock
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ConnectedToSessionCheckEventBlock.validateJsonElement(jsonElement);
+                        actualAdapter = adapterConnectedToSessionCheckEventBlock;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ConnectedToSessionCheckEventBlock'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ConnectedToSessionCheckEventBlock failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ConnectedToSessionCheckEventBlock'", e);
+                    }
 
+                    if (match == 1) {
+                        CheckEventBlock ret = new CheckEventBlock();
+                        ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
+                        return ret;
+                    }
 
-
-  public CheckEventBlock type(@javax.annotation.Nonnull String type) {
-    this.type = type;
-    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
-    return this;
-  }
-
-  /**
-   * Identifies the block variant and determines which additional properties are present in it.
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  public String getType() {
-    return type;
-  }
-
-  public void setType(@javax.annotation.Nonnull String type) {
-    this.type = type;
-    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
-  }
-
-
-  /**
-   * Semantic labels attached to this block.
-   * @return tags
-   */
-  @javax.annotation.Nullable
-  public List<String> getTags() {
-    return tags;
-  }
-
-
-
-  public CheckEventBlock eventType(@javax.annotation.Nonnull String eventType) {
-    this.eventType = eventType;
-    this.markPropertyAsSet(SERIALIZED_NAME_EVENT_TYPE);
-    return this;
-  }
-
-  /**
-   * The event type to check against.
-   * @return eventType
-   */
-  @javax.annotation.Nonnull
-  public String getEventType() {
-    return eventType;
-  }
-
-  public void setEventType(@javax.annotation.Nonnull String eventType) {
-    this.eventType = eventType;
-    this.markPropertyAsSet(SERIALIZED_NAME_EVENT_TYPE);
-  }
-
-
-  public CheckEventBlock matchers(@javax.annotation.Nullable List<Block> matchers) {
-    this.matchers = matchers;
-    this.markPropertyAsSet(SERIALIZED_NAME_MATCHERS);
-    return this;
-  }
-
-  public CheckEventBlock addMatchersItem(Block matchersItem) {
-    if (this.matchers == null) {
-      this.matchers = new ArrayList<>();
-    }
-    this.matchers.add(matchersItem);
-    this.markPropertyAsSet(SERIALIZED_NAME_MATCHERS);
-    return this;
-  }
-
-  /**
-   * Get matchers
-   * @return matchers
-   */
-  @javax.annotation.Nullable
-  public List<Block> getMatchers() {
-    return matchers;
-  }
-
-  public void setMatchers(@javax.annotation.Nullable List<Block> matchers) {
-    this.matchers = matchers;
-    this.markPropertyAsSet(SERIALIZED_NAME_MATCHERS);
-  }
-
-
-  public CheckEventBlock onFailure(@javax.annotation.Nullable List<Block> onFailure) {
-    this.onFailure = onFailure;
-    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
-    return this;
-  }
-
-  public CheckEventBlock addOnFailureItem(Block onFailureItem) {
-    if (this.onFailure == null) {
-      this.onFailure = new ArrayList<>();
-    }
-    this.onFailure.add(onFailureItem);
-    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
-    return this;
-  }
-
-  /**
-   * Promotion blocks evaluated when this block fails or returns false.
-   * @return onFailure
-   */
-  @javax.annotation.Nullable
-  public List<Block> getOnFailure() {
-    return onFailure;
-  }
-
-  public void setOnFailure(@javax.annotation.Nullable List<Block> onFailure) {
-    this.onFailure = onFailure;
-    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
-  }
-
-  /**
-   * A container for additional, undeclared properties.
-   * This is a holder for any undeclared properties as specified with
-   * the 'additionalProperties' keyword in the OAS document.
-   */
-  private Map<String, Object> additionalProperties;
-
-  /**
-   * Set the additional (undeclared) property with the specified name and value.
-   * If the property does not already exist, create it otherwise replace it.
-   *
-   * @param key name of the property
-   * @param value value of the property
-   * @return the CheckEventBlock instance itself
-   */
-  public CheckEventBlock putAdditionalProperty(String key, Object value) {
-    if (this.additionalProperties == null) {
-        this.additionalProperties = new HashMap<String, Object>();
-    }
-    this.additionalProperties.put(key, value);
-    return this;
-  }
-
-  /**
-   * Return the additional (undeclared) property.
-   *
-   * @return a map of objects
-   */
-  public Map<String, Object> getAdditionalProperties() {
-    return additionalProperties;
-  }
-
-  /**
-   * Return the additional (undeclared) property with the specified name.
-   *
-   * @param key name of the property
-   * @return an object
-   */
-  public Object getAdditionalProperty(String key) {
-    if (this.additionalProperties == null) {
-        return null;
-    }
-    return this.additionalProperties.get(key);
-  }
-
-  /** Omit null properties unless they were explicitly assigned or present in JSON input. */
-  protected final void removeUnsetNullFields(JsonObject obj) {
-    obj.entrySet().removeIf(entry -> entry.getValue().isJsonNull()
-        && !openapiExplicitlySetFields.contains(entry.getKey()));
-  }
-
-  protected final void markPropertyAsSet(String propertyName) {
-    openapiExplicitlySetFields.add(propertyName);
-  }
-
-  /** Gson populates fields directly, bypassing setters during deserialization. */
-  protected final void markPropertiesAsSet(Set<String> propertyNames) {
-    openapiExplicitlySetFields.addAll(propertyNames);
-  }
-
-
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
-    }
-    CheckEventBlock checkEventBlock = (CheckEventBlock) o;
-    return Objects.equals(this.id, checkEventBlock.id) &&
-        Objects.equals(this.type, checkEventBlock.type) &&
-        Objects.equals(this.tags, checkEventBlock.tags) &&
-        Objects.equals(this.eventType, checkEventBlock.eventType) &&
-        Objects.equals(this.matchers, checkEventBlock.matchers) &&
-        Objects.equals(this.onFailure, checkEventBlock.onFailure)&&
-        Objects.equals(this.additionalProperties, checkEventBlock.additionalProperties);
-  }
-
-  @Override
-  public int hashCode() {
-    return Objects.hash(id, type, tags, eventType, matchers, onFailure, additionalProperties);
-  }
-
-  @Override
-  public String toString() {
-    StringBuilder sb = new StringBuilder();
-    sb.append("class CheckEventBlock {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
-    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
-    sb.append("    eventType: ").append(toIndentedString(eventType)).append("\n");
-    sb.append("    matchers: ").append(toIndentedString(matchers)).append("\n");
-    sb.append("    onFailure: ").append(toIndentedString(onFailure)).append("\n");
-    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
-    sb.append("}");
-    return sb.toString();
-  }
-
-  /**
-   * Convert the given object to string with each line indented by 4 spaces
-   * (except the first line).
-   */
-  private String toIndentedString(Object o) {
-    return o == null ? "null" : o.toString().replace("\n", "\n    ");
-  }
-
-
-  public static HashSet<String> openapiFields;
-  public static HashSet<String> openapiRequiredFields;
-
-  static {
-    // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "type", "tags", "eventType", "matchers", "onFailure"));
-
-    // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "eventType"));
-  }
-
-  /**
-   * Validates the JSON Element and throws an exception if issues found
-   *
-   * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to CheckEventBlock
-   */
-  public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      if (jsonElement == null) {
-        if (!CheckEventBlock.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in CheckEventBlock is not found in the empty JSON string", CheckEventBlock.openapiRequiredFields.toString()));
+                    throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for CheckEventBlock: %d classes match result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", match, errorMessages, jsonElement.toString()));
+                }
+            }.nullSafe();
         }
-      }
+    }
 
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : CheckEventBlock.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+    // store a list of schema names defined in oneOf
+    public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
+
+    public CheckEventBlock() {
+        super("oneOf", Boolean.FALSE);
+    }
+
+    public CheckEventBlock(Object o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
+    static {
+        schemas.put("OfTypeCheckEventBlock", OfTypeCheckEventBlock.class);
+        schemas.put("ConnectedToSessionCheckEventBlock", ConnectedToSessionCheckEventBlock.class);
+    }
+
+    @Override
+    public Map<String, Class<?>> getSchemas() {
+        return CheckEventBlock.schemas;
+    }
+
+    /**
+     * Set the instance that matches the oneOf child schema, check
+     * the instance parameter is valid against the oneOf child schemas:
+     * CheckEventBlockBase, Object
+     *
+     * It could be an instance of the 'oneOf' schemas.
+     */
+    @Override
+    public void setActualInstance(Object instance) {
+        if (instance instanceof OfTypeCheckEventBlock) {
+            super.setActualInstance(instance);
+            return;
         }
-      }
-        JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
-      }
-      if (!jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
-      }
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
-      }
-      if (!jsonObj.get("eventType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `eventType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("eventType").toString()));
-      }
-      if (jsonObj.get("matchers") != null && !jsonObj.get("matchers").isJsonNull()) {
-        JsonArray jsonArraymatchers = jsonObj.getAsJsonArray("matchers");
-        if (jsonArraymatchers != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("matchers").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `matchers` to be an array in the JSON string but got `%s`", jsonObj.get("matchers").toString()));
-          }
 
-          // validate the optional field `matchers` (array)
-          for (int i = 0; i < jsonArraymatchers.size(); i++) {
-            Block.validateJsonElement(jsonArraymatchers.get(i));
-          };
+        if (instance instanceof ConnectedToSessionCheckEventBlock) {
+            super.setActualInstance(instance);
+            return;
         }
-      }
-      if (jsonObj.get("onFailure") != null && !jsonObj.get("onFailure").isJsonNull()) {
-        JsonArray jsonArrayonFailure = jsonObj.getAsJsonArray("onFailure");
-        if (jsonArrayonFailure != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("onFailure").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `onFailure` to be an array in the JSON string but got `%s`", jsonObj.get("onFailure").toString()));
-          }
 
-          // validate the optional field `onFailure` (array)
-          for (int i = 0; i < jsonArrayonFailure.size(); i++) {
-            Block.validateJsonElement(jsonArrayonFailure.get(i));
-          };
-        }
-      }
-  }
+        throw new RuntimeException("Invalid instance type. Must be CheckEventBlockBase, Object");
+    }
 
-  public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
+    /**
+     * Get the actual instance, which can be the following:
+     * CheckEventBlockBase, Object
+     *
+     * @return The actual instance (CheckEventBlockBase, Object)
+     */
     @SuppressWarnings("unchecked")
     @Override
-    public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CheckEventBlock.class.isAssignableFrom(type.getRawType())) {
-         return null; // let other model factories handle this type
-       }
-       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<CheckEventBlock> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(CheckEventBlock.class));
-
-       return (TypeAdapter<T>) new TypeAdapter<CheckEventBlock>() {
-           @Override
-           public void write(JsonWriter out, CheckEventBlock value) throws IOException {
-             JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
-             value.removeUnsetNullFields(obj);
-             obj.remove("additionalProperties");
-             // serialize additional properties
-             if (value.getAdditionalProperties() != null) {
-               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
-                 // TypeAdapter.toJsonTree keeps explicit null entries in arbitrary maps too.
-                 obj.add(entry.getKey(), gson.getAdapter(Object.class).toJsonTree(entry.getValue()));
-               }
-             }
-             boolean originalSerializeNulls = out.getSerializeNulls();
-             try {
-               out.setSerializeNulls(true);
-               elementAdapter.write(out, obj);
-             } finally {
-               out.setSerializeNulls(originalSerializeNulls);
-             }
-           }
-
-           @Override
-           public CheckEventBlock read(JsonReader in) throws IOException {
-             JsonElement jsonElement = elementAdapter.read(in);
-             validateJsonElement(jsonElement);
-             JsonObject jsonObj = jsonElement.getAsJsonObject();
-             // store additional fields in the deserialized instance
-             CheckEventBlock instance = thisAdapter.fromJsonTree(jsonObj);
-             instance.markPropertiesAsSet(jsonObj.keySet());
-             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
-               if (!openapiFields.contains(entry.getKey())) {
-                 if (entry.getValue().isJsonPrimitive()) { // primitive type
-                   if (entry.getValue().getAsJsonPrimitive().isString())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
-                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
-                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
-                   else
-                     throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
-                 } else if (entry.getValue().isJsonArray()) {
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
-                 } else { // JSON object
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
-                 }
-               }
-             }
-             return instance;
-           }
-
-       }.nullSafe();
+    public Object getActualInstance() {
+        return super.getActualInstance();
     }
-  }
 
-  /**
-   * Create an instance of CheckEventBlock given an JSON string
-   *
-   * @param jsonString JSON string
-   * @return An instance of CheckEventBlock
-   * @throws IOException if the JSON string is invalid with respect to CheckEventBlock
-   */
-  public static CheckEventBlock fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, CheckEventBlock.class);
-  }
+    /**
+     * Get the actual instance of `OfTypeCheckEventBlock`. If the actual instance is not `OfTypeCheckEventBlock`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `OfTypeCheckEventBlock`
+     * @throws ClassCastException if the instance is not `OfTypeCheckEventBlock`
+     */
+    @SuppressWarnings("unchecked")
+    public OfTypeCheckEventBlock getOfTypeCheckEventBlock() throws ClassCastException {
+        return (OfTypeCheckEventBlock)super.getActualInstance();
+    }
 
-  /**
-   * Convert an instance of CheckEventBlock to an JSON string
-   *
-   * @return JSON string
-   */
-  public String toJson() {
-    return JSON.getGson().toJson(this);
-  }
+    /**
+     * Get the actual instance of `ConnectedToSessionCheckEventBlock`. If the actual instance is not `ConnectedToSessionCheckEventBlock`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ConnectedToSessionCheckEventBlock`
+     * @throws ClassCastException if the instance is not `ConnectedToSessionCheckEventBlock`
+     */
+    @SuppressWarnings("unchecked")
+    public ConnectedToSessionCheckEventBlock getConnectedToSessionCheckEventBlock() throws ClassCastException {
+        return (ConnectedToSessionCheckEventBlock)super.getActualInstance();
+    }
+
+    /**
+     * Validates the JSON Element and throws an exception if issues found
+     *
+     * @param jsonElement JSON Element
+     * @throws IOException if the JSON Element is invalid with respect to CheckEventBlock
+     */
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+        // validate oneOf schemas one by one
+        int validCount = 0;
+        ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("operator");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("connectedToSession".equals(discriminatorValue)) {
+                    try {
+                        ConnectedToSessionCheckEventBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ConnectedToSessionCheckEventBlock'", e);
+                    }
+                }
+                if ("ofType".equals(discriminatorValue)) {
+                    try {
+                        OfTypeCheckEventBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'OfTypeCheckEventBlock'", e);
+                    }
+                }
+            }
+        }
+        // validate the json string with OfTypeCheckEventBlock
+        try {
+            OfTypeCheckEventBlock.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for OfTypeCheckEventBlock failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ConnectedToSessionCheckEventBlock
+        try {
+            ConnectedToSessionCheckEventBlock.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ConnectedToSessionCheckEventBlock failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        if (validCount != 1) {
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CheckEventBlock with oneOf schemas: CheckEventBlockBase, Object. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+        }
+    }
+
+    /**
+     * Create an instance of CheckEventBlock given an JSON string
+     *
+     * @param jsonString JSON string
+     * @return An instance of CheckEventBlock
+     * @throws IOException if the JSON string is invalid with respect to CheckEventBlock
+     */
+    public static CheckEventBlock fromJson(String jsonString) throws IOException {
+        return JSON.getGson().fromJson(jsonString, CheckEventBlock.class);
+    }
+
+    /**
+     * Convert an instance of CheckEventBlock to an JSON string
+     *
+     * @return JSON string
+     */
+    public String toJson() {
+        return JSON.getGson().toJson(this);
+    }
 }
 

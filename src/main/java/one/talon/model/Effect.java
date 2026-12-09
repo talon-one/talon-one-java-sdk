@@ -106,7 +106,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Effect extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(Effect.class.getName());
 
@@ -2116,6 +2116,473 @@ public class Effect extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("effectType");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("acceptCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectAcceptCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAcceptCoupon'", e);
+                    }
+                }
+                if ("acceptReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectAcceptReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAcceptReferral'", e);
+                    }
+                }
+                if ("addFreeItem".equals(discriminatorValue)) {
+                    try {
+                        EffectAddFreeItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddFreeItem'", e);
+                    }
+                }
+                if ("addLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectAddLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddLoyaltyPoints'", e);
+                    }
+                }
+                if ("addNegativeLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectAddNegativeLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddNegativeLoyaltyPoints'", e);
+                    }
+                }
+                if ("addToAudience".equals(discriminatorValue)) {
+                    try {
+                        EffectAddToAudience.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAddToAudience'", e);
+                    }
+                }
+                if ("awardGiveaway".equals(discriminatorValue)) {
+                    try {
+                        EffectAwardGiveaway.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectAwardGiveaway'", e);
+                    }
+                }
+                if ("boostLoyaltyTier".equals(discriminatorValue)) {
+                    try {
+                        EffectBoostLoyaltyTier.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectBoostLoyaltyTier'", e);
+                    }
+                }
+                if ("callApi".equals(discriminatorValue)) {
+                    try {
+                        EffectCallApi.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectCallApi'", e);
+                    }
+                }
+                if ("changeLoyaltyTierLevel".equals(discriminatorValue)) {
+                    try {
+                        EffectChangeLoyaltyTierLevel.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectChangeLoyaltyTierLevel'", e);
+                    }
+                }
+                if ("couponCreated".equals(discriminatorValue)) {
+                    try {
+                        EffectCouponCreated.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectCouponCreated'", e);
+                    }
+                }
+                if ("customEffect".equals(discriminatorValue)) {
+                    try {
+                        EffectCustomEffect.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectCustomEffect'", e);
+                    }
+                }
+                if ("deductLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectDeductLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectDeductLoyaltyPoints'", e);
+                    }
+                }
+                if ("error".equals(discriminatorValue)) {
+                    try {
+                        EffectError.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectError'", e);
+                    }
+                }
+                if ("extendLoyaltyPointsExpiryDate".equals(discriminatorValue)) {
+                    try {
+                        EffectExtendLoyaltyPointsExpiryDate.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectExtendLoyaltyPointsExpiryDate'", e);
+                    }
+                }
+                if ("increaseAchievementProgress".equals(discriminatorValue)) {
+                    try {
+                        EffectIncreaseAchievementProgress.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectIncreaseAchievementProgress'", e);
+                    }
+                }
+                if ("increaseAchievementProgressPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectIncreaseAchievementProgressPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectIncreaseAchievementProgressPerItem'", e);
+                    }
+                }
+                if ("joinLoyaltyProgram".equals(discriminatorValue)) {
+                    try {
+                        EffectJoinLoyaltyProgram.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectJoinLoyaltyProgram'", e);
+                    }
+                }
+                if ("offsetNegativeLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectOffsetNegativeLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectOffsetNegativeLoyaltyPoints'", e);
+                    }
+                }
+                if ("redeemReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectRedeemReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRedeemReferral'", e);
+                    }
+                }
+                if ("referralCreated".equals(discriminatorValue)) {
+                    try {
+                        EffectReferralCreated.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectReferralCreated'", e);
+                    }
+                }
+                if ("rejectCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectRejectCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRejectCoupon'", e);
+                    }
+                }
+                if ("rejectReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectRejectReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRejectReferral'", e);
+                    }
+                }
+                if ("removeFromAudience".equals(discriminatorValue)) {
+                    try {
+                        EffectRemoveFromAudience.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRemoveFromAudience'", e);
+                    }
+                }
+                if ("reserveCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectReserveCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectReserveCoupon'", e);
+                    }
+                }
+                if ("rollbackAddedLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackAddedLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackAddedLoyaltyPoints'", e);
+                    }
+                }
+                if ("rollbackCoupon".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackCoupon.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackCoupon'", e);
+                    }
+                }
+                if ("rollbackDeductedLoyaltyPoints".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackDeductedLoyaltyPoints.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackDeductedLoyaltyPoints'", e);
+                    }
+                }
+                if ("rollbackDiscount".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackDiscount.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackDiscount'", e);
+                    }
+                }
+                if ("rollbackIncreasedAchievementProgress".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackIncreasedAchievementProgress.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackIncreasedAchievementProgress'", e);
+                    }
+                }
+                if ("rollbackIncreasedAchievementProgressPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackIncreasedAchievementProgressPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackIncreasedAchievementProgressPerItem'", e);
+                    }
+                }
+                if ("rollbackReferral".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackReferral.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackReferral'", e);
+                    }
+                }
+                if ("rollbackTierBoost".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackTierBoost.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackTierBoost'", e);
+                    }
+                }
+                if ("rollbackUseReward".equals(discriminatorValue)) {
+                    try {
+                        EffectRollbackUseReward.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectRollbackUseReward'", e);
+                    }
+                }
+                if ("set".equals(discriminatorValue)) {
+                    try {
+                        EffectSet.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSet'", e);
+                    }
+                }
+                if ("setDiscount".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscount.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscount'", e);
+                    }
+                }
+                if ("setDiscountPerAdditionalCost".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscountPerAdditionalCost.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscountPerAdditionalCost'", e);
+                    }
+                }
+                if ("setDiscountPerAdditionalCostPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscountPerAdditionalCostPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscountPerAdditionalCostPerItem'", e);
+                    }
+                }
+                if ("setDiscountPerItem".equals(discriminatorValue)) {
+                    try {
+                        EffectSetDiscountPerItem.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetDiscountPerItem'", e);
+                    }
+                }
+                if ("setLoyaltyPointsExpiryDate".equals(discriminatorValue)) {
+                    try {
+                        EffectSetLoyaltyPointsExpiryDate.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectSetLoyaltyPointsExpiryDate'", e);
+                    }
+                }
+                if ("showBundleMetadata".equals(discriminatorValue)) {
+                    try {
+                        EffectShowBundleMetadata.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectShowBundleMetadata'", e);
+                    }
+                }
+                if ("showNotification".equals(discriminatorValue)) {
+                    try {
+                        EffectShowNotification.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectShowNotification'", e);
+                    }
+                }
+                if ("startAchievementProgress".equals(discriminatorValue)) {
+                    try {
+                        EffectStartAchievementProgress.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectStartAchievementProgress'", e);
+                    }
+                }
+                if ("unlockReward".equals(discriminatorValue)) {
+                    try {
+                        EffectUnlockReward.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectUnlockReward'", e);
+                    }
+                }
+                if ("useReward".equals(discriminatorValue)) {
+                    try {
+                        EffectUseReward.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectUseReward'", e);
+                    }
+                }
+                if ("willAwardGiveaway".equals(discriminatorValue)) {
+                    try {
+                        EffectWillAwardGiveaway.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'EffectWillAwardGiveaway'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with EffectAcceptCoupon
         try {
             EffectAcceptCoupon.validateJsonElement(jsonElement);

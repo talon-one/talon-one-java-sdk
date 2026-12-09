@@ -57,7 +57,7 @@ import one.talon.JSON;
 /**
  * ExportJob
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class ExportJob {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -96,11 +96,6 @@ public class ExportJob {
   @SerializedName(SERIALIZED_NAME_ALLOW_CONCURRENT_RUNS)
   @javax.annotation.Nullable
   private Boolean allowConcurrentRuns = false;
-
-  public static final String SERIALIZED_NAME_OVERRIDE_FILENAME = "overrideFilename";
-  @SerializedName(SERIALIZED_NAME_OVERRIDE_FILENAME)
-  @javax.annotation.Nullable
-  private String overrideFilename;
 
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -295,27 +290,6 @@ public class ExportJob {
   }
 
 
-  public ExportJob overrideFilename(@javax.annotation.Nullable String overrideFilename) {
-    this.overrideFilename = overrideFilename;
-    this.markPropertyAsSet(SERIALIZED_NAME_OVERRIDE_FILENAME);
-    return this;
-  }
-
-  /**
-   * Filename that replaces the generated export filename, without extension.
-   * @return overrideFilename
-   */
-  @javax.annotation.Nullable
-  public String getOverrideFilename() {
-    return overrideFilename;
-  }
-
-  public void setOverrideFilename(@javax.annotation.Nullable String overrideFilename) {
-    this.overrideFilename = overrideFilename;
-    this.markPropertyAsSet(SERIALIZED_NAME_OVERRIDE_FILENAME);
-  }
-
-
   public ExportJob id(@javax.annotation.Nonnull Long id) {
     this.id = id;
     this.markPropertyAsSet(SERIALIZED_NAME_ID);
@@ -497,7 +471,6 @@ public class ExportJob {
         Objects.equals(this.timezone, exportJob.timezone) &&
         Objects.equals(this.enabled, exportJob.enabled) &&
         Objects.equals(this.allowConcurrentRuns, exportJob.allowConcurrentRuns) &&
-        Objects.equals(this.overrideFilename, exportJob.overrideFilename) &&
         Objects.equals(this.id, exportJob.id) &&
         Objects.equals(this.accountId, exportJob.accountId) &&
         Objects.equals(this.status, exportJob.status) &&
@@ -508,7 +481,7 @@ public class ExportJob {
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, args, destination, cronSchedule, timezone, enabled, allowConcurrentRuns, overrideFilename, id, accountId, status, created, modified, additionalProperties);
+    return Objects.hash(type, args, destination, cronSchedule, timezone, enabled, allowConcurrentRuns, id, accountId, status, created, modified, additionalProperties);
   }
 
   @Override
@@ -522,7 +495,6 @@ public class ExportJob {
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    allowConcurrentRuns: ").append(toIndentedString(allowConcurrentRuns)).append("\n");
-    sb.append("    overrideFilename: ").append(toIndentedString(overrideFilename)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
@@ -547,7 +519,7 @@ public class ExportJob {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("type", "args", "destination", "cronSchedule", "timezone", "enabled", "allowConcurrentRuns", "overrideFilename", "id", "accountId", "status", "created", "modified"));
+    openapiFields = new HashSet<String>(Arrays.asList("type", "args", "destination", "cronSchedule", "timezone", "enabled", "allowConcurrentRuns", "id", "accountId", "status", "created", "modified"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "args", "destination", "cronSchedule", "id", "accountId", "status", "created"));
@@ -590,9 +562,6 @@ public class ExportJob {
       }
       if ((jsonObj.get("timezone") != null && !jsonObj.get("timezone").isJsonNull()) && !jsonObj.get("timezone").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `timezone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timezone").toString()));
-      }
-      if ((jsonObj.get("overrideFilename") != null && !jsonObj.get("overrideFilename").isJsonNull()) && !jsonObj.get("overrideFilename").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `overrideFilename` to be a primitive type in the JSON string but got `%s`", jsonObj.get("overrideFilename").toString()));
       }
       // validate the required field `status`
       ExportJobStatus.validateJsonElement(jsonObj.get("status"));

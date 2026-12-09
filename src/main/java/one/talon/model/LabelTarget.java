@@ -60,7 +60,7 @@ import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class LabelTarget extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(LabelTarget.class.getName());
 
@@ -266,6 +266,33 @@ public class LabelTarget extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("type");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("AUDIENCE".equals(discriminatorValue)) {
+                    try {
+                        LabelTargetAudience.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'LabelTargetAudience'", e);
+                    }
+                }
+                if ("NONE".equals(discriminatorValue)) {
+                    try {
+                        LabelTargetNone.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'LabelTargetNone'", e);
+                    }
+                }
+            }
+        }
         // validate the json string with LabelTargetNone
         try {
             LabelTargetNone.validateJsonElement(jsonElement);

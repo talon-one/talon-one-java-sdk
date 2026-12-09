@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,7 +52,7 @@ import one.talon.JSON;
 /**
  * Details about why a rule failed.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class RuleFailureReason {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -133,6 +136,93 @@ public class RuleFailureReason {
   @SerializedName(SERIALIZED_NAME_EVALUATION_GROUP_MODE)
   @javax.annotation.Nullable
   private String evaluationGroupMode;
+
+  public static final String SERIALIZED_NAME_BUDGET_ACTION = "budgetAction";
+  @SerializedName(SERIALIZED_NAME_BUDGET_ACTION)
+  @javax.annotation.Nullable
+  private String budgetAction;
+
+  public static final String SERIALIZED_NAME_BUDGET_LIMIT = "budgetLimit";
+  @SerializedName(SERIALIZED_NAME_BUDGET_LIMIT)
+  @javax.annotation.Nullable
+  private BigDecimal budgetLimit;
+
+  public static final String SERIALIZED_NAME_BUDGET_COUNTER = "budgetCounter";
+  @SerializedName(SERIALIZED_NAME_BUDGET_COUNTER)
+  @javax.annotation.Nullable
+  private BigDecimal budgetCounter;
+
+  public static final String SERIALIZED_NAME_BUDGET_DELTA = "budgetDelta";
+  @SerializedName(SERIALIZED_NAME_BUDGET_DELTA)
+  @javax.annotation.Nullable
+  private BigDecimal budgetDelta;
+
+  /**
+   * Gets or Sets budgetEntities
+   */
+  @JsonAdapter(BudgetEntitiesEnum.Adapter.class)
+  public enum BudgetEntitiesEnum {
+    CAMPAIGN("Campaign"),
+    
+    COUPON("Coupon"),
+    
+    REFERRAL("Referral"),
+    
+    PROFILE("Profile"),
+    
+    IDENTIFIER("Identifier"),
+    
+    STORE("Store"),
+    
+    SESSION("Session");
+
+    private String value;
+
+    BudgetEntitiesEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static BudgetEntitiesEnum fromValue(String value) {
+      for (BudgetEntitiesEnum b : BudgetEntitiesEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<BudgetEntitiesEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final BudgetEntitiesEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public BudgetEntitiesEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return BudgetEntitiesEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      BudgetEntitiesEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_BUDGET_ENTITIES = "budgetEntities";
+  @SerializedName(SERIALIZED_NAME_BUDGET_ENTITIES)
+  @javax.annotation.Nullable
+  private List<BudgetEntitiesEnum> budgetEntities;
 
   public RuleFailureReason() {
   }
@@ -472,6 +562,120 @@ public class RuleFailureReason {
     this.markPropertyAsSet(SERIALIZED_NAME_EVALUATION_GROUP_MODE);
   }
 
+
+  public RuleFailureReason budgetAction(@javax.annotation.Nullable String budgetAction) {
+    this.budgetAction = budgetAction;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_ACTION);
+    return this;
+  }
+
+  /**
+   * The limitable action of the budget limit that was reached.
+   * @return budgetAction
+   */
+  @javax.annotation.Nullable
+  public String getBudgetAction() {
+    return budgetAction;
+  }
+
+  public void setBudgetAction(@javax.annotation.Nullable String budgetAction) {
+    this.budgetAction = budgetAction;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_ACTION);
+  }
+
+
+  public RuleFailureReason budgetLimit(@javax.annotation.Nullable BigDecimal budgetLimit) {
+    this.budgetLimit = budgetLimit;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_LIMIT);
+    return this;
+  }
+
+  /**
+   * The configured budget limit that was reached.
+   * @return budgetLimit
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getBudgetLimit() {
+    return budgetLimit;
+  }
+
+  public void setBudgetLimit(@javax.annotation.Nullable BigDecimal budgetLimit) {
+    this.budgetLimit = budgetLimit;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_LIMIT);
+  }
+
+
+  public RuleFailureReason budgetCounter(@javax.annotation.Nullable BigDecimal budgetCounter) {
+    this.budgetCounter = budgetCounter;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_COUNTER);
+    return this;
+  }
+
+  /**
+   * The value of the budget counter at the time the limit was reached.
+   * @return budgetCounter
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getBudgetCounter() {
+    return budgetCounter;
+  }
+
+  public void setBudgetCounter(@javax.annotation.Nullable BigDecimal budgetCounter) {
+    this.budgetCounter = budgetCounter;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_COUNTER);
+  }
+
+
+  public RuleFailureReason budgetDelta(@javax.annotation.Nullable BigDecimal budgetDelta) {
+    this.budgetDelta = budgetDelta;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_DELTA);
+    return this;
+  }
+
+  /**
+   * The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;.
+   * @return budgetDelta
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getBudgetDelta() {
+    return budgetDelta;
+  }
+
+  public void setBudgetDelta(@javax.annotation.Nullable BigDecimal budgetDelta) {
+    this.budgetDelta = budgetDelta;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_DELTA);
+  }
+
+
+  public RuleFailureReason budgetEntities(@javax.annotation.Nullable List<BudgetEntitiesEnum> budgetEntities) {
+    this.budgetEntities = budgetEntities;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_ENTITIES);
+    return this;
+  }
+
+  public RuleFailureReason addBudgetEntitiesItem(BudgetEntitiesEnum budgetEntitiesItem) {
+    if (this.budgetEntities == null) {
+      this.budgetEntities = new ArrayList<>();
+    }
+    this.budgetEntities.add(budgetEntitiesItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_ENTITIES);
+    return this;
+  }
+
+  /**
+   * The entities that the reached budget limit applies to.
+   * @return budgetEntities
+   */
+  @javax.annotation.Nullable
+  public List<BudgetEntitiesEnum> getBudgetEntities() {
+    return budgetEntities;
+  }
+
+  public void setBudgetEntities(@javax.annotation.Nullable List<BudgetEntitiesEnum> budgetEntities) {
+    this.budgetEntities = budgetEntities;
+    this.markPropertyAsSet(SERIALIZED_NAME_BUDGET_ENTITIES);
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -557,13 +761,18 @@ public class RuleFailureReason {
         Objects.equals(this.effectIndex, ruleFailureReason.effectIndex) &&
         Objects.equals(this.details, ruleFailureReason.details) &&
         Objects.equals(this.evaluationGroupID, ruleFailureReason.evaluationGroupID) &&
-        Objects.equals(this.evaluationGroupMode, ruleFailureReason.evaluationGroupMode)&&
+        Objects.equals(this.evaluationGroupMode, ruleFailureReason.evaluationGroupMode) &&
+        Objects.equals(this.budgetAction, ruleFailureReason.budgetAction) &&
+        Objects.equals(this.budgetLimit, ruleFailureReason.budgetLimit) &&
+        Objects.equals(this.budgetCounter, ruleFailureReason.budgetCounter) &&
+        Objects.equals(this.budgetDelta, ruleFailureReason.budgetDelta) &&
+        Objects.equals(this.budgetEntities, ruleFailureReason.budgetEntities)&&
         Objects.equals(this.additionalProperties, ruleFailureReason.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(campaignID, campaignName, rulesetID, couponID, couponValue, referralID, referralValue, rewardId, rewardIntegrationId, ruleIndex, ruleName, conditionIndex, effectIndex, details, evaluationGroupID, evaluationGroupMode, additionalProperties);
+    return Objects.hash(campaignID, campaignName, rulesetID, couponID, couponValue, referralID, referralValue, rewardId, rewardIntegrationId, ruleIndex, ruleName, conditionIndex, effectIndex, details, evaluationGroupID, evaluationGroupMode, budgetAction, budgetLimit, budgetCounter, budgetDelta, budgetEntities, additionalProperties);
   }
 
   @Override
@@ -586,6 +795,11 @@ public class RuleFailureReason {
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
     sb.append("    evaluationGroupID: ").append(toIndentedString(evaluationGroupID)).append("\n");
     sb.append("    evaluationGroupMode: ").append(toIndentedString(evaluationGroupMode)).append("\n");
+    sb.append("    budgetAction: ").append(toIndentedString(budgetAction)).append("\n");
+    sb.append("    budgetLimit: ").append(toIndentedString(budgetLimit)).append("\n");
+    sb.append("    budgetCounter: ").append(toIndentedString(budgetCounter)).append("\n");
+    sb.append("    budgetDelta: ").append(toIndentedString(budgetDelta)).append("\n");
+    sb.append("    budgetEntities: ").append(toIndentedString(budgetEntities)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -605,7 +819,7 @@ public class RuleFailureReason {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("campaignID", "campaignName", "rulesetID", "couponID", "couponValue", "referralID", "referralValue", "rewardId", "rewardIntegrationId", "ruleIndex", "ruleName", "conditionIndex", "effectIndex", "details", "evaluationGroupID", "evaluationGroupMode"));
+    openapiFields = new HashSet<String>(Arrays.asList("campaignID", "campaignName", "rulesetID", "couponID", "couponValue", "referralID", "referralValue", "rewardId", "rewardIntegrationId", "ruleIndex", "ruleName", "conditionIndex", "effectIndex", "details", "evaluationGroupID", "evaluationGroupMode", "budgetAction", "budgetLimit", "budgetCounter", "budgetDelta", "budgetEntities"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("campaignID", "campaignName", "rulesetID", "ruleIndex", "ruleName"));
@@ -651,6 +865,13 @@ public class RuleFailureReason {
       }
       if ((jsonObj.get("evaluationGroupMode") != null && !jsonObj.get("evaluationGroupMode").isJsonNull()) && !jsonObj.get("evaluationGroupMode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `evaluationGroupMode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("evaluationGroupMode").toString()));
+      }
+      if ((jsonObj.get("budgetAction") != null && !jsonObj.get("budgetAction").isJsonNull()) && !jsonObj.get("budgetAction").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `budgetAction` to be a primitive type in the JSON string but got `%s`", jsonObj.get("budgetAction").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("budgetEntities") != null && !jsonObj.get("budgetEntities").isJsonNull() && !jsonObj.get("budgetEntities").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `budgetEntities` to be an array in the JSON string but got `%s`", jsonObj.get("budgetEntities").toString()));
       }
   }
 

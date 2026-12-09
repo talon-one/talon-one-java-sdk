@@ -47,83 +47,90 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * The loyalty program points are added to.
+ * A variant of &#x60;CheckEventBlock&#x60; for the &#x60;connectedToSession&#x60; operator, which checks whether the event has a connected session.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
-public class AwardLoyaltyPointsBlock1Program {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+public class ConnectedToSessionCheckEventBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
 
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  @javax.annotation.Nonnull
-  private Long id;
+  /**
+   * The operator applied to the event. Must be &#x60;connectedToSession&#x60;.
+   */
+  @JsonAdapter(OperatorEnum.Adapter.class)
+  public enum OperatorEnum {
+    CONNECTED_TO_SESSION("connectedToSession");
 
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  @javax.annotation.Nullable
-  private String name;
+    private String value;
 
-  public static final String SERIALIZED_NAME_TITLE = "title";
-  @SerializedName(SERIALIZED_NAME_TITLE)
-  @javax.annotation.Nullable
-  private String title;
+    OperatorEnum(String value) {
+      this.value = value;
+    }
 
-  public AwardLoyaltyPointsBlock1Program() {
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static OperatorEnum fromValue(String value) {
+      for (OperatorEnum b : OperatorEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<OperatorEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final OperatorEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public OperatorEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return OperatorEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      OperatorEnum.fromValue(value);
+    }
   }
 
-  public AwardLoyaltyPointsBlock1Program(
-     String name, 
-     String title
-  ) {
-    this();
-    this.name = name;
-    this.markPropertyAsSet(SERIALIZED_NAME_NAME);
-    this.title = title;
-    this.markPropertyAsSet(SERIALIZED_NAME_TITLE);
+  public static final String SERIALIZED_NAME_OPERATOR = "operator";
+  @SerializedName(SERIALIZED_NAME_OPERATOR)
+  @javax.annotation.Nullable
+  private OperatorEnum operator;
+
+  public ConnectedToSessionCheckEventBlock() {
   }
 
-  public AwardLoyaltyPointsBlock1Program id(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+  public ConnectedToSessionCheckEventBlock operator(@javax.annotation.Nullable OperatorEnum operator) {
+    this.operator = operator;
+    this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
     return this;
   }
 
   /**
-   * The ID of the loyalty program.
-   * @return id
-   */
-  @javax.annotation.Nonnull
-  public Long getId() {
-    return id;
-  }
-
-  public void setId(@javax.annotation.Nonnull Long id) {
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
-  }
-
-
-  /**
-   * The internal name of the loyalty program.
-   * @return name
+   * The operator applied to the event. Must be &#x60;connectedToSession&#x60;.
+   * @return operator
    */
   @javax.annotation.Nullable
-  public String getName() {
-    return name;
+  public OperatorEnum getOperator() {
+    return operator;
   }
 
-
-
-  /**
-   * The display name of the loyalty program.
-   * @return title
-   */
-  @javax.annotation.Nullable
-  public String getTitle() {
-    return title;
+  public void setOperator(@javax.annotation.Nullable OperatorEnum operator) {
+    this.operator = operator;
+    this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
   }
-
 
   /**
    * A container for additional, undeclared properties.
@@ -138,9 +145,9 @@ public class AwardLoyaltyPointsBlock1Program {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the AwardLoyaltyPointsBlock1Program instance itself
+   * @return the ConnectedToSessionCheckEventBlock instance itself
    */
-  public AwardLoyaltyPointsBlock1Program putAdditionalProperty(String key, Object value) {
+  public ConnectedToSessionCheckEventBlock putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -194,25 +201,21 @@ public class AwardLoyaltyPointsBlock1Program {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    AwardLoyaltyPointsBlock1Program awardLoyaltyPointsBlock1Program = (AwardLoyaltyPointsBlock1Program) o;
-    return Objects.equals(this.id, awardLoyaltyPointsBlock1Program.id) &&
-        Objects.equals(this.name, awardLoyaltyPointsBlock1Program.name) &&
-        Objects.equals(this.title, awardLoyaltyPointsBlock1Program.title)&&
-        Objects.equals(this.additionalProperties, awardLoyaltyPointsBlock1Program.additionalProperties);
+    ConnectedToSessionCheckEventBlock connectedToSessionCheckEventBlock = (ConnectedToSessionCheckEventBlock) o;
+    return Objects.equals(this.operator, connectedToSessionCheckEventBlock.operator)&&
+        Objects.equals(this.additionalProperties, connectedToSessionCheckEventBlock.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, title, additionalProperties);
+    return Objects.hash(operator, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class AwardLoyaltyPointsBlock1Program {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("class ConnectedToSessionCheckEventBlock {\n");
+    sb.append("    operator: ").append(toIndentedString(operator)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -232,37 +235,31 @@ public class AwardLoyaltyPointsBlock1Program {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "title"));
+    openapiFields = new HashSet<String>(Arrays.asList("operator"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to AwardLoyaltyPointsBlock1Program
+   * @throws IOException if the JSON Element is invalid with respect to ConnectedToSessionCheckEventBlock
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!AwardLoyaltyPointsBlock1Program.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in AwardLoyaltyPointsBlock1Program is not found in the empty JSON string", AwardLoyaltyPointsBlock1Program.openapiRequiredFields.toString()));
-        }
-      }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : AwardLoyaltyPointsBlock1Program.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (!ConnectedToSessionCheckEventBlock.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in ConnectedToSessionCheckEventBlock is not found in the empty JSON string", ConnectedToSessionCheckEventBlock.openapiRequiredFields.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      if ((jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) && !jsonObj.get("operator").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `operator` to be a primitive type in the JSON string but got `%s`", jsonObj.get("operator").toString()));
       }
-      if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) && !jsonObj.get("title").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
+      // validate the optional field `operator`
+      if (jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) {
+        OperatorEnum.validateJsonElement(jsonObj.get("operator"));
       }
   }
 
@@ -270,16 +267,16 @@ public class AwardLoyaltyPointsBlock1Program {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!AwardLoyaltyPointsBlock1Program.class.isAssignableFrom(type.getRawType())) {
+       if (!ConnectedToSessionCheckEventBlock.class.isAssignableFrom(type.getRawType())) {
          return null; // let other model factories handle this type
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<AwardLoyaltyPointsBlock1Program> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(AwardLoyaltyPointsBlock1Program.class));
+       final TypeAdapter<ConnectedToSessionCheckEventBlock> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(ConnectedToSessionCheckEventBlock.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<AwardLoyaltyPointsBlock1Program>() {
+       return (TypeAdapter<T>) new TypeAdapter<ConnectedToSessionCheckEventBlock>() {
            @Override
-           public void write(JsonWriter out, AwardLoyaltyPointsBlock1Program value) throws IOException {
+           public void write(JsonWriter out, ConnectedToSessionCheckEventBlock value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              value.removeUnsetNullFields(obj);
              obj.remove("additionalProperties");
@@ -300,12 +297,12 @@ public class AwardLoyaltyPointsBlock1Program {
            }
 
            @Override
-           public AwardLoyaltyPointsBlock1Program read(JsonReader in) throws IOException {
+           public ConnectedToSessionCheckEventBlock read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             AwardLoyaltyPointsBlock1Program instance = thisAdapter.fromJsonTree(jsonObj);
+             ConnectedToSessionCheckEventBlock instance = thisAdapter.fromJsonTree(jsonObj);
              instance.markPropertiesAsSet(jsonObj.keySet());
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
@@ -333,18 +330,18 @@ public class AwardLoyaltyPointsBlock1Program {
   }
 
   /**
-   * Create an instance of AwardLoyaltyPointsBlock1Program given an JSON string
+   * Create an instance of ConnectedToSessionCheckEventBlock given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of AwardLoyaltyPointsBlock1Program
-   * @throws IOException if the JSON string is invalid with respect to AwardLoyaltyPointsBlock1Program
+   * @return An instance of ConnectedToSessionCheckEventBlock
+   * @throws IOException if the JSON string is invalid with respect to ConnectedToSessionCheckEventBlock
    */
-  public static AwardLoyaltyPointsBlock1Program fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, AwardLoyaltyPointsBlock1Program.class);
+  public static ConnectedToSessionCheckEventBlock fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, ConnectedToSessionCheckEventBlock.class);
   }
 
   /**
-   * Convert an instance of AwardLoyaltyPointsBlock1Program to an JSON string
+   * Convert an instance of ConnectedToSessionCheckEventBlock to an JSON string
    *
    * @return JSON string
    */

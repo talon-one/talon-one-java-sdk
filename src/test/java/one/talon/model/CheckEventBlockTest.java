@@ -65,6 +65,14 @@ public class CheckEventBlockTest {
     }
 
     /**
+     * Test the property 'operator'
+     */
+    @Test
+    public void operatorTest() {
+        // TODO: test operator
+    }
+
+    /**
      * Test the property 'eventType'
      */
     @Test

@@ -51,9 +51,9 @@ import one.talon.model.CustomEffectBlockReference;
 import one.talon.model.GiveawayPoolBlockReference;
 import one.talon.model.GroupBlock;
 import one.talon.model.LocationCheckAttributeBlock1Values;
+import one.talon.model.LoyaltyProgramBlockReference;
 import one.talon.model.PassthroughBlock;
 import one.talon.model.RedeemLoyaltyPointsBlock;
-import one.talon.model.RedeemLoyaltyPointsBlock1Program;
 import one.talon.model.RedeemLoyaltyPointsBlock1Value;
 import one.talon.model.ReserveCouponBlock;
 import one.talon.model.ShowNotificationBlock;
@@ -66,6 +66,8 @@ import one.talon.model.UpdateAudienceMembershipBlock;
 import one.talon.model.UpdateLoyaltyPointsExpiryBlock;
 import one.talon.model.UpdateLoyaltyProgramMembershipBlock;
 import one.talon.model.WebhookBlockReference;
+import one.talon.model.WithinCheckAttributeBlock1End;
+import one.talon.model.WithinCheckAttributeBlock1Start;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -162,6 +164,14 @@ public class BlockTest {
     @Test
     public void partialTest() {
         // TODO: test partial
+    }
+
+    /**
+     * Test the property 'scope'
+     */
+    @Test
+    public void scopeTest() {
+        // TODO: test scope
     }
 
     /**

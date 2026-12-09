@@ -33,6 +33,7 @@ The strikethrough labels notification for an application.
 | Name | Value |
 |---- | -----|
 | STRIKETHROUGH_PRICE | &quot;StrikethroughPrice&quot; |
+| PRICE_ADJUSTMENT | &quot;PriceAdjustment&quot; |
 
 
 

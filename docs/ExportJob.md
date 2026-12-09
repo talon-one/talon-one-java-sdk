@@ -14,7 +14,6 @@
 |**timezone** | **String** | A string containing an IANA timezone descriptor. |  [optional] |
 |**enabled** | **Boolean** | Whether the export job is enabled. |  [optional] |
 |**allowConcurrentRuns** | **Boolean** | Whether to allow concurrent runs of the job. |  [optional] |
-|**overrideFilename** | **String** | Filename that replaces the generated export filename, without extension. |  [optional] |
 |**id** | **Long** | The internal ID of this entity. |  |
 |**accountId** | **Long** | The ID of the account that owns this entity. |  |
 |**status** | **ExportJobStatus** |  |  |
