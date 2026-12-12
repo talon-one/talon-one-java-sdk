@@ -20,7 +20,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import one.talon.model.ExperimentVariantConfidence;
 import one.talon.model.ExperimentVariantResultConfidence;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -53,6 +56,14 @@ public class ExperimentConfidenceTimelineDataPointTest {
     @Test
     public void confidenceTest() {
         // TODO: test confidence
+    }
+
+    /**
+     * Test the property 'variantConfidences'
+     */
+    @Test
+    public void variantConfidencesTest() {
+        // TODO: test variantConfidences
     }
 
 }

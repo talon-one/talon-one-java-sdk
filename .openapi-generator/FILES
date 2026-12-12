@@ -391,6 +391,7 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
+docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -1419,6 +1420,7 @@ src/main/java/one/talon/model/ExperimentSegmentInsightVariant.java
 src/main/java/one/talon/model/ExperimentSegmentInsights.java
 src/main/java/one/talon/model/ExperimentVariant.java
 src/main/java/one/talon/model/ExperimentVariantAllocation.java
+src/main/java/one/talon/model/ExperimentVariantConfidence.java
 src/main/java/one/talon/model/ExperimentVariantResult.java
 src/main/java/one/talon/model/ExperimentVariantResultConfidence.java
 src/main/java/one/talon/model/ExperimentVerdict.java
@@ -2369,6 +2371,7 @@ src/test/java/one/talon/model/EffectSetDiscountPerItemTest.java
 src/test/java/one/talon/model/EffectSetDiscountTest.java
 src/test/java/one/talon/model/EffectSetLoyaltyPointsExpiryDateTest.java
 src/test/java/one/talon/model/EffectSetTest.java
+src/test/java/one/talon/model/EffectSharedFieldsTest.java
 src/test/java/one/talon/model/EffectShowBundleMetadataTest.java
 src/test/java/one/talon/model/EffectShowNotificationTest.java
 src/test/java/one/talon/model/EffectStartAchievementProgressTest.java
@@ -2417,6 +2420,7 @@ src/test/java/one/talon/model/ExperimentSegmentInsightVariantTest.java
 src/test/java/one/talon/model/ExperimentSegmentInsightsTest.java
 src/test/java/one/talon/model/ExperimentTest.java
 src/test/java/one/talon/model/ExperimentVariantAllocationTest.java
+src/test/java/one/talon/model/ExperimentVariantConfidenceTest.java
 src/test/java/one/talon/model/ExperimentVariantResultConfidenceTest.java
 src/test/java/one/talon/model/ExperimentVariantResultTest.java
 src/test/java/one/talon/model/ExperimentVariantTest.java

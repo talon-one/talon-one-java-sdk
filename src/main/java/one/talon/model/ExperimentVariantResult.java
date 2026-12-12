@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import one.talon.model.ExperimentVariantResultConfidence;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -70,10 +71,20 @@ public class ExperimentVariantResult {
   @javax.annotation.Nullable
   private Long variantWeight;
 
+  public static final String SERIALIZED_NAME_ORDER = "order";
+  @SerializedName(SERIALIZED_NAME_ORDER)
+  @javax.annotation.Nullable
+  private Long order;
+
   public static final String SERIALIZED_NAME_IS_WINNER = "isWinner";
   @SerializedName(SERIALIZED_NAME_IS_WINNER)
   @javax.annotation.Nullable
   private Boolean isWinner;
+
+  public static final String SERIALIZED_NAME_CONFIDENCE = "confidence";
+  @SerializedName(SERIALIZED_NAME_CONFIDENCE)
+  @javax.annotation.Nullable
+  private ExperimentVariantResultConfidence confidence;
 
   public static final String SERIALIZED_NAME_TOTAL_REVENUE = "totalRevenue";
   @SerializedName(SERIALIZED_NAME_TOTAL_REVENUE)
@@ -176,6 +187,28 @@ public class ExperimentVariantResult {
   }
 
 
+  public ExperimentVariantResult order(@javax.annotation.Nullable Long order) {
+    this.order = order;
+    this.markPropertyAsSet(SERIALIZED_NAME_ORDER);
+    return this;
+  }
+
+  /**
+   * The position of this variant in the experiment. The variant with &#x60;order: 0&#x60; is the baseline (primary) variant.
+   * minimum: 0
+   * @return order
+   */
+  @javax.annotation.Nullable
+  public Long getOrder() {
+    return order;
+  }
+
+  public void setOrder(@javax.annotation.Nullable Long order) {
+    this.order = order;
+    this.markPropertyAsSet(SERIALIZED_NAME_ORDER);
+  }
+
+
   public ExperimentVariantResult isWinner(@javax.annotation.Nullable Boolean isWinner) {
     this.isWinner = isWinner;
     this.markPropertyAsSet(SERIALIZED_NAME_IS_WINNER);
@@ -194,6 +227,27 @@ public class ExperimentVariantResult {
   public void setIsWinner(@javax.annotation.Nullable Boolean isWinner) {
     this.isWinner = isWinner;
     this.markPropertyAsSet(SERIALIZED_NAME_IS_WINNER);
+  }
+
+
+  public ExperimentVariantResult confidence(@javax.annotation.Nullable ExperimentVariantResultConfidence confidence) {
+    this.confidence = confidence;
+    this.markPropertyAsSet(SERIALIZED_NAME_CONFIDENCE);
+    return this;
+  }
+
+  /**
+   * The statistical confidence of this variant&#39;s performance relative to the baseline variant (&#x60;order: 0&#x60;). Absent for the baseline variant itself.
+   * @return confidence
+   */
+  @javax.annotation.Nullable
+  public ExperimentVariantResultConfidence getConfidence() {
+    return confidence;
+  }
+
+  public void setConfidence(@javax.annotation.Nullable ExperimentVariantResultConfidence confidence) {
+    this.confidence = confidence;
+    this.markPropertyAsSet(SERIALIZED_NAME_CONFIDENCE);
   }
 
 
@@ -267,7 +321,7 @@ public class ExperimentVariantResult {
   }
 
   /**
-   * The average customer session value, calculated by dividing the revenue value by the number of sessions.
+   * The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.
    * @return avgSessionValue
    */
   @javax.annotation.Nullable
@@ -288,7 +342,7 @@ public class ExperimentVariantResult {
   }
 
   /**
-   * The average customer session value, calculated by dividing the revenue value by the number of sessions.
+   * The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.
    * @return avgDiscountedSessionValue
    */
   @javax.annotation.Nullable
@@ -416,7 +470,9 @@ public class ExperimentVariantResult {
     return Objects.equals(this.variantId, experimentVariantResult.variantId) &&
         Objects.equals(this.variantName, experimentVariantResult.variantName) &&
         Objects.equals(this.variantWeight, experimentVariantResult.variantWeight) &&
+        Objects.equals(this.order, experimentVariantResult.order) &&
         Objects.equals(this.isWinner, experimentVariantResult.isWinner) &&
+        Objects.equals(this.confidence, experimentVariantResult.confidence) &&
         Objects.equals(this.totalRevenue, experimentVariantResult.totalRevenue) &&
         Objects.equals(this.sessionsCount, experimentVariantResult.sessionsCount) &&
         Objects.equals(this.avgItemsPerSession, experimentVariantResult.avgItemsPerSession) &&
@@ -429,7 +485,7 @@ public class ExperimentVariantResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(variantId, variantName, variantWeight, isWinner, totalRevenue, sessionsCount, avgItemsPerSession, avgSessionValue, avgDiscountedSessionValue, totalDiscounts, couponsCount, additionalProperties);
+    return Objects.hash(variantId, variantName, variantWeight, order, isWinner, confidence, totalRevenue, sessionsCount, avgItemsPerSession, avgSessionValue, avgDiscountedSessionValue, totalDiscounts, couponsCount, additionalProperties);
   }
 
   @Override
@@ -439,7 +495,9 @@ public class ExperimentVariantResult {
     sb.append("    variantId: ").append(toIndentedString(variantId)).append("\n");
     sb.append("    variantName: ").append(toIndentedString(variantName)).append("\n");
     sb.append("    variantWeight: ").append(toIndentedString(variantWeight)).append("\n");
+    sb.append("    order: ").append(toIndentedString(order)).append("\n");
     sb.append("    isWinner: ").append(toIndentedString(isWinner)).append("\n");
+    sb.append("    confidence: ").append(toIndentedString(confidence)).append("\n");
     sb.append("    totalRevenue: ").append(toIndentedString(totalRevenue)).append("\n");
     sb.append("    sessionsCount: ").append(toIndentedString(sessionsCount)).append("\n");
     sb.append("    avgItemsPerSession: ").append(toIndentedString(avgItemsPerSession)).append("\n");
@@ -466,7 +524,7 @@ public class ExperimentVariantResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("variantId", "variantName", "variantWeight", "isWinner", "totalRevenue", "sessionsCount", "avgItemsPerSession", "avgSessionValue", "avgDiscountedSessionValue", "totalDiscounts", "couponsCount"));
+    openapiFields = new HashSet<String>(Arrays.asList("variantId", "variantName", "variantWeight", "order", "isWinner", "confidence", "totalRevenue", "sessionsCount", "avgItemsPerSession", "avgSessionValue", "avgDiscountedSessionValue", "totalDiscounts", "couponsCount"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -487,6 +545,10 @@ public class ExperimentVariantResult {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("variantName") != null && !jsonObj.get("variantName").isJsonNull()) && !jsonObj.get("variantName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `variantName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("variantName").toString()));
+      }
+      // validate the optional field `confidence`
+      if (jsonObj.get("confidence") != null && !jsonObj.get("confidence").isJsonNull()) {
+        ExperimentVariantResultConfidence.validateJsonElement(jsonObj.get("confidence"));
       }
   }
 

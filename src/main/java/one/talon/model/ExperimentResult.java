@@ -64,6 +64,7 @@ public class ExperimentResult {
   private List<ExperimentVariantResult> variants = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_CONFIDENCE = "confidence";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_CONFIDENCE)
   @javax.annotation.Nonnull
   private ExperimentVariantResultConfidence confidence;
@@ -106,6 +107,7 @@ public class ExperimentResult {
   }
 
 
+  @Deprecated
   public ExperimentResult confidence(@javax.annotation.Nonnull ExperimentVariantResultConfidence confidence) {
     this.confidence = confidence;
     this.markPropertyAsSet(SERIALIZED_NAME_CONFIDENCE);
@@ -113,14 +115,17 @@ public class ExperimentResult {
   }
 
   /**
-   * Get confidence
+   * **Deprecated.** Use the &#x60;confidence&#x60; property of each &#x60;ExperimentVariantResult&#x60; instead. Still returned for backwards compatibility, but only contains the confidence of the variant with &#x60;order: 1&#x60; relative to the baseline variant (&#x60;order: 0&#x60;). Confidence for any other variants is not included.
    * @return confidence
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nonnull
   public ExperimentVariantResultConfidence getConfidence() {
     return confidence;
   }
 
+  @Deprecated
   public void setConfidence(@javax.annotation.Nonnull ExperimentVariantResultConfidence confidence) {
     this.confidence = confidence;
     this.markPropertyAsSet(SERIALIZED_NAME_CONFIDENCE);

@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>one.talon</groupId>
   <artifactId>talon-one-client</artifactId>
-  <version>26.25.0</version>
+  <version>97.97.186</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -52,7 +52,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "one.talon:talon-one-client:26.25.0"
+compile "one.talon:talon-one-client:97.97.186"
 ```
 
 ### Others
@@ -830,6 +830,7 @@ Class | Method | HTTP request | Description
 - [ExperimentSegmentInsights](docs/ExperimentSegmentInsights.md)
 - [ExperimentVariant](docs/ExperimentVariant.md)
 - [ExperimentVariantAllocation](docs/ExperimentVariantAllocation.md)
+- [ExperimentVariantConfidence](docs/ExperimentVariantConfidence.md)
 - [ExperimentVariantResult](docs/ExperimentVariantResult.md)
 - [ExperimentVariantResultConfidence](docs/ExperimentVariantResultConfidence.md)
 - [ExperimentVerdict](docs/ExperimentVerdict.md)
