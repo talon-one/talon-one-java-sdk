@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import one.talon.model.ExperimentVariantResultConfidence;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -63,11 +64,27 @@ public class ExperimentVariantResultTest {
     }
 
     /**
+     * Test the property 'order'
+     */
+    @Test
+    public void orderTest() {
+        // TODO: test order
+    }
+
+    /**
      * Test the property 'isWinner'
      */
     @Test
     public void isWinnerTest() {
         // TODO: test isWinner
+    }
+
+    /**
+     * Test the property 'confidence'
+     */
+    @Test
+    public void confidenceTest() {
+        // TODO: test confidence
     }
 
     /**

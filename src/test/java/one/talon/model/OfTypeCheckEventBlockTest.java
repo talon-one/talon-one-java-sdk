@@ -41,6 +41,30 @@ public class OfTypeCheckEventBlockTest {
     }
 
     /**
+     * Test the property 'id'
+     */
+    @Test
+    public void idTest() {
+        // TODO: test id
+    }
+
+    /**
+     * Test the property 'type'
+     */
+    @Test
+    public void typeTest() {
+        // TODO: test type
+    }
+
+    /**
+     * Test the property 'tags'
+     */
+    @Test
+    public void tagsTest() {
+        // TODO: test tags
+    }
+
+    /**
      * Test the property 'operator'
      */
     @Test
@@ -62,6 +86,14 @@ public class OfTypeCheckEventBlockTest {
     @Test
     public void matchersTest() {
         // TODO: test matchers
+    }
+
+    /**
+     * Test the property 'onFailure'
+     */
+    @Test
+    public void onFailureTest() {
+        // TODO: test onFailure
     }
 
 }

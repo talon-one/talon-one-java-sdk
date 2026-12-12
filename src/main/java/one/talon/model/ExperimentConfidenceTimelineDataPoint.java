@@ -21,7 +21,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import one.talon.model.ExperimentVariantConfidence;
 import one.talon.model.ExperimentVariantResultConfidence;
 
 import com.google.gson.Gson;
@@ -62,9 +65,15 @@ public class ExperimentConfidenceTimelineDataPoint {
   private OffsetDateTime date;
 
   public static final String SERIALIZED_NAME_CONFIDENCE = "confidence";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_CONFIDENCE)
   @javax.annotation.Nonnull
   private ExperimentVariantResultConfidence confidence;
+
+  public static final String SERIALIZED_NAME_VARIANT_CONFIDENCES = "variantConfidences";
+  @SerializedName(SERIALIZED_NAME_VARIANT_CONFIDENCES)
+  @javax.annotation.Nullable
+  private List<ExperimentVariantConfidence> variantConfidences;
 
   public ExperimentConfidenceTimelineDataPoint() {
   }
@@ -90,6 +99,7 @@ public class ExperimentConfidenceTimelineDataPoint {
   }
 
 
+  @Deprecated
   public ExperimentConfidenceTimelineDataPoint confidence(@javax.annotation.Nonnull ExperimentVariantResultConfidence confidence) {
     this.confidence = confidence;
     this.markPropertyAsSet(SERIALIZED_NAME_CONFIDENCE);
@@ -97,17 +107,50 @@ public class ExperimentConfidenceTimelineDataPoint {
   }
 
   /**
-   * Get confidence
+   * **Deprecated.** Use &#x60;variantConfidences&#x60; instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.
    * @return confidence
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nonnull
   public ExperimentVariantResultConfidence getConfidence() {
     return confidence;
   }
 
+  @Deprecated
   public void setConfidence(@javax.annotation.Nonnull ExperimentVariantResultConfidence confidence) {
     this.confidence = confidence;
     this.markPropertyAsSet(SERIALIZED_NAME_CONFIDENCE);
+  }
+
+
+  public ExperimentConfidenceTimelineDataPoint variantConfidences(@javax.annotation.Nullable List<ExperimentVariantConfidence> variantConfidences) {
+    this.variantConfidences = variantConfidences;
+    this.markPropertyAsSet(SERIALIZED_NAME_VARIANT_CONFIDENCES);
+    return this;
+  }
+
+  public ExperimentConfidenceTimelineDataPoint addVariantConfidencesItem(ExperimentVariantConfidence variantConfidencesItem) {
+    if (this.variantConfidences == null) {
+      this.variantConfidences = new ArrayList<>();
+    }
+    this.variantConfidences.add(variantConfidencesItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_VARIANT_CONFIDENCES);
+    return this;
+  }
+
+  /**
+   * Per-variant confidence relative to the baseline variant (&#x60;order: 0&#x60;), with one entry per test variant. Empty until there is sufficient data for all test variants.
+   * @return variantConfidences
+   */
+  @javax.annotation.Nullable
+  public List<ExperimentVariantConfidence> getVariantConfidences() {
+    return variantConfidences;
+  }
+
+  public void setVariantConfidences(@javax.annotation.Nullable List<ExperimentVariantConfidence> variantConfidences) {
+    this.variantConfidences = variantConfidences;
+    this.markPropertyAsSet(SERIALIZED_NAME_VARIANT_CONFIDENCES);
   }
 
   /**
@@ -181,13 +224,14 @@ public class ExperimentConfidenceTimelineDataPoint {
     }
     ExperimentConfidenceTimelineDataPoint experimentConfidenceTimelineDataPoint = (ExperimentConfidenceTimelineDataPoint) o;
     return Objects.equals(this.date, experimentConfidenceTimelineDataPoint.date) &&
-        Objects.equals(this.confidence, experimentConfidenceTimelineDataPoint.confidence)&&
+        Objects.equals(this.confidence, experimentConfidenceTimelineDataPoint.confidence) &&
+        Objects.equals(this.variantConfidences, experimentConfidenceTimelineDataPoint.variantConfidences)&&
         Objects.equals(this.additionalProperties, experimentConfidenceTimelineDataPoint.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(date, confidence, additionalProperties);
+    return Objects.hash(date, confidence, variantConfidences, additionalProperties);
   }
 
   @Override
@@ -196,6 +240,7 @@ public class ExperimentConfidenceTimelineDataPoint {
     sb.append("class ExperimentConfidenceTimelineDataPoint {\n");
     sb.append("    date: ").append(toIndentedString(date)).append("\n");
     sb.append("    confidence: ").append(toIndentedString(confidence)).append("\n");
+    sb.append("    variantConfidences: ").append(toIndentedString(variantConfidences)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -215,7 +260,7 @@ public class ExperimentConfidenceTimelineDataPoint {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("date", "confidence"));
+    openapiFields = new HashSet<String>(Arrays.asList("date", "confidence", "variantConfidences"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("date", "confidence"));
@@ -243,6 +288,20 @@ public class ExperimentConfidenceTimelineDataPoint {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `confidence`
       ExperimentVariantResultConfidence.validateJsonElement(jsonObj.get("confidence"));
+      if (jsonObj.get("variantConfidences") != null && !jsonObj.get("variantConfidences").isJsonNull()) {
+        JsonArray jsonArrayvariantConfidences = jsonObj.getAsJsonArray("variantConfidences");
+        if (jsonArrayvariantConfidences != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("variantConfidences").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `variantConfidences` to be an array in the JSON string but got `%s`", jsonObj.get("variantConfidences").toString()));
+          }
+
+          // validate the optional field `variantConfidences` (array)
+          for (int i = 0; i < jsonArrayvariantConfidences.size(); i++) {
+            ExperimentVariantConfidence.validateJsonElement(jsonArrayvariantConfidences.get(i));
+          };
+        }
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

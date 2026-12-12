@@ -2106,6 +2106,192 @@ public class Effect extends AbstractOpenApiSchema {
         return (EffectWillAwardGiveaway)super.getActualInstance();
     }
 
+    private transient EffectEntity sharedFields;
+    private transient Object sharedFieldsSource;
+
+    private EffectEntity sharedFields() {
+        Object instance = getActualInstance();
+        if (instance == null) {
+            return null;
+        }
+        if (sharedFields == null || sharedFieldsSource != instance) {
+            sharedFields = JSON.getGson().fromJson(JSON.getGson().toJsonTree(instance), EffectEntity.class);
+            sharedFieldsSource = instance;
+        }
+        return sharedFields;
+    }
+
+    /**
+     * Get the fields that all `oneOf` schemas share, independently of the actual instance.
+     *
+     * @return The shared fields, or null if there is no actual instance
+     */
+    public EffectEntity getEffectEntity() {
+        return sharedFields();
+    }
+
+    /**
+     * Get experimentId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return experimentId, or null if there is no actual instance
+     */
+    public Long getExperimentId() {
+        return sharedFields() == null ? null : sharedFields().getExperimentId();
+    }
+
+    /**
+     * Get campaignId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return campaignId, or null if there is no actual instance
+     */
+    public Long getCampaignId() {
+        return sharedFields() == null ? null : sharedFields().getCampaignId();
+    }
+
+    /**
+     * Get rulesetId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return rulesetId, or null if there is no actual instance
+     */
+    public Long getRulesetId() {
+        return sharedFields() == null ? null : sharedFields().getRulesetId();
+    }
+
+    /**
+     * Get ruleIndex of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return ruleIndex, or null if there is no actual instance
+     */
+    public Long getRuleIndex() {
+        return sharedFields() == null ? null : sharedFields().getRuleIndex();
+    }
+
+    /**
+     * Get ruleName of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return ruleName, or null if there is no actual instance
+     */
+    public String getRuleName() {
+        return sharedFields() == null ? null : sharedFields().getRuleName();
+    }
+
+    /**
+     * Get effectType of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return effectType, or null if there is no actual instance
+     */
+    public String getEffectType() {
+        return sharedFields() == null ? null : sharedFields().getEffectType();
+    }
+
+    /**
+     * Get triggeredByCoupon of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return triggeredByCoupon, or null if there is no actual instance
+     */
+    public Long getTriggeredByCoupon() {
+        return sharedFields() == null ? null : sharedFields().getTriggeredByCoupon();
+    }
+
+    /**
+     * Get triggeredForCatalogItem of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return triggeredForCatalogItem, or null if there is no actual instance
+     */
+    public Long getTriggeredForCatalogItem() {
+        return sharedFields() == null ? null : sharedFields().getTriggeredForCatalogItem();
+    }
+
+    /**
+     * Get conditionIndex of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return conditionIndex, or null if there is no actual instance
+     */
+    public Long getConditionIndex() {
+        return sharedFields() == null ? null : sharedFields().getConditionIndex();
+    }
+
+    /**
+     * Get evaluationGroupID of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return evaluationGroupID, or null if there is no actual instance
+     */
+    public Long getEvaluationGroupID() {
+        return sharedFields() == null ? null : sharedFields().getEvaluationGroupID();
+    }
+
+    /**
+     * Get evaluationGroupMode of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return evaluationGroupMode, or null if there is no actual instance
+     */
+    public String getEvaluationGroupMode() {
+        return sharedFields() == null ? null : sharedFields().getEvaluationGroupMode();
+    }
+
+    /**
+     * Get campaignRevisionId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return campaignRevisionId, or null if there is no actual instance
+     */
+    public Long getCampaignRevisionId() {
+        return sharedFields() == null ? null : sharedFields().getCampaignRevisionId();
+    }
+
+    /**
+     * Get campaignRevisionVersionId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return campaignRevisionVersionId, or null if there is no actual instance
+     */
+    public Long getCampaignRevisionVersionId() {
+        return sharedFields() == null ? null : sharedFields().getCampaignRevisionVersionId();
+    }
+
+    /**
+     * Get selectedPriceType of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return selectedPriceType, or null if there is no actual instance
+     */
+    public String getSelectedPriceType() {
+        return sharedFields() == null ? null : sharedFields().getSelectedPriceType();
+    }
+
+    /**
+     * Get selectedPrice of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return selectedPrice, or null if there is no actual instance
+     */
+    public BigDecimal getSelectedPrice() {
+        return sharedFields() == null ? null : sharedFields().getSelectedPrice();
+    }
+
+    /**
+     * Get adjustmentReferenceId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return adjustmentReferenceId, or null if there is no actual instance
+     */
+    public UUID getAdjustmentReferenceId() {
+        return sharedFields() == null ? null : sharedFields().getAdjustmentReferenceId();
+    }
+
+    /**
+     * Get rewardId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return rewardId, or null if there is no actual instance
+     */
+    public Long getRewardId() {
+        return sharedFields() == null ? null : sharedFields().getRewardId();
+    }
+
+    /**
+     * Get rewardIntegrationId of the actual instance, which all `oneOf` schemas share.
+     *
+     * @return rewardIntegrationId, or null if there is no actual instance
+     */
+    public String getRewardIntegrationId() {
+        return sharedFields() == null ? null : sharedFields().getRewardIntegrationId();
+    }
+
     /**
      * Validates the JSON Element and throws an exception if issues found
      *

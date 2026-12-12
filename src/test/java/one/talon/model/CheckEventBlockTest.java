@@ -23,6 +23,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
+import one.talon.model.ConnectedToSessionCheckEventBlock;
+import one.talon.model.OfTypeCheckEventBlock;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

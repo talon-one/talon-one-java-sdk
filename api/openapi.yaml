@@ -17461,6 +17461,7 @@ components:
       - ruleIndex
       - ruleName
       - rulesetId
+      x-shared-by: Effect
     AcceptCouponEffectProps:
       description: |-
         This effect indicates that the coupon code supplied was valid.
@@ -17530,27 +17531,6 @@ components:
         title: acceptCoupon
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackCoupon"
-      example:
-        experimentId: 12
-        campaignId: 244
-        rulesetId: 73
-        ruleIndex: 2
-        ruleName: Give 20% discount
-        effectType: acceptCoupon
-        triggeredByCoupon: 4928
-        triggeredForCatalogItem: 786
-        conditionIndex: 786
-        evaluationGroupID: 3
-        evaluationGroupMode: stackable
-        campaignRevisionId: 1
-        campaignRevisionVersionId: 5
-        selectedPriceType: member
-        selectedPrice: 100
-        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
-        rewardId: 7
-        rewardIntegrationId: reward-unlock-123
-        props:
-          value: COUP-XYZ789
     AcceptReferralEffectProps:
       description: |-
         This effect indicates that the referral code supplied is valid.
@@ -20154,6 +20134,25 @@ components:
           useReward: "#/components/schemas/EffectUseReward"
           willAwardGiveaway: "#/components/schemas/EffectWillAwardGiveaway"
         propertyName: effectType
+      example:
+        experimentId: 12
+        campaignId: 244
+        rulesetId: 73
+        ruleIndex: 2
+        ruleName: Give 20% discount
+        effectType: rejectCoupon
+        triggeredByCoupon: 4928
+        triggeredForCatalogItem: 786
+        conditionIndex: 786
+        evaluationGroupID: 3
+        evaluationGroupMode: stackable
+        campaignRevisionId: 1
+        campaignRevisionVersionId: 5
+        selectedPriceType: member
+        selectedPrice: 100
+        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
+        rewardId: 7
+        rewardIntegrationId: reward-unlock-123
       oneOf:
       - $ref: "#/components/schemas/EffectAcceptCoupon"
       - $ref: "#/components/schemas/EffectAcceptReferral"
@@ -20201,6 +20200,129 @@ components:
       - $ref: "#/components/schemas/EffectUnlockReward"
       - $ref: "#/components/schemas/EffectUseReward"
       - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      properties:
+        experimentId:
+          description: The ID of the experiment that campaign belongs to.
+          example: 12
+          format: int64
+          type: integer
+          x-shared-field: true
+        campaignId:
+          description: The ID of the campaign that triggered this effect.
+          example: 244
+          format: int64
+          type: integer
+          x-shared-field: true
+        rulesetId:
+          description: The ID of the ruleset that was active in the campaign when
+            this effect was triggered.
+          example: 73
+          format: int64
+          type: integer
+          x-shared-field: true
+        ruleIndex:
+          description: The position of the rule that triggered this effect within
+            the ruleset.
+          example: 2
+          format: int64
+          type: integer
+          x-shared-field: true
+        ruleName:
+          description: The name of the rule that triggered this effect.
+          example: Give 20% discount
+          type: string
+          x-shared-field: true
+        effectType:
+          description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
+          example: rejectCoupon
+          type: string
+          x-shared-field: true
+        triggeredByCoupon:
+          description: The ID of the coupon that was being evaluated when this effect
+            was triggered.
+          example: 4928
+          format: int64
+          type: integer
+          x-shared-field: true
+        triggeredForCatalogItem:
+          description: The ID of the catalog item that was being evaluated when this
+            effect was triggered.
+          example: 786
+          format: int64
+          type: integer
+          x-shared-field: true
+        conditionIndex:
+          description: The index of the condition that was triggered.
+          example: 786
+          format: int64
+          type: integer
+          x-shared-field: true
+        evaluationGroupID:
+          description: "The ID of the evaluation group. For more information, see\
+            \ [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: 3
+          format: int64
+          type: integer
+          x-shared-field: true
+        evaluationGroupMode:
+          description: "The evaluation mode of the evaluation group. For more information,\
+            \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: stackable
+          type: string
+          x-shared-field: true
+        campaignRevisionId:
+          description: The revision ID of the campaign that was used when triggering
+            the effect.
+          example: 1
+          format: int64
+          type: integer
+          x-shared-field: true
+        campaignRevisionVersionId:
+          description: The revision version ID of the campaign that was used when
+            triggering the effect.
+          example: 5
+          format: int64
+          type: integer
+          x-shared-field: true
+        selectedPriceType:
+          description: The selected price type for the SKU targeted by this effect.
+          example: member
+          type: string
+          x-shared-field: true
+        selectedPrice:
+          description: "The value of the selected price type to apply to the SKU targeted\
+            \ by this effect, before any discounts are applied."
+          example: 100
+          type: number
+          x-shared-field: true
+        adjustmentReferenceId:
+          description: The reference identifier of the selected price adjustment for
+            this SKU. This is only returned if the `selectedPrice` resulted from a
+            price adjustment.
+          example: 68851723-e6fa-488f-ace9-112581e6c19b
+          format: uuid
+          type: string
+          x-shared-field: true
+        rewardId:
+          description: The ID of the reward that was being evaluated when this effect
+            was triggered.
+          example: 7
+          format: int64
+          type: integer
+          x-shared-field: true
+        rewardIntegrationId:
+          description: The integration ID of the specific customer reward whose usage
+            produced this effect.
+          example: reward-unlock-123
+          type: string
+          x-shared-field: true
+      required:
+      - campaignId
+      - effectType
+      - ruleIndex
+      - ruleName
+      - rulesetId
+      x-shared-schema: EffectEntity
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
@@ -20311,7 +20433,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -20324,14 +20446,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -20344,8 +20464,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerSession:
           $ref: "#/components/schemas/CustomerSessionV2"
@@ -24039,7 +24157,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24052,14 +24170,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24072,8 +24188,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -24379,7 +24493,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24392,14 +24506,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -24412,8 +24524,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         effects:
           description: "The effects generated by the rules in your running campaigns.\
@@ -25169,7 +25279,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -25182,14 +25292,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -25202,8 +25310,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         createdCoupons:
         - id: 6
           created: 2020-06-10T09:05:27.993483Z
@@ -27643,7 +27749,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27656,14 +27762,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -27676,8 +27780,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -34041,41 +34143,63 @@ components:
         - target
         title: TriggerCustomEffectBlock
     OfTypeCheckEventBlock:
-      description: "A variant of `CheckEventBlock` for the `ofType` operator, which\
-        \ checks the type of the event."
-      properties:
-        operator:
-          description: The operator applied to the event. Must be `ofType`.
-          enum:
-          - ofType
-          example: ofType
-          type: string
-        eventType:
-          description: The event type to check against.
-          example: profileCreated
-          type: string
-        matchers:
-          description: "Conditions on the event's attributes. All must pass. A bare\
-            \ `attribute` name refers to an event attribute. In requests, each must\
-            \ be a `checkAttribute` block without `onFailure`."
-          items:
-            $ref: "#/components/schemas/Block"
-          type: array
-          default: null
-      required:
-      - eventType
-      title: OfTypeCheckEventBlock
+      allOf:
+      - $ref: "#/components/schemas/CheckEventBlockBase"
+      - properties:
+          type:
+            description: A block discriminator of type `checkEvent`.
+            enum:
+            - checkEvent
+            example: checkEvent
+            type: string
+        required:
+        - type
+      - description: "A variant of `CheckEventBlock` for the `ofType` operator, which\
+          \ checks the type of the event."
+        properties:
+          operator:
+            description: The operator applied to the event. Must be `ofType`.
+            enum:
+            - ofType
+            example: ofType
+            type: string
+          eventType:
+            description: The event type to check against.
+            example: profileCreated
+            type: string
+          matchers:
+            description: "Conditions on the event's attributes. All must pass. A bare\
+              \ `attribute` name refers to an event attribute. In requests, each must\
+              \ be a `checkAttribute` block without `onFailure`."
+            items:
+              $ref: "#/components/schemas/Block"
+            type: array
+            default: null
+        required:
+        - eventType
+        title: OfTypeCheckEventBlock
     ConnectedToSessionCheckEventBlock:
-      description: "A variant of `CheckEventBlock` for the `connectedToSession` operator,\
-        \ which checks whether the event has a connected session."
-      properties:
-        operator:
-          description: The operator applied to the event. Must be `connectedToSession`.
-          enum:
-          - connectedToSession
-          example: connectedToSession
-          type: string
-      title: ConnectedToSessionCheckEventBlock
+      allOf:
+      - $ref: "#/components/schemas/CheckEventBlockBase"
+      - properties:
+          type:
+            description: A block discriminator of type `checkEvent`.
+            enum:
+            - checkEvent
+            example: checkEvent
+            type: string
+        required:
+        - type
+      - description: "A variant of `CheckEventBlock` for the `connectedToSession`\
+          \ operator, which checks whether the event has a connected session."
+        properties:
+          operator:
+            description: The operator applied to the event. Must be `connectedToSession`.
+            enum:
+            - connectedToSession
+            example: connectedToSession
+            type: string
+        title: ConnectedToSessionCheckEventBlock
     CheckEventBlockBase:
       allOf:
       - $ref: "#/components/schemas/BaseBlock"
@@ -34112,17 +34236,6 @@ components:
         - operator
         title: CheckEventBlockBase
     CheckEventBlock:
-      allOf:
-      - $ref: "#/components/schemas/CheckEventBlockBase"
-      - properties:
-          type:
-            description: A block discriminator of type `checkEvent`.
-            enum:
-            - checkEvent
-            example: checkEvent
-            type: string
-        required:
-        - type
       discriminator:
         mapping:
           ofType: "#/components/schemas/OfTypeCheckEventBlock"
@@ -37746,58 +37859,6 @@ components:
           default: null
       required:
       - experimentIds
-    ExperimentVariantResult:
-      properties:
-        variantId:
-          description: The ID of the variant.
-          example: 1
-          format: int64
-          type: integer
-        variantName:
-          description: The name of the variant.
-          example: Variant A
-          type: string
-        variantWeight:
-          description: The weight of the variant.
-          example: 50
-          format: int64
-          type: integer
-        isWinner:
-          description: Calculated flag if the variant is the winner.
-          example: true
-          type: boolean
-        totalRevenue:
-          description: "The total, pre-discount value of all items purchased in a\
-            \ customer session."
-          example: 100
-          type: number
-        sessionsCount:
-          description: The number of all closed sessions.
-          example: 100
-          type: number
-        avgItemsPerSession:
-          description: The number of items from sessions divided by the number of
-            sessions.
-          example: 100
-          type: number
-        avgSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        avgDiscountedSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        totalDiscounts:
-          description: The total value of discounts given for cart items in sessions.
-          example: 10
-          type: number
-        couponsCount:
-          description: The number of times a coupon was successfully redeemed in sessions.
-          example: 12
-          type: number
     ExperimentVariantResultConfidence:
       properties:
         avgSessionValue:
@@ -37819,6 +37880,71 @@ components:
       - avgDiscountedSessionValue
       - avgItemsPerSession
       - avgSessionValue
+    ExperimentVariantResult:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 1
+          format: int64
+          type: integer
+        variantName:
+          description: The name of the variant.
+          example: Variant A
+          type: string
+        variantWeight:
+          description: The weight of the variant.
+          example: 50
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. The variant\
+            \ with `order: 0` is the baseline (primary) variant."
+          example: 0
+          format: int64
+          minimum: 0
+          type: integer
+        isWinner:
+          description: Calculated flag if the variant is the winner.
+          example: true
+          type: boolean
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`). Absent for the baseline variant\
+            \ itself."
+        totalRevenue:
+          description: "The total, pre-discount value of all items purchased in a\
+            \ customer session."
+          example: 100
+          type: number
+        sessionsCount:
+          description: The number of all closed sessions.
+          example: 100
+          type: number
+        avgItemsPerSession:
+          description: The number of items from sessions divided by the number of
+            sessions.
+          example: 100
+          type: number
+        avgSessionValue:
+          description: "The gross average order value (AOV), calculated by dividing\
+            \ the revenue value by the number of sessions."
+          example: 100
+          type: number
+        avgDiscountedSessionValue:
+          description: "The net average order value (AOV), calculated by dividing\
+            \ the discounted revenue value by the number of sessions."
+          example: 100
+          type: number
+        totalDiscounts:
+          description: The total value of discounts given for cart items in sessions.
+          example: 10
+          type: number
+        couponsCount:
+          description: The number of times a coupon was successfully redeemed in sessions.
+          example: 12
+          type: number
     ExperimentResults:
       properties:
         variants:
@@ -37827,7 +37953,13 @@ components:
           type: array
           default: null
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use the `confidence` property of each `ExperimentVariantResult`\
+            \ instead. Still returned for backwards compatibility, but only contains\
+            \ the confidence of the variant with `order: 1` relative to the baseline\
+            \ variant (`order: 0`). Confidence for any other variants is not included."
       required:
       - confidence
       - variants
@@ -38229,6 +38361,29 @@ components:
       - metrics
       - reason
       - totalSegmentsTested
+    ExperimentVariantConfidence:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 2
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. Always ≥ 1\
+            \ since the baseline variant (`order: 0`) is excluded from this array."
+          example: 1
+          format: int64
+          minimum: 1
+          type: integer
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`)."
+      required:
+      - confidence
+      - order
+      - variantId
     ExperimentConfidenceTimelineDataPoint:
       properties:
         date:
@@ -38237,7 +38392,20 @@ components:
           format: date-time
           type: string
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use `variantConfidences` instead. Still returned\
+            \ for backwards compatibility, but only covers the baseline variant and\
+            \ the first test variant. Confidence for any other variants is not included."
+        variantConfidences:
+          description: "Per-variant confidence relative to the baseline variant (`order:\
+            \ 0`), with one entry per test variant. Empty until there is sufficient\
+            \ data for all test variants."
+          items:
+            $ref: "#/components/schemas/ExperimentVariantConfidence"
+          type: array
+          default: null
       required:
       - confidence
       - date
@@ -41119,7 +41287,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -41132,14 +41300,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -41152,8 +41318,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -48454,7 +48618,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48467,14 +48631,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -48487,8 +48649,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
       properties:
         customerProfile:
           allOf:
@@ -49096,7 +49256,7 @@ components:
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -49109,14 +49269,12 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         - experimentId: 12
           campaignId: 244
           rulesetId: 73
           ruleIndex: 2
           ruleName: Give 20% discount
-          effectType: acceptCoupon
+          effectType: rejectCoupon
           triggeredByCoupon: 4928
           triggeredForCatalogItem: 786
           conditionIndex: 786
@@ -49129,8 +49287,6 @@ components:
           adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
           rewardId: 7
           rewardIntegrationId: reward-unlock-123
-          props:
-            value: COUP-XYZ789
         ruleFailureReasons:
         - campaignID: 1
           campaignName: campaignName
@@ -56625,7 +56781,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56638,14 +56794,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56658,8 +56812,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName
@@ -56723,7 +56875,7 @@ components:
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56736,14 +56888,12 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           - experimentId: 12
             campaignId: 244
             rulesetId: 73
             ruleIndex: 2
             ruleName: Give 20% discount
-            effectType: acceptCoupon
+            effectType: rejectCoupon
             triggeredByCoupon: 4928
             triggeredForCatalogItem: 786
             conditionIndex: 786
@@ -56756,8 +56906,6 @@ components:
             adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
             rewardId: 7
             rewardIntegrationId: reward-unlock-123
-            props:
-              value: COUP-XYZ789
           ruleFailureReasons:
           - campaignID: 1
             campaignName: campaignName
