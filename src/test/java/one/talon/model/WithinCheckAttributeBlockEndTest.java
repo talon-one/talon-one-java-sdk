@@ -27,17 +27,17 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for WithinCheckAttributeBlock1Start
+ * Model tests for WithinCheckAttributeBlockEnd
  */
-public class WithinCheckAttributeBlock1StartTest {
-    private final WithinCheckAttributeBlock1Start model = new WithinCheckAttributeBlock1Start();
+public class WithinCheckAttributeBlockEndTest {
+    private final WithinCheckAttributeBlockEnd model = new WithinCheckAttributeBlockEnd();
 
     /**
-     * Model tests for WithinCheckAttributeBlock1Start
+     * Model tests for WithinCheckAttributeBlockEnd
      */
     @Test
-    public void testWithinCheckAttributeBlock1Start() {
-        // TODO: test WithinCheckAttributeBlock1Start
+    public void testWithinCheckAttributeBlockEnd() {
+        // TODO: test WithinCheckAttributeBlockEnd
     }
 
     /**

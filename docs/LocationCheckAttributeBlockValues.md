@@ -1,6 +1,6 @@
 
 
-# LocationCheckAttributeBlock1Values
+# LocationCheckAttributeBlockValues
 
 The geometric areas to check the location against.
 

@@ -51,7 +51,7 @@ import one.talon.model.CreateReferralBlock1UsageLimit;
 import one.talon.model.CustomEffectBlockReference;
 import one.talon.model.GiveawayPoolBlockReference;
 import one.talon.model.GroupBlock;
-import one.talon.model.LocationCheckAttributeBlock1Values;
+import one.talon.model.LocationCheckAttributeBlockValues;
 import one.talon.model.LoyaltyProgramBlockReference;
 import one.talon.model.PassthroughBlock;
 import one.talon.model.RedeemLoyaltyPointsBlock;
@@ -67,8 +67,8 @@ import one.talon.model.UpdateAudienceMembershipBlock;
 import one.talon.model.UpdateLoyaltyPointsExpiryBlock;
 import one.talon.model.UpdateLoyaltyProgramMembershipBlock;
 import one.talon.model.WebhookBlockReference;
-import one.talon.model.WithinCheckAttributeBlock1End;
-import one.talon.model.WithinCheckAttributeBlock1Start;
+import one.talon.model.WithinCheckAttributeBlockEnd;
+import one.talon.model.WithinCheckAttributeBlockStart;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 

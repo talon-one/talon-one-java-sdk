@@ -61,22 +61,22 @@ import com.google.gson.JsonParseException;
 import one.talon.JSON;
 
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
-public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
-    private static final Logger log = Logger.getLogger(WithinCheckAttributeBlock1Start.class.getName());
+public class WithinCheckAttributeBlockStart extends AbstractOpenApiSchema {
+    private static final Logger log = Logger.getLogger(WithinCheckAttributeBlockStart.class.getName());
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!WithinCheckAttributeBlock1Start.class.isAssignableFrom(type.getRawType())) {
-                return null; // this class only serializes 'WithinCheckAttributeBlock1Start' and its subtypes
+            if (!WithinCheckAttributeBlockStart.class.isAssignableFrom(type.getRawType())) {
+                return null; // this class only serializes 'WithinCheckAttributeBlockStart' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
             final TypeAdapter<String> adapterString = gson.getAdapter(TypeToken.get(String.class));
             final TypeAdapter<Object> adapterObject = gson.getAdapter(TypeToken.get(Object.class));
             final TypeAdapter<MaskedTime> adapterMaskedTime = gson.getAdapter(TypeToken.get(MaskedTime.class));
 
-            return (TypeAdapter<T>) new TypeAdapter<WithinCheckAttributeBlock1Start>() {
+            return (TypeAdapter<T>) new TypeAdapter<WithinCheckAttributeBlockStart>() {
                 private void writeJsonElement(JsonWriter out, JsonElement value) throws IOException {
                     boolean originalSerializeNulls = out.getSerializeNulls();
                     try {
@@ -88,7 +88,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
                 }
 
                 @Override
-                public void write(JsonWriter out, WithinCheckAttributeBlock1Start value) throws IOException {
+                public void write(JsonWriter out, WithinCheckAttributeBlockStart value) throws IOException {
                     if (value == null || value.getActualInstance() == null) {
                         writeJsonElement(out, null);
                         return;
@@ -116,7 +116,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
                 }
 
                 @Override
-                public WithinCheckAttributeBlock1Start read(JsonReader in) throws IOException {
+                public WithinCheckAttributeBlockStart read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
 
@@ -130,7 +130,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
                             throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected json element to be of type String in the JSON string but got `%s`", jsonElement.toString()));
                         }
                         actualAdapter = adapterString;
-                        WithinCheckAttributeBlock1Start ret = new WithinCheckAttributeBlock1Start();
+                        WithinCheckAttributeBlockStart ret = new WithinCheckAttributeBlockStart();
                         ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
                         return ret;
                     } catch (Exception e) {
@@ -145,7 +145,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
                             throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected json element to be of type Number in the JSON string but got `%s`", jsonElement.toString()));
                         }
                         actualAdapter = adapterObject;
-                        WithinCheckAttributeBlock1Start ret = new WithinCheckAttributeBlock1Start();
+                        WithinCheckAttributeBlockStart ret = new WithinCheckAttributeBlockStart();
                         ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
                         return ret;
                     } catch (Exception e) {
@@ -158,7 +158,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
                         // validate the JSON object to see if any exception is thrown
                         MaskedTime.validateJsonElement(jsonElement);
                         actualAdapter = adapterMaskedTime;
-                        WithinCheckAttributeBlock1Start ret = new WithinCheckAttributeBlock1Start();
+                        WithinCheckAttributeBlockStart ret = new WithinCheckAttributeBlockStart();
                         ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
                         return ret;
                     } catch (Exception e) {
@@ -167,7 +167,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
                         log.log(Level.FINER, "Input data does not match schema 'MaskedTime'", e);
                     }
 
-                    throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for WithinCheckAttributeBlock1Start: no class matches result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s", errorMessages, jsonElement.toString()));
+                    throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for WithinCheckAttributeBlockStart: no class matches result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s", errorMessages, jsonElement.toString()));
                 }
             }.nullSafe();
         }
@@ -176,11 +176,11 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
     // store a list of schema names defined in anyOf
     public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
 
-    public WithinCheckAttributeBlock1Start() {
+    public WithinCheckAttributeBlockStart() {
         super("anyOf", Boolean.FALSE);
     }
 
-    public WithinCheckAttributeBlock1Start(Object o) {
+    public WithinCheckAttributeBlockStart(Object o) {
         super("anyOf", Boolean.FALSE);
         setActualInstance(o);
     }
@@ -193,7 +193,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
 
     @Override
     public Map<String, Class<?>> getSchemas() {
-        return WithinCheckAttributeBlock1Start.schemas;
+        return WithinCheckAttributeBlockStart.schemas;
     }
 
     /**
@@ -272,7 +272,7 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
-     * @throws IOException if the JSON Element is invalid with respect to WithinCheckAttributeBlock1Start
+     * @throws IOException if the JSON Element is invalid with respect to WithinCheckAttributeBlockStart
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         // validate anyOf schemas one by one
@@ -305,22 +305,22 @@ public class WithinCheckAttributeBlock1Start extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for MaskedTime failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for WithinCheckAttributeBlock1Start with anyOf schemas: MaskedTime, Object, String. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s", errorMessages, jsonElement.toString()));
+        throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for WithinCheckAttributeBlockStart with anyOf schemas: MaskedTime, Object, String. no class match the result, expected at least 1. Detailed failure message for anyOf schemas: %s. JSON: %s", errorMessages, jsonElement.toString()));
     }
 
     /**
-     * Create an instance of WithinCheckAttributeBlock1Start given an JSON string
+     * Create an instance of WithinCheckAttributeBlockStart given an JSON string
      *
      * @param jsonString JSON string
-     * @return An instance of WithinCheckAttributeBlock1Start
-     * @throws IOException if the JSON string is invalid with respect to WithinCheckAttributeBlock1Start
+     * @return An instance of WithinCheckAttributeBlockStart
+     * @throws IOException if the JSON string is invalid with respect to WithinCheckAttributeBlockStart
      */
-    public static WithinCheckAttributeBlock1Start fromJson(String jsonString) throws IOException {
-        return JSON.getGson().fromJson(jsonString, WithinCheckAttributeBlock1Start.class);
+    public static WithinCheckAttributeBlockStart fromJson(String jsonString) throws IOException {
+        return JSON.getGson().fromJson(jsonString, WithinCheckAttributeBlockStart.class);
     }
 
     /**
-     * Convert an instance of WithinCheckAttributeBlock1Start to an JSON string
+     * Convert an instance of WithinCheckAttributeBlockStart to an JSON string
      *
      * @return JSON string
      */

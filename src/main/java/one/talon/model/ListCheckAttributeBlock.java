@@ -20,13 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-import one.talon.model.Block;
-import one.talon.model.CheckAttributeBlockBase1End;
-import one.talon.model.CheckAttributeBlockBase1Start;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -53,77 +47,12 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * ListCheckAttributeBlock
+ * Variant of &#x60;CheckAttributeBlock&#x60; for operators that test list membership against a set of values.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class ListCheckAttributeBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
-
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  @javax.annotation.Nullable
-  private String id;
-
-  /**
-   * A block discriminator of type &#x60;checkAttribute&#x60;.
-   */
-  @JsonAdapter(TypeEnum.Adapter.class)
-  public enum TypeEnum {
-    CHECK_ATTRIBUTE("checkAttribute");
-
-    private String value;
-
-    TypeEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static TypeEnum fromValue(String value) {
-      for (TypeEnum b : TypeEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<TypeEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public TypeEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return TypeEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      String value = jsonElement.getAsString();
-      TypeEnum.fromValue(value);
-    }
-  }
-
-  public static final String SERIALIZED_NAME_TYPE = "type";
-  @SerializedName(SERIALIZED_NAME_TYPE)
-  @javax.annotation.Nonnull
-  private TypeEnum type;
-
-  public static final String SERIALIZED_NAME_TAGS = "tags";
-  @SerializedName(SERIALIZED_NAME_TAGS)
-  @javax.annotation.Nullable
-  private List<String> tags;
 
   /**
    * The list membership operator applied to the attribute.
@@ -181,127 +110,18 @@ public class ListCheckAttributeBlock {
 
   public static final String SERIALIZED_NAME_OPERATOR = "operator";
   @SerializedName(SERIALIZED_NAME_OPERATOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private OperatorEnum operator;
-
-  public static final String SERIALIZED_NAME_ATTRIBUTE = "attribute";
-  @SerializedName(SERIALIZED_NAME_ATTRIBUTE)
-  @javax.annotation.Nullable
-  private Object attribute = null;
-
-  public static final String SERIALIZED_NAME_VALUE = "value";
-  @SerializedName(SERIALIZED_NAME_VALUE)
-  @javax.annotation.Nullable
-  private Object value = null;
-
-  public static final String SERIALIZED_NAME_MIN = "min";
-  @SerializedName(SERIALIZED_NAME_MIN)
-  @javax.annotation.Nullable
-  private Object min = null;
-
-  public static final String SERIALIZED_NAME_MAX = "max";
-  @SerializedName(SERIALIZED_NAME_MAX)
-  @javax.annotation.Nullable
-  private Object max = null;
-
-  public static final String SERIALIZED_NAME_START = "start";
-  @SerializedName(SERIALIZED_NAME_START)
-  @javax.annotation.Nullable
-  private CheckAttributeBlockBase1Start start;
-
-  public static final String SERIALIZED_NAME_END = "end";
-  @SerializedName(SERIALIZED_NAME_END)
-  @javax.annotation.Nullable
-  private CheckAttributeBlockBase1End end;
-
-  public static final String SERIALIZED_NAME_START_INCLUSIVE = "startInclusive";
-  @SerializedName(SERIALIZED_NAME_START_INCLUSIVE)
-  @javax.annotation.Nullable
-  private Boolean startInclusive;
-
-  public static final String SERIALIZED_NAME_END_INCLUSIVE = "endInclusive";
-  @SerializedName(SERIALIZED_NAME_END_INCLUSIVE)
-  @javax.annotation.Nullable
-  private Boolean endInclusive;
-
-  public static final String SERIALIZED_NAME_TIMEZONE_INSENSITIVE = "timezoneInsensitive";
-  @SerializedName(SERIALIZED_NAME_TIMEZONE_INSENSITIVE)
-  @javax.annotation.Nullable
-  private Boolean timezoneInsensitive;
 
   public static final String SERIALIZED_NAME_VALUES = "values";
   @SerializedName(SERIALIZED_NAME_VALUES)
   @javax.annotation.Nullable
   private Object values = null;
 
-  public static final String SERIALIZED_NAME_COUNT = "count";
-  @SerializedName(SERIALIZED_NAME_COUNT)
-  @javax.annotation.Nullable
-  private Object count = null;
-
-  public static final String SERIALIZED_NAME_ON_FAILURE = "onFailure";
-  @SerializedName(SERIALIZED_NAME_ON_FAILURE)
-  @javax.annotation.Nullable
-  private List<Block> onFailure;
-
   public ListCheckAttributeBlock() {
   }
 
-  public ListCheckAttributeBlock(
-     String id, 
-     List<String> tags
-  ) {
-    this();
-    this.id = id;
-    this.markPropertyAsSet(SERIALIZED_NAME_ID);
-    this.tags = tags;
-    this.markPropertyAsSet(SERIALIZED_NAME_TAGS);
-  }
-
-  /**
-   * Unique identifier for this block.
-   * @return id
-   */
-  @javax.annotation.Nullable
-  public String getId() {
-    return id;
-  }
-
-
-
-  public ListCheckAttributeBlock type(@javax.annotation.Nonnull TypeEnum type) {
-    this.type = type;
-    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
-    return this;
-  }
-
-  /**
-   * A block discriminator of type &#x60;checkAttribute&#x60;.
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  public TypeEnum getType() {
-    return type;
-  }
-
-  public void setType(@javax.annotation.Nonnull TypeEnum type) {
-    this.type = type;
-    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
-  }
-
-
-  /**
-   * Semantic labels attached to this block.
-   * @return tags
-   */
-  @javax.annotation.Nullable
-  public List<String> getTags() {
-    return tags;
-  }
-
-
-
-  public ListCheckAttributeBlock operator(@javax.annotation.Nonnull OperatorEnum operator) {
+  public ListCheckAttributeBlock operator(@javax.annotation.Nullable OperatorEnum operator) {
     this.operator = operator;
     this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
     return this;
@@ -311,203 +131,14 @@ public class ListCheckAttributeBlock {
    * The list membership operator applied to the attribute.
    * @return operator
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public OperatorEnum getOperator() {
     return operator;
   }
 
-  public void setOperator(@javax.annotation.Nonnull OperatorEnum operator) {
+  public void setOperator(@javax.annotation.Nullable OperatorEnum operator) {
     this.operator = operator;
     this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
-  }
-
-
-  public ListCheckAttributeBlock attribute(@javax.annotation.Nullable Object attribute) {
-    this.attribute = attribute;
-    this.markPropertyAsSet(SERIALIZED_NAME_ATTRIBUTE);
-    return this;
-  }
-
-  /**
-   * The attribute path identifier (e.g. \&quot;$Session.Total\&quot;), or a &#x60;MaskedTime&#x60; object for a day-of-week check.
-   * @return attribute
-   */
-  @javax.annotation.Nullable
-  public Object getAttribute() {
-    return attribute;
-  }
-
-  public void setAttribute(@javax.annotation.Nullable Object attribute) {
-    this.attribute = attribute;
-    this.markPropertyAsSet(SERIALIZED_NAME_ATTRIBUTE);
-  }
-
-
-  public ListCheckAttributeBlock value(@javax.annotation.Nullable Object value) {
-    this.value = value;
-    this.markPropertyAsSet(SERIALIZED_NAME_VALUE);
-    return this;
-  }
-
-  /**
-   * The comparison value for scalar operators. To compare only some parts of a time, use a &#x60;MaskedTime&#x60; object with &#x60;equals&#x60; or &#x60;not(equals)&#x60;, or a list of them with &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;. With &#x60;equals&#x60; or &#x60;not(equals)&#x60;, an RFC3339 timestamp matches on the date only.
-   * @return value
-   */
-  @javax.annotation.Nullable
-  public Object getValue() {
-    return value;
-  }
-
-  public void setValue(@javax.annotation.Nullable Object value) {
-    this.value = value;
-    this.markPropertyAsSet(SERIALIZED_NAME_VALUE);
-  }
-
-
-  public ListCheckAttributeBlock min(@javax.annotation.Nullable Object min) {
-    this.min = min;
-    this.markPropertyAsSet(SERIALIZED_NAME_MIN);
-    return this;
-  }
-
-  /**
-   * The minimum value allowed for the &#x60;between&#x60; operator.
-   * @return min
-   */
-  @javax.annotation.Nullable
-  public Object getMin() {
-    return min;
-  }
-
-  public void setMin(@javax.annotation.Nullable Object min) {
-    this.min = min;
-    this.markPropertyAsSet(SERIALIZED_NAME_MIN);
-  }
-
-
-  public ListCheckAttributeBlock max(@javax.annotation.Nullable Object max) {
-    this.max = max;
-    this.markPropertyAsSet(SERIALIZED_NAME_MAX);
-    return this;
-  }
-
-  /**
-   * The maximum value allowed for the &#x60;between&#x60; operator.
-   * @return max
-   */
-  @javax.annotation.Nullable
-  public Object getMax() {
-    return max;
-  }
-
-  public void setMax(@javax.annotation.Nullable Object max) {
-    this.max = max;
-    this.markPropertyAsSet(SERIALIZED_NAME_MAX);
-  }
-
-
-  public ListCheckAttributeBlock start(@javax.annotation.Nullable CheckAttributeBlockBase1Start start) {
-    this.start = start;
-    this.markPropertyAsSet(SERIALIZED_NAME_START);
-    return this;
-  }
-
-  /**
-   * Get start
-   * @return start
-   */
-  @javax.annotation.Nullable
-  public CheckAttributeBlockBase1Start getStart() {
-    return start;
-  }
-
-  public void setStart(@javax.annotation.Nullable CheckAttributeBlockBase1Start start) {
-    this.start = start;
-    this.markPropertyAsSet(SERIALIZED_NAME_START);
-  }
-
-
-  public ListCheckAttributeBlock end(@javax.annotation.Nullable CheckAttributeBlockBase1End end) {
-    this.end = end;
-    this.markPropertyAsSet(SERIALIZED_NAME_END);
-    return this;
-  }
-
-  /**
-   * Get end
-   * @return end
-   */
-  @javax.annotation.Nullable
-  public CheckAttributeBlockBase1End getEnd() {
-    return end;
-  }
-
-  public void setEnd(@javax.annotation.Nullable CheckAttributeBlockBase1End end) {
-    this.end = end;
-    this.markPropertyAsSet(SERIALIZED_NAME_END);
-  }
-
-
-  public ListCheckAttributeBlock startInclusive(@javax.annotation.Nullable Boolean startInclusive) {
-    this.startInclusive = startInclusive;
-    this.markPropertyAsSet(SERIALIZED_NAME_START_INCLUSIVE);
-    return this;
-  }
-
-  /**
-   * Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.
-   * @return startInclusive
-   */
-  @javax.annotation.Nullable
-  public Boolean getStartInclusive() {
-    return startInclusive;
-  }
-
-  public void setStartInclusive(@javax.annotation.Nullable Boolean startInclusive) {
-    this.startInclusive = startInclusive;
-    this.markPropertyAsSet(SERIALIZED_NAME_START_INCLUSIVE);
-  }
-
-
-  public ListCheckAttributeBlock endInclusive(@javax.annotation.Nullable Boolean endInclusive) {
-    this.endInclusive = endInclusive;
-    this.markPropertyAsSet(SERIALIZED_NAME_END_INCLUSIVE);
-    return this;
-  }
-
-  /**
-   * Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value.
-   * @return endInclusive
-   */
-  @javax.annotation.Nullable
-  public Boolean getEndInclusive() {
-    return endInclusive;
-  }
-
-  public void setEndInclusive(@javax.annotation.Nullable Boolean endInclusive) {
-    this.endInclusive = endInclusive;
-    this.markPropertyAsSet(SERIALIZED_NAME_END_INCLUSIVE);
-  }
-
-
-  public ListCheckAttributeBlock timezoneInsensitive(@javax.annotation.Nullable Boolean timezoneInsensitive) {
-    this.timezoneInsensitive = timezoneInsensitive;
-    this.markPropertyAsSet(SERIALIZED_NAME_TIMEZONE_INSENSITIVE);
-    return this;
-  }
-
-  /**
-   * Whether to compare times without converting them to the time zone of the Application. Applies to &#x60;equals&#x60; and &#x60;not(equals)&#x60; with a &#x60;MaskedTime&#x60; object (default &#x60;false&#x60;) or an RFC3339 timestamp (default &#x60;true&#x60;). &#x60;oneOf&#x60; and &#x60;not(oneOf)&#x60; with a list of &#x60;MaskedTime&#x60; objects ignore this property and do not convert time zones. Must be &#x60;false&#x60; or omitted for &#x60;within&#x60; and &#x60;not(within)&#x60;.
-   * @return timezoneInsensitive
-   */
-  @javax.annotation.Nullable
-  public Boolean getTimezoneInsensitive() {
-    return timezoneInsensitive;
-  }
-
-  public void setTimezoneInsensitive(@javax.annotation.Nullable Boolean timezoneInsensitive) {
-    this.timezoneInsensitive = timezoneInsensitive;
-    this.markPropertyAsSet(SERIALIZED_NAME_TIMEZONE_INSENSITIVE);
   }
 
 
@@ -529,57 +160,6 @@ public class ListCheckAttributeBlock {
   public void setValues(@javax.annotation.Nullable Object values) {
     this.values = values;
     this.markPropertyAsSet(SERIALIZED_NAME_VALUES);
-  }
-
-
-  public ListCheckAttributeBlock count(@javax.annotation.Nullable Object count) {
-    this.count = count;
-    this.markPropertyAsSet(SERIALIZED_NAME_COUNT);
-    return this;
-  }
-
-  /**
-   * The count threshold for &#x60;containsAtLeast&#x60; and &#x60;containsExactly&#x60; operators.
-   * @return count
-   */
-  @javax.annotation.Nullable
-  public Object getCount() {
-    return count;
-  }
-
-  public void setCount(@javax.annotation.Nullable Object count) {
-    this.count = count;
-    this.markPropertyAsSet(SERIALIZED_NAME_COUNT);
-  }
-
-
-  public ListCheckAttributeBlock onFailure(@javax.annotation.Nullable List<Block> onFailure) {
-    this.onFailure = onFailure;
-    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
-    return this;
-  }
-
-  public ListCheckAttributeBlock addOnFailureItem(Block onFailureItem) {
-    if (this.onFailure == null) {
-      this.onFailure = new ArrayList<>();
-    }
-    this.onFailure.add(onFailureItem);
-    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
-    return this;
-  }
-
-  /**
-   * Promotion blocks evaluated when this block fails or returns false.
-   * @return onFailure
-   */
-  @javax.annotation.Nullable
-  public List<Block> getOnFailure() {
-    return onFailure;
-  }
-
-  public void setOnFailure(@javax.annotation.Nullable List<Block> onFailure) {
-    this.onFailure = onFailure;
-    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
   }
 
   /**
@@ -652,61 +232,22 @@ public class ListCheckAttributeBlock {
       return false;
     }
     ListCheckAttributeBlock listCheckAttributeBlock = (ListCheckAttributeBlock) o;
-    return Objects.equals(this.id, listCheckAttributeBlock.id) &&
-        Objects.equals(this.type, listCheckAttributeBlock.type) &&
-        Objects.equals(this.tags, listCheckAttributeBlock.tags) &&
-        Objects.equals(this.operator, listCheckAttributeBlock.operator) &&
-        Objects.equals(this.attribute, listCheckAttributeBlock.attribute) &&
-        Objects.equals(this.value, listCheckAttributeBlock.value) &&
-        Objects.equals(this.min, listCheckAttributeBlock.min) &&
-        Objects.equals(this.max, listCheckAttributeBlock.max) &&
-        Objects.equals(this.start, listCheckAttributeBlock.start) &&
-        Objects.equals(this.end, listCheckAttributeBlock.end) &&
-        Objects.equals(this.startInclusive, listCheckAttributeBlock.startInclusive) &&
-        Objects.equals(this.endInclusive, listCheckAttributeBlock.endInclusive) &&
-        Objects.equals(this.timezoneInsensitive, listCheckAttributeBlock.timezoneInsensitive) &&
-        Objects.equals(this.values, listCheckAttributeBlock.values) &&
-        Objects.equals(this.count, listCheckAttributeBlock.count) &&
-        Objects.equals(this.onFailure, listCheckAttributeBlock.onFailure)&&
+    return Objects.equals(this.operator, listCheckAttributeBlock.operator) &&
+        Objects.equals(this.values, listCheckAttributeBlock.values)&&
         Objects.equals(this.additionalProperties, listCheckAttributeBlock.additionalProperties);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, tags, operator, attribute, value, min, max, start, end, startInclusive, endInclusive, timezoneInsensitive, values, count, onFailure, additionalProperties);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(operator, values, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListCheckAttributeBlock {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
-    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    operator: ").append(toIndentedString(operator)).append("\n");
-    sb.append("    attribute: ").append(toIndentedString(attribute)).append("\n");
-    sb.append("    value: ").append(toIndentedString(value)).append("\n");
-    sb.append("    min: ").append(toIndentedString(min)).append("\n");
-    sb.append("    max: ").append(toIndentedString(max)).append("\n");
-    sb.append("    start: ").append(toIndentedString(start)).append("\n");
-    sb.append("    end: ").append(toIndentedString(end)).append("\n");
-    sb.append("    startInclusive: ").append(toIndentedString(startInclusive)).append("\n");
-    sb.append("    endInclusive: ").append(toIndentedString(endInclusive)).append("\n");
-    sb.append("    timezoneInsensitive: ").append(toIndentedString(timezoneInsensitive)).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
-    sb.append("    count: ").append(toIndentedString(count)).append("\n");
-    sb.append("    onFailure: ").append(toIndentedString(onFailure)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -726,10 +267,10 @@ public class ListCheckAttributeBlock {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "type", "tags", "operator", "attribute", "value", "min", "max", "start", "end", "startInclusive", "endInclusive", "timezoneInsensitive", "values", "count", "onFailure"));
+    openapiFields = new HashSet<String>(Arrays.asList("operator", "values"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "operator", "attribute", "values"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("values"));
   }
 
   /**
@@ -752,44 +293,12 @@ public class ListCheckAttributeBlock {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
-      }
-      if (!jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
-      }
-      // validate the required field `type`
-      TypeEnum.validateJsonElement(jsonObj.get("type"));
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
-      }
-      if (!jsonObj.get("operator").isJsonPrimitive()) {
+      if ((jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) && !jsonObj.get("operator").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `operator` to be a primitive type in the JSON string but got `%s`", jsonObj.get("operator").toString()));
       }
-      // validate the required field `operator`
-      OperatorEnum.validateJsonElement(jsonObj.get("operator"));
-      // validate the optional field `start`
-      if (jsonObj.get("start") != null && !jsonObj.get("start").isJsonNull()) {
-        CheckAttributeBlockBase1Start.validateJsonElement(jsonObj.get("start"));
-      }
-      // validate the optional field `end`
-      if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
-        CheckAttributeBlockBase1End.validateJsonElement(jsonObj.get("end"));
-      }
-      if (jsonObj.get("onFailure") != null && !jsonObj.get("onFailure").isJsonNull()) {
-        JsonArray jsonArrayonFailure = jsonObj.getAsJsonArray("onFailure");
-        if (jsonArrayonFailure != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("onFailure").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `onFailure` to be an array in the JSON string but got `%s`", jsonObj.get("onFailure").toString()));
-          }
-
-          // validate the optional field `onFailure` (array)
-          for (int i = 0; i < jsonArrayonFailure.size(); i++) {
-            Block.validateJsonElement(jsonArrayonFailure.get(i));
-          };
-        }
+      // validate the optional field `operator`
+      if (jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) {
+        OperatorEnum.validateJsonElement(jsonObj.get("operator"));
       }
   }
 

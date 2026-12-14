@@ -15,7 +15,7 @@ package one.talon.model;
 
 import java.util.Objects;
 import java.util.List;
-import one.talon.model.LocationCheckAttributeBlock1ValuesOneOfInner;
+import one.talon.model.LocationCheckAttributeBlockValuesOneOfInner;
 
 
 
@@ -53,23 +53,23 @@ import com.google.gson.JsonParseException;
 import one.talon.JSON;
 
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
-public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
-    private static final Logger log = Logger.getLogger(LocationCheckAttributeBlock1Values.class.getName());
+public class LocationCheckAttributeBlockValues extends AbstractOpenApiSchema {
+    private static final Logger log = Logger.getLogger(LocationCheckAttributeBlockValues.class.getName());
 
     public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!LocationCheckAttributeBlock1Values.class.isAssignableFrom(type.getRawType())) {
-                return null; // this class only serializes 'LocationCheckAttributeBlock1Values' and its subtypes
+            if (!LocationCheckAttributeBlockValues.class.isAssignableFrom(type.getRawType())) {
+                return null; // this class only serializes 'LocationCheckAttributeBlockValues' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
 
-            final Type typeInstanceListLocationCheckAttributeBlock1ValuesOneOfInner = new TypeToken<List<LocationCheckAttributeBlock1ValuesOneOfInner>>(){}.getType();
-            final TypeAdapter<List<LocationCheckAttributeBlock1ValuesOneOfInner>> adapterListLocationCheckAttributeBlock1ValuesOneOfInner = (TypeAdapter<List<LocationCheckAttributeBlock1ValuesOneOfInner>>) gson.getAdapter(TypeToken.get(typeInstanceListLocationCheckAttributeBlock1ValuesOneOfInner));
+            final Type typeInstanceListLocationCheckAttributeBlockValuesOneOfInner = new TypeToken<List<LocationCheckAttributeBlockValuesOneOfInner>>(){}.getType();
+            final TypeAdapter<List<LocationCheckAttributeBlockValuesOneOfInner>> adapterListLocationCheckAttributeBlockValuesOneOfInner = (TypeAdapter<List<LocationCheckAttributeBlockValuesOneOfInner>>) gson.getAdapter(TypeToken.get(typeInstanceListLocationCheckAttributeBlockValuesOneOfInner));
             final TypeAdapter<String> adapterString = gson.getAdapter(TypeToken.get(String.class));
 
-            return (TypeAdapter<T>) new TypeAdapter<LocationCheckAttributeBlock1Values>() {
+            return (TypeAdapter<T>) new TypeAdapter<LocationCheckAttributeBlockValues>() {
                 private void writeJsonElement(JsonWriter out, JsonElement value) throws IOException {
                     boolean originalSerializeNulls = out.getSerializeNulls();
                     try {
@@ -81,17 +81,17 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
                 }
 
                 @Override
-                public void write(JsonWriter out, LocationCheckAttributeBlock1Values value) throws IOException {
+                public void write(JsonWriter out, LocationCheckAttributeBlockValues value) throws IOException {
                     if (value == null || value.getActualInstance() == null) {
                         writeJsonElement(out, null);
                         return;
                     }
 
-                    // check if the actual instance is of the type `List<LocationCheckAttributeBlock1ValuesOneOfInner>`
+                    // check if the actual instance is of the type `List<LocationCheckAttributeBlockValuesOneOfInner>`
                     if (value.getActualInstance() instanceof List<?>) {
                         List<?> list = (List<?>) value.getActualInstance();
-                        if (!list.isEmpty() && list.get(0) instanceof LocationCheckAttributeBlock1ValuesOneOfInner) {
-                            JsonArray array = adapterListLocationCheckAttributeBlock1ValuesOneOfInner.toJsonTree((List<LocationCheckAttributeBlock1ValuesOneOfInner>)value.getActualInstance()).getAsJsonArray();
+                        if (!list.isEmpty() && list.get(0) instanceof LocationCheckAttributeBlockValuesOneOfInner) {
+                            JsonArray array = adapterListLocationCheckAttributeBlockValuesOneOfInner.toJsonTree((List<LocationCheckAttributeBlockValuesOneOfInner>)value.getActualInstance()).getAsJsonArray();
                             writeJsonElement(out, array);
                             return;
                         }
@@ -102,11 +102,11 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
                         writeJsonElement(out, primitive);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: List<LocationCheckAttributeBlock1ValuesOneOfInner>, String");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: List<LocationCheckAttributeBlockValuesOneOfInner>, String");
                 }
 
                 @Override
-                public LocationCheckAttributeBlock1Values read(JsonReader in) throws IOException {
+                public LocationCheckAttributeBlockValues read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
 
@@ -114,7 +114,7 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
-                    // deserialize List<LocationCheckAttributeBlock1ValuesOneOfInner>
+                    // deserialize List<LocationCheckAttributeBlockValuesOneOfInner>
                     try {
                         // validate the JSON object to see if any exception is thrown
                         if (!jsonElement.isJsonArray()) {
@@ -124,15 +124,15 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
                         JsonArray array = jsonElement.getAsJsonArray();
                         // validate array items
                         for(JsonElement element : array) {
-                            LocationCheckAttributeBlock1ValuesOneOfInner.validateJsonElement(element);
+                            LocationCheckAttributeBlockValuesOneOfInner.validateJsonElement(element);
                         }
-                        actualAdapter = adapterListLocationCheckAttributeBlock1ValuesOneOfInner;
+                        actualAdapter = adapterListLocationCheckAttributeBlockValuesOneOfInner;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'List<LocationCheckAttributeBlock1ValuesOneOfInner>'");
+                        log.log(Level.FINER, "Input data matches schema 'List<LocationCheckAttributeBlockValuesOneOfInner>'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for List<LocationCheckAttributeBlock1ValuesOneOfInner> failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'List<LocationCheckAttributeBlock1ValuesOneOfInner>'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for List<LocationCheckAttributeBlockValuesOneOfInner> failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'List<LocationCheckAttributeBlockValuesOneOfInner>'", e);
                     }
                     // deserialize String
                     try {
@@ -150,12 +150,12 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
                     }
 
                     if (match == 1) {
-                        LocationCheckAttributeBlock1Values ret = new LocationCheckAttributeBlock1Values();
+                        LocationCheckAttributeBlockValues ret = new LocationCheckAttributeBlockValues();
                         ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
                         return ret;
                     }
 
-                    throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for LocationCheckAttributeBlock1Values: %d classes match result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", match, errorMessages, jsonElement.toString()));
+                    throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for LocationCheckAttributeBlockValues: %d classes match result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", match, errorMessages, jsonElement.toString()));
                 }
             }.nullSafe();
         }
@@ -164,29 +164,29 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
     // store a list of schema names defined in oneOf
     public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
 
-    public LocationCheckAttributeBlock1Values() {
+    public LocationCheckAttributeBlockValues() {
         super("oneOf", Boolean.FALSE);
     }
 
-    public LocationCheckAttributeBlock1Values(Object o) {
+    public LocationCheckAttributeBlockValues(Object o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
     }
 
     static {
-        schemas.put("List<LocationCheckAttributeBlock1ValuesOneOfInner>", List.class);
+        schemas.put("List<LocationCheckAttributeBlockValuesOneOfInner>", List.class);
         schemas.put("String", String.class);
     }
 
     @Override
     public Map<String, Class<?>> getSchemas() {
-        return LocationCheckAttributeBlock1Values.schemas;
+        return LocationCheckAttributeBlockValues.schemas;
     }
 
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * List&lt;LocationCheckAttributeBlock1ValuesOneOfInner&gt;, String
+     * List&lt;LocationCheckAttributeBlockValuesOneOfInner&gt;, String
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -194,7 +194,7 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
     public void setActualInstance(Object instance) {
         if (instance instanceof List<?>) {
             List<?> list = (List<?>) instance;
-            if (!list.isEmpty() && list.get(0) instanceof LocationCheckAttributeBlock1ValuesOneOfInner) {
+            if (!list.isEmpty() && list.get(0) instanceof LocationCheckAttributeBlockValuesOneOfInner) {
                 super.setActualInstance(instance);
                 return;
             }
@@ -205,14 +205,14 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be List<LocationCheckAttributeBlock1ValuesOneOfInner>, String");
+        throw new RuntimeException("Invalid instance type. Must be List<LocationCheckAttributeBlockValuesOneOfInner>, String");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * List&lt;LocationCheckAttributeBlock1ValuesOneOfInner&gt;, String
+     * List&lt;LocationCheckAttributeBlockValuesOneOfInner&gt;, String
      *
-     * @return The actual instance (List&lt;LocationCheckAttributeBlock1ValuesOneOfInner&gt;, String)
+     * @return The actual instance (List&lt;LocationCheckAttributeBlockValuesOneOfInner&gt;, String)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -221,15 +221,15 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `List&lt;LocationCheckAttributeBlock1ValuesOneOfInner&gt;`. If the actual instance is not `List&lt;LocationCheckAttributeBlock1ValuesOneOfInner&gt;`,
+     * Get the actual instance of `List&lt;LocationCheckAttributeBlockValuesOneOfInner&gt;`. If the actual instance is not `List&lt;LocationCheckAttributeBlockValuesOneOfInner&gt;`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `List&lt;LocationCheckAttributeBlock1ValuesOneOfInner&gt;`
-     * @throws ClassCastException if the instance is not `List&lt;LocationCheckAttributeBlock1ValuesOneOfInner&gt;`
+     * @return The actual instance of `List&lt;LocationCheckAttributeBlockValuesOneOfInner&gt;`
+     * @throws ClassCastException if the instance is not `List&lt;LocationCheckAttributeBlockValuesOneOfInner&gt;`
      */
     @SuppressWarnings("unchecked")
-    public List<LocationCheckAttributeBlock1ValuesOneOfInner> getListLocationCheckAttributeBlock1ValuesOneOfInner() throws ClassCastException {
-        return (List<LocationCheckAttributeBlock1ValuesOneOfInner>)super.getActualInstance();
+    public List<LocationCheckAttributeBlockValuesOneOfInner> getListLocationCheckAttributeBlockValuesOneOfInner() throws ClassCastException {
+        return (List<LocationCheckAttributeBlockValuesOneOfInner>)super.getActualInstance();
     }
 
     /**
@@ -248,13 +248,13 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
-     * @throws IOException if the JSON Element is invalid with respect to LocationCheckAttributeBlock1Values
+     * @throws IOException if the JSON Element is invalid with respect to LocationCheckAttributeBlockValues
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        // validate the json string with List<LocationCheckAttributeBlock1ValuesOneOfInner>
+        // validate the json string with List<LocationCheckAttributeBlockValuesOneOfInner>
         try {
             if (!jsonElement.isJsonArray()) {
                 throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected json element to be a array type in the JSON string but got `%s`", jsonElement.toString()));
@@ -262,11 +262,11 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
             JsonArray array = jsonElement.getAsJsonArray();
             // validate array items
             for(JsonElement element : array) {
-                LocationCheckAttributeBlock1ValuesOneOfInner.validateJsonElement(element);
+                LocationCheckAttributeBlockValuesOneOfInner.validateJsonElement(element);
             }
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for List<LocationCheckAttributeBlock1ValuesOneOfInner> failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for List<LocationCheckAttributeBlockValuesOneOfInner> failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with String
@@ -280,23 +280,23 @@ public class LocationCheckAttributeBlock1Values extends AbstractOpenApiSchema {
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for LocationCheckAttributeBlock1Values with oneOf schemas: List<LocationCheckAttributeBlock1ValuesOneOfInner>, String. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for LocationCheckAttributeBlockValues with oneOf schemas: List<LocationCheckAttributeBlockValuesOneOfInner>, String. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 
     /**
-     * Create an instance of LocationCheckAttributeBlock1Values given an JSON string
+     * Create an instance of LocationCheckAttributeBlockValues given an JSON string
      *
      * @param jsonString JSON string
-     * @return An instance of LocationCheckAttributeBlock1Values
-     * @throws IOException if the JSON string is invalid with respect to LocationCheckAttributeBlock1Values
+     * @return An instance of LocationCheckAttributeBlockValues
+     * @throws IOException if the JSON string is invalid with respect to LocationCheckAttributeBlockValues
      */
-    public static LocationCheckAttributeBlock1Values fromJson(String jsonString) throws IOException {
-        return JSON.getGson().fromJson(jsonString, LocationCheckAttributeBlock1Values.class);
+    public static LocationCheckAttributeBlockValues fromJson(String jsonString) throws IOException {
+        return JSON.getGson().fromJson(jsonString, LocationCheckAttributeBlockValues.class);
     }
 
     /**
-     * Convert an instance of LocationCheckAttributeBlock1Values to an JSON string
+     * Convert an instance of LocationCheckAttributeBlockValues to an JSON string
      *
      * @return JSON string
      */

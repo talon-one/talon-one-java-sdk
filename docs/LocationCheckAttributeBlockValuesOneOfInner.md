@@ -1,6 +1,6 @@
 
 
-# LocationCheckAttributeBlock1ValuesOneOfInner
+# LocationCheckAttributeBlockValuesOneOfInner
 
 
 ## Properties

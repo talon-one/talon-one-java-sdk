@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>one.talon</groupId>
   <artifactId>talon-one-client</artifactId>
-  <version>26.25.0</version>
+  <version>97.97.186</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -52,7 +52,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "one.talon:talon-one-client:26.25.0"
+compile "one.talon:talon-one-client:97.97.186"
 ```
 
 ### Others
@@ -1002,8 +1002,8 @@ Class | Method | HTTP request | Description
 - [ListStores200Response](docs/ListStores200Response.md)
 - [ListWithCountCheckAttributeBlock](docs/ListWithCountCheckAttributeBlock.md)
 - [LocationCheckAttributeBlock](docs/LocationCheckAttributeBlock.md)
-- [LocationCheckAttributeBlock1Values](docs/LocationCheckAttributeBlock1Values.md)
-- [LocationCheckAttributeBlock1ValuesOneOfInner](docs/LocationCheckAttributeBlock1ValuesOneOfInner.md)
+- [LocationCheckAttributeBlockValues](docs/LocationCheckAttributeBlockValues.md)
+- [LocationCheckAttributeBlockValuesOneOfInner](docs/LocationCheckAttributeBlockValuesOneOfInner.md)
 - [LoginParams](docs/LoginParams.md)
 - [Loyalty](docs/Loyalty.md)
 - [LoyaltyAddedDeductedPointsBalancesNotification](docs/LoyaltyAddedDeductedPointsBalancesNotification.md)
@@ -1447,8 +1447,8 @@ Class | Method | HTTP request | Description
 - [WebhookWithOutgoingIntegrationDetails](docs/WebhookWithOutgoingIntegrationDetails.md)
 - [WillAwardGiveawayEffectProps](docs/WillAwardGiveawayEffectProps.md)
 - [WithinCheckAttributeBlock](docs/WithinCheckAttributeBlock.md)
-- [WithinCheckAttributeBlock1End](docs/WithinCheckAttributeBlock1End.md)
-- [WithinCheckAttributeBlock1Start](docs/WithinCheckAttributeBlock1Start.md)
+- [WithinCheckAttributeBlockEnd](docs/WithinCheckAttributeBlockEnd.md)
+- [WithinCheckAttributeBlockStart](docs/WithinCheckAttributeBlockStart.md)
 
 ## Authorization
 

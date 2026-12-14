@@ -48,10 +48,10 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * LocationCheckAttributeBlock1ValuesOneOfInner
+ * LocationCheckAttributeBlockValuesOneOfInner
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
-public class LocationCheckAttributeBlock1ValuesOneOfInner {
+public class LocationCheckAttributeBlockValuesOneOfInner {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
 
@@ -65,10 +65,10 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
   @javax.annotation.Nonnull
   private GeoJSONGeometry geometry;
 
-  public LocationCheckAttributeBlock1ValuesOneOfInner() {
+  public LocationCheckAttributeBlockValuesOneOfInner() {
   }
 
-  public LocationCheckAttributeBlock1ValuesOneOfInner name(@javax.annotation.Nullable String name) {
+  public LocationCheckAttributeBlockValuesOneOfInner name(@javax.annotation.Nullable String name) {
     this.name = name;
     this.markPropertyAsSet(SERIALIZED_NAME_NAME);
     return this;
@@ -89,7 +89,7 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
   }
 
 
-  public LocationCheckAttributeBlock1ValuesOneOfInner geometry(@javax.annotation.Nonnull GeoJSONGeometry geometry) {
+  public LocationCheckAttributeBlockValuesOneOfInner geometry(@javax.annotation.Nonnull GeoJSONGeometry geometry) {
     this.geometry = geometry;
     this.markPropertyAsSet(SERIALIZED_NAME_GEOMETRY);
     return this;
@@ -122,9 +122,9 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the LocationCheckAttributeBlock1ValuesOneOfInner instance itself
+   * @return the LocationCheckAttributeBlockValuesOneOfInner instance itself
    */
-  public LocationCheckAttributeBlock1ValuesOneOfInner putAdditionalProperty(String key, Object value) {
+  public LocationCheckAttributeBlockValuesOneOfInner putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -178,10 +178,10 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    LocationCheckAttributeBlock1ValuesOneOfInner locationCheckAttributeBlock1ValuesOneOfInner = (LocationCheckAttributeBlock1ValuesOneOfInner) o;
-    return Objects.equals(this.name, locationCheckAttributeBlock1ValuesOneOfInner.name) &&
-        Objects.equals(this.geometry, locationCheckAttributeBlock1ValuesOneOfInner.geometry)&&
-        Objects.equals(this.additionalProperties, locationCheckAttributeBlock1ValuesOneOfInner.additionalProperties);
+    LocationCheckAttributeBlockValuesOneOfInner locationCheckAttributeBlockValuesOneOfInner = (LocationCheckAttributeBlockValuesOneOfInner) o;
+    return Objects.equals(this.name, locationCheckAttributeBlockValuesOneOfInner.name) &&
+        Objects.equals(this.geometry, locationCheckAttributeBlockValuesOneOfInner.geometry)&&
+        Objects.equals(this.additionalProperties, locationCheckAttributeBlockValuesOneOfInner.additionalProperties);
   }
 
   @Override
@@ -192,7 +192,7 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class LocationCheckAttributeBlock1ValuesOneOfInner {\n");
+    sb.append("class LocationCheckAttributeBlockValuesOneOfInner {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    geometry: ").append(toIndentedString(geometry)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -224,17 +224,17 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to LocationCheckAttributeBlock1ValuesOneOfInner
+   * @throws IOException if the JSON Element is invalid with respect to LocationCheckAttributeBlockValuesOneOfInner
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!LocationCheckAttributeBlock1ValuesOneOfInner.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in LocationCheckAttributeBlock1ValuesOneOfInner is not found in the empty JSON string", LocationCheckAttributeBlock1ValuesOneOfInner.openapiRequiredFields.toString()));
+        if (!LocationCheckAttributeBlockValuesOneOfInner.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in LocationCheckAttributeBlockValuesOneOfInner is not found in the empty JSON string", LocationCheckAttributeBlockValuesOneOfInner.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : LocationCheckAttributeBlock1ValuesOneOfInner.openapiRequiredFields) {
+      for (String requiredField : LocationCheckAttributeBlockValuesOneOfInner.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
@@ -251,16 +251,16 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!LocationCheckAttributeBlock1ValuesOneOfInner.class.isAssignableFrom(type.getRawType())) {
+       if (!LocationCheckAttributeBlockValuesOneOfInner.class.isAssignableFrom(type.getRawType())) {
          return null; // let other model factories handle this type
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<LocationCheckAttributeBlock1ValuesOneOfInner> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(LocationCheckAttributeBlock1ValuesOneOfInner.class));
+       final TypeAdapter<LocationCheckAttributeBlockValuesOneOfInner> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(LocationCheckAttributeBlockValuesOneOfInner.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<LocationCheckAttributeBlock1ValuesOneOfInner>() {
+       return (TypeAdapter<T>) new TypeAdapter<LocationCheckAttributeBlockValuesOneOfInner>() {
            @Override
-           public void write(JsonWriter out, LocationCheckAttributeBlock1ValuesOneOfInner value) throws IOException {
+           public void write(JsonWriter out, LocationCheckAttributeBlockValuesOneOfInner value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              value.removeUnsetNullFields(obj);
              obj.remove("additionalProperties");
@@ -281,12 +281,12 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
            }
 
            @Override
-           public LocationCheckAttributeBlock1ValuesOneOfInner read(JsonReader in) throws IOException {
+           public LocationCheckAttributeBlockValuesOneOfInner read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             LocationCheckAttributeBlock1ValuesOneOfInner instance = thisAdapter.fromJsonTree(jsonObj);
+             LocationCheckAttributeBlockValuesOneOfInner instance = thisAdapter.fromJsonTree(jsonObj);
              instance.markPropertiesAsSet(jsonObj.keySet());
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
@@ -314,18 +314,18 @@ public class LocationCheckAttributeBlock1ValuesOneOfInner {
   }
 
   /**
-   * Create an instance of LocationCheckAttributeBlock1ValuesOneOfInner given an JSON string
+   * Create an instance of LocationCheckAttributeBlockValuesOneOfInner given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of LocationCheckAttributeBlock1ValuesOneOfInner
-   * @throws IOException if the JSON string is invalid with respect to LocationCheckAttributeBlock1ValuesOneOfInner
+   * @return An instance of LocationCheckAttributeBlockValuesOneOfInner
+   * @throws IOException if the JSON string is invalid with respect to LocationCheckAttributeBlockValuesOneOfInner
    */
-  public static LocationCheckAttributeBlock1ValuesOneOfInner fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, LocationCheckAttributeBlock1ValuesOneOfInner.class);
+  public static LocationCheckAttributeBlockValuesOneOfInner fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, LocationCheckAttributeBlockValuesOneOfInner.class);
   }
 
   /**
-   * Convert an instance of LocationCheckAttributeBlock1ValuesOneOfInner to an JSON string
+   * Convert an instance of LocationCheckAttributeBlockValuesOneOfInner to an JSON string
    *
    * @return JSON string
    */

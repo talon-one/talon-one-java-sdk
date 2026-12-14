@@ -23,17 +23,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import one.talon.model.BetweenCheckAttributeBlock;
 import one.talon.model.Block;
 import one.talon.model.CheckAttributeBlockBase1End;
 import one.talon.model.CheckAttributeBlockBase1Start;
-import one.talon.model.ListCheckAttributeBlock;
-import one.talon.model.ListWithCountCheckAttributeBlock;
-import one.talon.model.LocationCheckAttributeBlock;
-import one.talon.model.LocationCheckAttributeBlock1Values;
-import one.talon.model.ScalarCheckAttributeBlock;
-import one.talon.model.UnaryCheckAttributeBlock;
-import one.talon.model.WithinCheckAttributeBlock;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 
 
@@ -150,7 +143,7 @@ public class CheckAttributeBlock extends AbstractOpenApiSchema {
                         writeJsonElement(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: BetweenCheckAttributeBlock, ListCheckAttributeBlock, ListWithCountCheckAttributeBlock, LocationCheckAttributeBlock, ScalarCheckAttributeBlock, UnaryCheckAttributeBlock, WithinCheckAttributeBlock");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: CheckAttributeBlockBase, Object");
                 }
 
                 @Override
@@ -435,7 +428,7 @@ public class CheckAttributeBlock extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * BetweenCheckAttributeBlock, ListCheckAttributeBlock, ListWithCountCheckAttributeBlock, LocationCheckAttributeBlock, ScalarCheckAttributeBlock, UnaryCheckAttributeBlock, WithinCheckAttributeBlock
+     * CheckAttributeBlockBase, Object
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -476,14 +469,14 @@ public class CheckAttributeBlock extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be BetweenCheckAttributeBlock, ListCheckAttributeBlock, ListWithCountCheckAttributeBlock, LocationCheckAttributeBlock, ScalarCheckAttributeBlock, UnaryCheckAttributeBlock, WithinCheckAttributeBlock");
+        throw new RuntimeException("Invalid instance type. Must be CheckAttributeBlockBase, Object");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * BetweenCheckAttributeBlock, ListCheckAttributeBlock, ListWithCountCheckAttributeBlock, LocationCheckAttributeBlock, ScalarCheckAttributeBlock, UnaryCheckAttributeBlock, WithinCheckAttributeBlock
+     * CheckAttributeBlockBase, Object
      *
-     * @return The actual instance (BetweenCheckAttributeBlock, ListCheckAttributeBlock, ListWithCountCheckAttributeBlock, LocationCheckAttributeBlock, ScalarCheckAttributeBlock, UnaryCheckAttributeBlock, WithinCheckAttributeBlock)
+     * @return The actual instance (CheckAttributeBlockBase, Object)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -979,7 +972,7 @@ public class CheckAttributeBlock extends AbstractOpenApiSchema {
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CheckAttributeBlock with oneOf schemas: BetweenCheckAttributeBlock, ListCheckAttributeBlock, ListWithCountCheckAttributeBlock, LocationCheckAttributeBlock, ScalarCheckAttributeBlock, UnaryCheckAttributeBlock, WithinCheckAttributeBlock. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CheckAttributeBlock with oneOf schemas: CheckAttributeBlockBase, Object. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

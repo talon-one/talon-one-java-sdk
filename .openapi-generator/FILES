@@ -564,8 +564,8 @@ docs/ListGiveawaysPool200Response.md
 docs/ListStores200Response.md
 docs/ListWithCountCheckAttributeBlock.md
 docs/LocationCheckAttributeBlock.md
-docs/LocationCheckAttributeBlock1Values.md
-docs/LocationCheckAttributeBlock1ValuesOneOfInner.md
+docs/LocationCheckAttributeBlockValues.md
+docs/LocationCheckAttributeBlockValuesOneOfInner.md
 docs/LoginParams.md
 docs/Loyalty.md
 docs/LoyaltyAddedDeductedPointsBalancesNotification.md
@@ -1010,8 +1010,8 @@ docs/WebhookBlockReference.md
 docs/WebhookWithOutgoingIntegrationDetails.md
 docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
-docs/WithinCheckAttributeBlock1End.md
-docs/WithinCheckAttributeBlock1Start.md
+docs/WithinCheckAttributeBlockEnd.md
+docs/WithinCheckAttributeBlockStart.md
 git_push.sh
 gradle.properties
 gradle/wrapper/gradle-wrapper.jar
@@ -1591,8 +1591,8 @@ src/main/java/one/talon/model/ListGiveawaysPool200Response.java
 src/main/java/one/talon/model/ListStores200Response.java
 src/main/java/one/talon/model/ListWithCountCheckAttributeBlock.java
 src/main/java/one/talon/model/LocationCheckAttributeBlock.java
-src/main/java/one/talon/model/LocationCheckAttributeBlock1Values.java
-src/main/java/one/talon/model/LocationCheckAttributeBlock1ValuesOneOfInner.java
+src/main/java/one/talon/model/LocationCheckAttributeBlockValues.java
+src/main/java/one/talon/model/LocationCheckAttributeBlockValuesOneOfInner.java
 src/main/java/one/talon/model/LoginParams.java
 src/main/java/one/talon/model/Loyalty.java
 src/main/java/one/talon/model/LoyaltyAddedDeductedPointsBalancesNotification.java
@@ -2036,8 +2036,8 @@ src/main/java/one/talon/model/WebhookBlockReference.java
 src/main/java/one/talon/model/WebhookWithOutgoingIntegrationDetails.java
 src/main/java/one/talon/model/WillAwardGiveawayEffectProps.java
 src/main/java/one/talon/model/WithinCheckAttributeBlock.java
-src/main/java/one/talon/model/WithinCheckAttributeBlock1End.java
-src/main/java/one/talon/model/WithinCheckAttributeBlock1Start.java
+src/main/java/one/talon/model/WithinCheckAttributeBlockEnd.java
+src/main/java/one/talon/model/WithinCheckAttributeBlockStart.java
 src/test/java/one/talon/api/IntegrationApiTest.java
 src/test/java/one/talon/api/ManagementApiTest.java
 src/test/java/one/talon/model/APIErrorTest.java
@@ -2369,6 +2369,7 @@ src/test/java/one/talon/model/EffectSetDiscountPerItemTest.java
 src/test/java/one/talon/model/EffectSetDiscountTest.java
 src/test/java/one/talon/model/EffectSetLoyaltyPointsExpiryDateTest.java
 src/test/java/one/talon/model/EffectSetTest.java
+src/test/java/one/talon/model/EffectSharedFieldsTest.java
 src/test/java/one/talon/model/EffectShowBundleMetadataTest.java
 src/test/java/one/talon/model/EffectShowNotificationTest.java
 src/test/java/one/talon/model/EffectStartAchievementProgressTest.java
@@ -2589,9 +2590,9 @@ src/test/java/one/talon/model/ListExportJobsTest.java
 src/test/java/one/talon/model/ListGiveawaysPool200ResponseTest.java
 src/test/java/one/talon/model/ListStores200ResponseTest.java
 src/test/java/one/talon/model/ListWithCountCheckAttributeBlockTest.java
-src/test/java/one/talon/model/LocationCheckAttributeBlock1ValuesOneOfInnerTest.java
-src/test/java/one/talon/model/LocationCheckAttributeBlock1ValuesTest.java
 src/test/java/one/talon/model/LocationCheckAttributeBlockTest.java
+src/test/java/one/talon/model/LocationCheckAttributeBlockValuesOneOfInnerTest.java
+src/test/java/one/talon/model/LocationCheckAttributeBlockValuesTest.java
 src/test/java/one/talon/model/LoginParamsTest.java
 src/test/java/one/talon/model/LoyaltyAddedDeductedPointsBalancesNotificationPolicyTest.java
 src/test/java/one/talon/model/LoyaltyAddedDeductedPointsBalancesNotificationTest.java
@@ -3034,6 +3035,6 @@ src/test/java/one/talon/model/WebhookBlockReferenceTest.java
 src/test/java/one/talon/model/WebhookTest.java
 src/test/java/one/talon/model/WebhookWithOutgoingIntegrationDetailsTest.java
 src/test/java/one/talon/model/WillAwardGiveawayEffectPropsTest.java
-src/test/java/one/talon/model/WithinCheckAttributeBlock1EndTest.java
-src/test/java/one/talon/model/WithinCheckAttributeBlock1StartTest.java
+src/test/java/one/talon/model/WithinCheckAttributeBlockEndTest.java
+src/test/java/one/talon/model/WithinCheckAttributeBlockStartTest.java
 src/test/java/one/talon/model/WithinCheckAttributeBlockTest.java

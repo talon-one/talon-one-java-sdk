@@ -13,23 +13,47 @@
 
 package one.talon.model;
 
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import one.talon.model.LocationCheckAttributeBlock1ValuesOneOfInner;
+import one.talon.model.MaskedTime;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for LocationCheckAttributeBlock1Values
+ * Model tests for WithinCheckAttributeBlockStart
  */
-public class LocationCheckAttributeBlock1ValuesTest {
-    private final LocationCheckAttributeBlock1Values model = new LocationCheckAttributeBlock1Values();
+public class WithinCheckAttributeBlockStartTest {
+    private final WithinCheckAttributeBlockStart model = new WithinCheckAttributeBlockStart();
 
     /**
-     * Model tests for LocationCheckAttributeBlock1Values
+     * Model tests for WithinCheckAttributeBlockStart
      */
     @Test
-    public void testLocationCheckAttributeBlock1Values() {
-        // TODO: test LocationCheckAttributeBlock1Values
+    public void testWithinCheckAttributeBlockStart() {
+        // TODO: test WithinCheckAttributeBlockStart
+    }
+
+    /**
+     * Test the property 'time'
+     */
+    @Test
+    public void timeTest() {
+        // TODO: test time
+    }
+
+    /**
+     * Test the property 'components'
+     */
+    @Test
+    public void componentsTest() {
+        // TODO: test components
     }
 
 }
