@@ -2369,6 +2369,7 @@ src/test/java/one/talon/model/EffectSetDiscountPerItemTest.java
 src/test/java/one/talon/model/EffectSetDiscountTest.java
 src/test/java/one/talon/model/EffectSetLoyaltyPointsExpiryDateTest.java
 src/test/java/one/talon/model/EffectSetTest.java
+src/test/java/one/talon/model/EffectSharedFieldsTest.java
 src/test/java/one/talon/model/EffectShowBundleMetadataTest.java
 src/test/java/one/talon/model/EffectShowNotificationTest.java
 src/test/java/one/talon/model/EffectStartAchievementProgressTest.java
