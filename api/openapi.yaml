@@ -17363,80 +17363,95 @@ components:
           example: 12
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         campaignId:
           description: The ID of the campaign that triggered this effect.
           example: 244
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         rulesetId:
           description: The ID of the ruleset that was active in the campaign when
             this effect was triggered.
           example: 73
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         ruleIndex:
           description: The position of the rule that triggered this effect within
             the ruleset.
           example: 2
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         ruleName:
           description: The name of the rule that triggered this effect.
           example: Give 20% discount
           type: string
+          x-shared-field: EffectEntity
         effectType:
           description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
           example: rejectCoupon
           type: string
+          x-shared-field: EffectEntity
         triggeredByCoupon:
           description: The ID of the coupon that was being evaluated when this effect
             was triggered.
           example: 4928
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         triggeredForCatalogItem:
           description: The ID of the catalog item that was being evaluated when this
             effect was triggered.
           example: 786
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         conditionIndex:
           description: The index of the condition that was triggered.
           example: 786
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         evaluationGroupID:
           description: "The ID of the evaluation group. For more information, see\
             \ [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
           example: 3
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         evaluationGroupMode:
           description: "The evaluation mode of the evaluation group. For more information,\
             \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
           example: stackable
           type: string
+          x-shared-field: EffectEntity
         campaignRevisionId:
           description: The revision ID of the campaign that was used when triggering
             the effect.
           example: 1
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         campaignRevisionVersionId:
           description: The revision version ID of the campaign that was used when
             triggering the effect.
           example: 5
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         selectedPriceType:
           description: The selected price type for the SKU targeted by this effect.
           example: member
           type: string
+          x-shared-field: EffectEntity
         selectedPrice:
           description: "The value of the selected price type to apply to the SKU targeted\
             \ by this effect, before any discounts are applied."
           example: 100
           type: number
+          x-shared-field: EffectEntity
         adjustmentReferenceId:
           description: The reference identifier of the selected price adjustment for
             this SKU. This is only returned if the `selectedPrice` resulted from a
@@ -17444,23 +17459,27 @@ components:
           example: 68851723-e6fa-488f-ace9-112581e6c19b
           format: uuid
           type: string
+          x-shared-field: EffectEntity
         rewardId:
           description: The ID of the reward that was being evaluated when this effect
             was triggered.
           example: 7
           format: int64
           type: integer
+          x-shared-field: EffectEntity
         rewardIntegrationId:
           description: The integration ID of the specific customer reward whose usage
             produced this effect.
           example: reward-unlock-123
           type: string
+          x-shared-field: EffectEntity
       required:
       - campaignId
       - effectType
       - ruleIndex
       - ruleName
       - rulesetId
+      x-shared-by: Effect
     AcceptCouponEffectProps:
       description: |-
         This effect indicates that the coupon code supplied was valid.
@@ -17506,12 +17525,14 @@ components:
             enum:
             - rollbackCoupon
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackCouponEffectProps"
         required:
         - effectType
         - props
         title: rollbackCoupon
+      x-shared-member-of: EffectEntity
     EffectAcceptCoupon:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -17522,6 +17543,7 @@ components:
             enum:
             - acceptCoupon
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/AcceptCouponEffectProps"
         required:
@@ -17530,27 +17552,7 @@ components:
         title: acceptCoupon
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackCoupon"
-      example:
-        experimentId: 12
-        campaignId: 244
-        rulesetId: 73
-        ruleIndex: 2
-        ruleName: Give 20% discount
-        effectType: acceptCoupon
-        triggeredByCoupon: 4928
-        triggeredForCatalogItem: 786
-        conditionIndex: 786
-        evaluationGroupID: 3
-        evaluationGroupMode: stackable
-        campaignRevisionId: 1
-        campaignRevisionVersionId: 5
-        selectedPriceType: member
-        selectedPrice: 100
-        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
-        rewardId: 7
-        rewardIntegrationId: reward-unlock-123
-        props:
-          value: COUP-XYZ789
+      x-shared-member-of: EffectEntity
     AcceptReferralEffectProps:
       description: |-
         This effect indicates that the referral code supplied is valid.
@@ -17593,12 +17595,14 @@ components:
             enum:
             - rollbackReferral
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackReferralEffectProps"
         required:
         - effectType
         - props
         title: rollbackReferral
+      x-shared-member-of: EffectEntity
     EffectAcceptReferral:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -17609,6 +17613,7 @@ components:
             enum:
             - acceptReferral
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/AcceptReferralEffectProps"
         required:
@@ -17617,6 +17622,7 @@ components:
         title: acceptReferral
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackReferral"
+      x-shared-member-of: EffectEntity
     AddFreeItemEffectProps:
       description: "This effect indicates that a free item should be added to the\
         \ shopping cart in the current session. In this example, add the SKU to the\
@@ -17651,12 +17657,14 @@ components:
             enum:
             - addFreeItem
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/AddFreeItemEffectProps"
         required:
         - effectType
         - props
         title: addFreeItem
+      x-shared-member-of: EffectEntity
     LoyaltyCardIdentifier:
       description: |
         The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`.
@@ -17844,12 +17852,14 @@ components:
             enum:
             - rollbackAddedLoyaltyPoints
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackAddedLoyaltyPointsEffectProps"
         required:
         - effectType
         - props
         title: rollbackAddedLoyaltyPoints
+      x-shared-member-of: EffectEntity
     EffectAddLoyaltyPoints:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -17860,6 +17870,7 @@ components:
             enum:
             - addLoyaltyPoints
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/AddLoyaltyPointsEffectProps"
         required:
@@ -17868,6 +17879,7 @@ components:
         title: addLoyaltyPoints
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackAddedLoyaltyPoints"
+      x-shared-member-of: EffectEntity
     EffectAddNegativeLoyaltyPoints:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -17879,9 +17891,11 @@ components:
             enum:
             - addNegativeLoyaltyPoints
             type: string
+            x-shared-field: EffectEntity
         required:
         - effectType
         title: addNegativeLoyaltyPoints
+      x-shared-member-of: EffectEntity
     AddToAudienceEffectProps:
       description: "This effect is triggered when a rule containing an [Update audience](https://docs.talon.one/docs/product/rules/effects/use-effects#update-an-audience)\
         \ effect with **Add customer to an audience** selected is validated. It indicates\
@@ -17923,12 +17937,14 @@ components:
             enum:
             - addToAudience
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/AddToAudienceEffectProps"
         required:
         - effectType
         - props
         title: addToAudience
+      x-shared-member-of: EffectEntity
     AwardGiveawayEffectProps:
       description: "This effect indicates the awarded giveaway item and to which profile\
         \ the item was awarded. Learn more about [giveaways](https://docs.talon.one/docs/product/giveaways/overview)."
@@ -17979,12 +17995,14 @@ components:
             enum:
             - awardGiveaway
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/AwardGiveawayEffectProps"
         required:
         - effectType
         - props
         title: awardGiveaway
+      x-shared-member-of: EffectEntity
     BoostLoyaltyTierEffectProps:
       description: "This effect indicates that the customer was temporarily placed\
         \ in a higher loyalty tier for a specified period, without any change to their\
@@ -18081,12 +18099,14 @@ components:
             enum:
             - rollbackTierBoost
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackTierBoostEffectProps"
         required:
         - effectType
         - props
         title: rollbackTierBoost
+      x-shared-member-of: EffectEntity
     EffectBoostLoyaltyTier:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -18097,6 +18117,7 @@ components:
             enum:
             - boostLoyaltyTier
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/BoostLoyaltyTierEffectProps"
         required:
@@ -18105,6 +18126,7 @@ components:
         title: boostLoyaltyTier
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackTierBoost"
+      x-shared-member-of: EffectEntity
     TriggerWebhookEffectProps:
       description: "This effect is triggered when a rule containing a [webhook effect](https://docs.talon.one/docs/product/rules/effects/available-effects#webhooks)\
         \ is validated. The details are shared with you for your information only.\
@@ -18133,12 +18155,14 @@ components:
             enum:
             - callApi
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/TriggerWebhookEffectProps"
         required:
         - effectType
         - props
         title: callApi
+      x-shared-member-of: EffectEntity
     ChangeLoyaltyTierLevelEffectProps:
       description: |-
         This effect indicates that a customer's loyalty tier has been upgraded.
@@ -18190,12 +18214,14 @@ components:
             enum:
             - changeLoyaltyTierLevel
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/ChangeLoyaltyTierLevelEffectProps"
         required:
         - effectType
         - props
         title: changeLoyaltyTierLevel
+      x-shared-member-of: EffectEntity
     CouponCreatedEffectProps:
       description: |-
         This effect indicates that a coupon was created.
@@ -18228,12 +18254,14 @@ components:
             enum:
             - couponCreated
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/CouponCreatedEffectProps"
         required:
         - effectType
         - props
         title: couponCreated
+      x-shared-member-of: EffectEntity
     CustomEffectProps:
       description: |-
         If you want to return data as an effect but no effect matches your use case, you can [create a custom effect](https://docs.talon.one/docs/dev/tutorials/create-custom-effects).
@@ -18299,12 +18327,14 @@ components:
             enum:
             - customEffect
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/CustomEffectProps"
         required:
         - effectType
         - props
         title: customEffect
+      x-shared-member-of: EffectEntity
     DeductLoyaltyPointsEffectProps:
       description: |-
         This effect is triggered when a customer redeems loyalty points. The points are deducted from their active point balance.
@@ -18434,12 +18464,14 @@ components:
             enum:
             - rollbackDeductedLoyaltyPoints
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackDeductedLoyaltyPointsEffectProps"
         required:
         - effectType
         - props
         title: rollbackDeductedLoyaltyPoints
+      x-shared-member-of: EffectEntity
     EffectDeductLoyaltyPoints:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -18451,6 +18483,7 @@ components:
             enum:
             - deductLoyaltyPoints
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/DeductLoyaltyPointsEffectProps"
         required:
@@ -18459,6 +18492,7 @@ components:
         title: deductLoyaltyPoints
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDeductedLoyaltyPoints"
+      x-shared-member-of: EffectEntity
     ErrorEffectProps:
       description: This effect is triggered whenever an error occurs during rule evaluation.
         This effect only provides information about what the error is.
@@ -18481,12 +18515,14 @@ components:
             enum:
             - error
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/ErrorEffectProps"
         required:
         - effectType
         - props
         title: error
+      x-shared-member-of: EffectEntity
     LoyaltyLedgerEntryExpiryDateChange:
       description: The properties specific to effects for changing the expiry dates
         of loyalty ledger entries.
@@ -18573,12 +18609,14 @@ components:
             enum:
             - extendLoyaltyPointsExpiryDate
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/ExtendLoyaltyPointsExpiryDateEffectProps"
         required:
         - effectType
         - props
         title: extendLoyaltyPointsExpiryDate
+      x-shared-member-of: EffectEntity
     IncreaseAchievementProgressEffectProps:
       description: |-
         This effect indicates that the customer's progress in an achievement was updated during the current session. It is triggered when a rule using the [Update customer progress](https://docs.talon.one/docs/product/rules/effects/use-effects#update-customer-progress) effect is successfully validated.
@@ -18687,12 +18725,14 @@ components:
             enum:
             - rollbackIncreasedAchievementProgress
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackIncreasedAchievementProgressEffectProps"
         required:
         - effectType
         - props
         title: rollbackIncreasedAchievementProgress
+      x-shared-member-of: EffectEntity
     EffectIncreaseAchievementProgress:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -18704,6 +18744,7 @@ components:
             enum:
             - increaseAchievementProgress
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/IncreaseAchievementProgressEffectProps"
         required:
@@ -18712,6 +18753,7 @@ components:
         title: increaseAchievementProgress
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackIncreasedAchievementProgress"
+      x-shared-member-of: EffectEntity
     IncreaseAchievementProgressPerItemEffectProps:
       description: |-
         This effect schema is returned when you use the **Update customer progress per item** effect in a rule.
@@ -18803,12 +18845,14 @@ components:
             enum:
             - increaseAchievementProgressPerItem
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/IncreaseAchievementProgressPerItemEffectProps"
         required:
         - effectType
         - props
         title: increaseAchievementProgressPerItem
+      x-shared-member-of: EffectEntity
     JoinLoyaltyProgramEffectProps:
       description: |
         This effect indicates that a customer profile was joined to a profile-based loyalty program with the specified join date.
@@ -18847,12 +18891,14 @@ components:
             enum:
             - joinLoyaltyProgram
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/JoinLoyaltyProgramEffectProps"
         required:
         - effectType
         - props
         title: joinLoyaltyProgram
+      x-shared-member-of: EffectEntity
     EffectOffsetNegativeLoyaltyPoints:
       allOf:
       - $ref: "#/components/schemas/EffectEntity"
@@ -18864,9 +18910,11 @@ components:
             enum:
             - offsetNegativeLoyaltyPoints
             type: string
+            x-shared-field: EffectEntity
         required:
         - effectType
         title: offsetNegativeLoyaltyPoints
+      x-shared-member-of: EffectEntity
     RedeemReferralEffectProps:
       deprecated: true
       description: |
@@ -18897,6 +18945,7 @@ components:
             enum:
             - redeemReferral
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RedeemReferralEffectProps"
         required:
@@ -18905,6 +18954,7 @@ components:
         title: redeemReferral
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackReferral"
+      x-shared-member-of: EffectEntity
     ReferralCreatedEffectProps:
       description: "The `referralCreated` effect behaves similarly to [couponCreated](https://docs.talon.one/docs/dev/integration-api/api-effects#couponcreated).\
         \ If the `friendProfileIntegrationId` parameter is empty, the referral code\
@@ -18928,12 +18978,14 @@ components:
             enum:
             - referralCreated
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/ReferralCreatedEffectProps"
         required:
         - effectType
         - props
         title: referralCreated
+      x-shared-member-of: EffectEntity
     RejectCouponEffectProps:
       description: |-
         This effect indicates that the coupon code supplied couldn't be used.
@@ -19004,12 +19056,14 @@ components:
             enum:
             - rejectCoupon
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RejectCouponEffectProps"
         required:
         - effectType
         - props
         title: rejectCoupon
+      x-shared-member-of: EffectEntity
     RejectReferralEffectProps:
       description: This effect indicates that the provided referral code is invalid.
       example:
@@ -19078,12 +19132,14 @@ components:
             enum:
             - rejectReferral
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RejectReferralEffectProps"
         required:
         - effectType
         - props
         title: rejectReferral
+      x-shared-member-of: EffectEntity
     RemoveFromAudienceEffectProps:
       description: "This effect is triggered when a rule containing an [Update audience](https://docs.talon.one/docs/product/rules/effects/use-effects#update-an-audience)\
         \ effect with **Remove customer from an audience** selected is validated.\
@@ -19126,12 +19182,14 @@ components:
             enum:
             - removeFromAudience
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RemoveFromAudienceEffectProps"
         required:
         - effectType
         - props
         title: removeFromAudience
+      x-shared-member-of: EffectEntity
     ReserveCouponEffectProps:
       description: |-
         This effect indicates that the given coupon code was reserved for the given customer.
@@ -19167,12 +19225,14 @@ components:
             enum:
             - reserveCoupon
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/ReserveCouponEffectProps"
         required:
         - effectType
         - props
         title: reserveCoupon
+      x-shared-member-of: EffectEntity
     RollbackDiscountEffectProps:
       description: |-
         This effect indicates that a discounted session, cart item, or additional cost has been cancelled or partially returned. This effect can only happen when you set the status of a session to `cancel` or the status changes to `partially_returned`.
@@ -19233,12 +19293,14 @@ components:
             enum:
             - rollbackDiscount
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackDiscountEffectProps"
         required:
         - effectType
         - props
         title: rollbackDiscount
+      x-shared-member-of: EffectEntity
     RollbackIncreasedAchievementProgressPerItemEffectProps:
       description: |-
         This effect schema is returned when you cancel or [reopen a customer session](https://docs.talon.one/integration-api#tag/Customer-sessions/operation/reopenCustomerSession) that previously validated the **Update customer progress per item** effect.
@@ -19323,12 +19385,14 @@ components:
             enum:
             - rollbackIncreasedAchievementProgressPerItem
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackIncreasedAchievementProgressPerItemEffectProps"
         required:
         - effectType
         - props
         title: rollbackIncreasedAchievementProgressPerItem
+      x-shared-member-of: EffectEntity
     RollbackUseRewardEffectProps:
       description: This effect is triggered when a reward usage has been rolled back
         by a session cancellation.
@@ -19367,12 +19431,14 @@ components:
             enum:
             - rollbackUseReward
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/RollbackUseRewardEffectProps"
         required:
         - effectType
         - props
         title: rollbackUseReward
+      x-shared-member-of: EffectEntity
     UpdateAttributeEffectProps:
       description: "This effect indicates that a rule containing an [Update attribute\
         \ value](https://docs.talon.one/docs/product/rules/effects/available-effects#update-effects)\
@@ -19402,12 +19468,14 @@ components:
             enum:
             - set
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/UpdateAttributeEffectProps"
         required:
         - effectType
         - props
         title: set
+      x-shared-member-of: EffectEntity
     SetDiscountEffectProps:
       description: |-
         This effect indicates that a discount should be set on the total shopping cart value of the current order with the given label and amount.
@@ -19455,6 +19523,7 @@ components:
             enum:
             - setDiscount
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/SetDiscountEffectProps"
         required:
@@ -19463,6 +19532,7 @@ components:
         title: setDiscount
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-shared-member-of: EffectEntity
     SetDiscountPerAdditionalCostEffectProps:
       description: |-
         This effect indicates that a discount that should be applied on a specific additional cost. It is triggered whenever a rule containing a **Discount additional cost** effect is validated.
@@ -19509,6 +19579,7 @@ components:
             enum:
             - setDiscountPerAdditionalCost
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/SetDiscountPerAdditionalCostEffectProps"
         required:
@@ -19517,6 +19588,7 @@ components:
         title: setDiscountPerAdditionalCost
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-shared-member-of: EffectEntity
     SetDiscountPerAdditionalCostPerItemEffectProps:
       description: |-
         This effect indicates that a discount of a specific additional cost within a specific item should be applied. It gets triggered whenever a rule containing a **Discount additional cost per item** effect is validated.
@@ -19576,6 +19648,7 @@ components:
             enum:
             - setDiscountPerAdditionalCostPerItem
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/SetDiscountPerAdditionalCostPerItemEffectProps"
         required:
@@ -19584,6 +19657,7 @@ components:
         title: setDiscountPerAdditionalCostPerItem
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-shared-member-of: EffectEntity
     SetDiscountPerItemEffectProps:
       description: |-
         This effect schema is returned when you use the **Discount individual items**, **Discount individual items pro rata**, or **Discount individual item in bundles** effect in a rule.
@@ -19684,6 +19758,7 @@ components:
             enum:
             - setDiscountPerItem
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/SetDiscountPerItemEffectProps"
         required:
@@ -19692,6 +19767,7 @@ components:
         title: setDiscountPerItem
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackDiscount"
+      x-shared-member-of: EffectEntity
     SetLoyaltyPointsExpiryDateEffectProps:
       description: |
         This effect updates the expiry date of all active, pending, and unlimited point transactions to a specific date.
@@ -19737,12 +19813,14 @@ components:
             enum:
             - setLoyaltyPointsExpiryDate
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/SetLoyaltyPointsExpiryDateEffectProps"
         required:
         - effectType
         - props
         title: setLoyaltyPointsExpiryDate
+      x-shared-member-of: EffectEntity
     ShowBundleMetadataEffectProps:
       deprecated: true
       description: |-
@@ -19793,12 +19871,14 @@ components:
             enum:
             - showBundleMetadata
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/ShowBundleMetadataEffectProps"
         required:
         - effectType
         - props
         title: showBundleMetadata
+      x-shared-member-of: EffectEntity
     ShowNotificationEffectProps:
       description: |-
         You can use notifications to inform customers of certain events. There are four types of notification messages:
@@ -19840,12 +19920,14 @@ components:
             enum:
             - showNotification
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/ShowNotificationEffectProps"
         required:
         - effectType
         - props
         title: showNotification
+      x-shared-member-of: EffectEntity
     StartAchievementProgressEffectProps:
       description: "This effect indicates that the customer's progress in an achievement\
         \ was started during \nthe current session. The Rule Engine creates a progress\
@@ -19941,12 +20023,14 @@ components:
             enum:
             - startAchievementProgress
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/StartAchievementProgressEffectProps"
         required:
         - effectType
         - props
         title: startAchievementProgress
+      x-shared-member-of: EffectEntity
     UnlockRewardEffectProps:
       description: The properties specific to the "unlockReward" effect. This gets
         triggered whenever a validated rule unlocks a reward for a customer profile.
@@ -20007,12 +20091,14 @@ components:
             enum:
             - unlockReward
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/UnlockRewardEffectProps"
         required:
         - effectType
         - props
         title: unlockReward
+      x-shared-member-of: EffectEntity
     UseRewardEffectProps:
       description: This effect is triggered when a rule that uses a customer's unlocked
         reward is validated during session evaluation.
@@ -20050,6 +20136,7 @@ components:
             enum:
             - useReward
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/UseRewardEffectProps"
         required:
@@ -20058,6 +20145,7 @@ components:
         title: useReward
         x-rollback-effect:
           $ref: "#/components/schemas/EffectRollbackUseReward"
+      x-shared-member-of: EffectEntity
     WillAwardGiveawayEffectProps:
       description: |-
         The equivalent of the `awardGiveaway` effect but returned when updating a session with any state other than `closed`. This ensures no giveaway codes are leaked when they are still not guaranteed to be awarded.
@@ -20098,12 +20186,14 @@ components:
             enum:
             - willAwardGiveaway
             type: string
+            x-shared-field: EffectEntity
           props:
             $ref: "#/components/schemas/WillAwardGiveawayEffectProps"
         required:
         - effectType
         - props
         title: willAwardGiveaway
+      x-shared-member-of: EffectEntity
     Effect:
       discriminator:
         mapping:
@@ -20154,6 +20244,27 @@ components:
           useReward: "#/components/schemas/EffectUseReward"
           willAwardGiveaway: "#/components/schemas/EffectWillAwardGiveaway"
         propertyName: effectType
+      example:
+        experimentId: 12
+        campaignId: 244
+        rulesetId: 73
+        ruleIndex: 2
+        ruleName: Give 20% discount
+        effectType: acceptCoupon
+        triggeredByCoupon: 4928
+        triggeredForCatalogItem: 786
+        conditionIndex: 786
+        evaluationGroupID: 3
+        evaluationGroupMode: stackable
+        campaignRevisionId: 1
+        campaignRevisionVersionId: 5
+        selectedPriceType: member
+        selectedPrice: 100
+        adjustmentReferenceId: 68851723-e6fa-488f-ace9-112581e6c19b
+        rewardId: 7
+        rewardIntegrationId: reward-unlock-123
+        props:
+          value: COUP-XYZ789
       oneOf:
       - $ref: "#/components/schemas/EffectAcceptCoupon"
       - $ref: "#/components/schemas/EffectAcceptReferral"
@@ -20201,6 +20312,129 @@ components:
       - $ref: "#/components/schemas/EffectUnlockReward"
       - $ref: "#/components/schemas/EffectUseReward"
       - $ref: "#/components/schemas/EffectWillAwardGiveaway"
+      properties:
+        experimentId:
+          description: The ID of the experiment that campaign belongs to.
+          example: 12
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        campaignId:
+          description: The ID of the campaign that triggered this effect.
+          example: 244
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        rulesetId:
+          description: The ID of the ruleset that was active in the campaign when
+            this effect was triggered.
+          example: 73
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        ruleIndex:
+          description: The position of the rule that triggered this effect within
+            the ruleset.
+          example: 2
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        ruleName:
+          description: The name of the rule that triggered this effect.
+          example: Give 20% discount
+          type: string
+          x-shared-field: EffectEntity
+        effectType:
+          description: "See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects)."
+          example: acceptCoupon
+          type: string
+          x-shared-field: EffectEntity
+        triggeredByCoupon:
+          description: The ID of the coupon that was being evaluated when this effect
+            was triggered.
+          example: 4928
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        triggeredForCatalogItem:
+          description: The ID of the catalog item that was being evaluated when this
+            effect was triggered.
+          example: 786
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        conditionIndex:
+          description: The index of the condition that was triggered.
+          example: 786
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        evaluationGroupID:
+          description: "The ID of the evaluation group. For more information, see\
+            \ [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: 3
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        evaluationGroupMode:
+          description: "The evaluation mode of the evaluation group. For more information,\
+            \ see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation)."
+          example: stackable
+          type: string
+          x-shared-field: EffectEntity
+        campaignRevisionId:
+          description: The revision ID of the campaign that was used when triggering
+            the effect.
+          example: 1
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        campaignRevisionVersionId:
+          description: The revision version ID of the campaign that was used when
+            triggering the effect.
+          example: 5
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        selectedPriceType:
+          description: The selected price type for the SKU targeted by this effect.
+          example: member
+          type: string
+          x-shared-field: EffectEntity
+        selectedPrice:
+          description: "The value of the selected price type to apply to the SKU targeted\
+            \ by this effect, before any discounts are applied."
+          example: 100
+          type: number
+          x-shared-field: EffectEntity
+        adjustmentReferenceId:
+          description: The reference identifier of the selected price adjustment for
+            this SKU. This is only returned if the `selectedPrice` resulted from a
+            price adjustment.
+          example: 68851723-e6fa-488f-ace9-112581e6c19b
+          format: uuid
+          type: string
+          x-shared-field: EffectEntity
+        rewardId:
+          description: The ID of the reward that was being evaluated when this effect
+            was triggered.
+          example: 7
+          format: int64
+          type: integer
+          x-shared-field: EffectEntity
+        rewardIntegrationId:
+          description: The integration ID of the specific customer reward whose usage
+            produced this effect.
+          example: reward-unlock-123
+          type: string
+          x-shared-field: EffectEntity
+      required:
+      - campaignId
+      - effectType
+      - ruleIndex
+      - ruleName
+      - rulesetId
+      x-shared-schema: EffectEntity
     IntegrationCustomerSessionResponse:
       example:
         customerSession:
