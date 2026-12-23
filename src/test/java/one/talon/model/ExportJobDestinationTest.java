@@ -20,6 +20,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import one.talon.model.ExportJobDestinationCompression;
+import one.talon.model.ExportJobDestinationFile;
+import one.talon.model.ExportJobDestinationGCS;
+import one.talon.model.ExportJobDestinationS3;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

@@ -52,7 +52,6 @@ import one.talon.model.CustomEffectBlockReference;
 import one.talon.model.GiveawayPoolBlockReference;
 import one.talon.model.GroupBlock;
 import one.talon.model.LocationCheckAttributeBlock1Values;
-import one.talon.model.LoyaltyProgramBlockReference;
 import one.talon.model.PassthroughBlock;
 import one.talon.model.RedeemLoyaltyPointsBlock;
 import one.talon.model.RedeemLoyaltyPointsBlock1Value;
@@ -66,6 +65,8 @@ import one.talon.model.UpdateAttributeValueBlock;
 import one.talon.model.UpdateAudienceMembershipBlock;
 import one.talon.model.UpdateLoyaltyPointsExpiryBlock;
 import one.talon.model.UpdateLoyaltyProgramMembershipBlock;
+import one.talon.model.UpdateTierBlock;
+import one.talon.model.UpdateTierBlock1Program;
 import one.talon.model.WebhookBlockReference;
 import one.talon.model.WithinCheckAttributeBlock1End;
 import one.talon.model.WithinCheckAttributeBlock1Start;
@@ -146,6 +147,7 @@ public class Block extends AbstractOpenApiSchema {
             final TypeAdapter<CheckTierBlock> adapterCheckTierBlock = gson.getAdapter(TypeToken.get(CheckTierBlock.class));
             final TypeAdapter<AwardLoyaltyPointsBlock> adapterAwardLoyaltyPointsBlock = gson.getAdapter(TypeToken.get(AwardLoyaltyPointsBlock.class));
             final TypeAdapter<RedeemLoyaltyPointsBlock> adapterRedeemLoyaltyPointsBlock = gson.getAdapter(TypeToken.get(RedeemLoyaltyPointsBlock.class));
+            final TypeAdapter<UpdateTierBlock> adapterUpdateTierBlock = gson.getAdapter(TypeToken.get(UpdateTierBlock.class));
 
             return (TypeAdapter<T>) new TypeAdapter<Block>() {
                 private void writeJsonElement(JsonWriter out, JsonElement value) throws IOException {
@@ -333,7 +335,13 @@ public class Block extends AbstractOpenApiSchema {
                         writeJsonElement(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock");
+                    // check if the actual instance is of the type `UpdateTierBlock`
+                    if (value.getActualInstance() instanceof UpdateTierBlock) {
+                        JsonElement element = adapterUpdateTierBlock.toJsonTree((UpdateTierBlock)value.getActualInstance());
+                        writeJsonElement(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock");
                 }
 
                 @Override
@@ -462,8 +470,12 @@ public class Block extends AbstractOpenApiSchema {
                                 deserialized = adapterUpdateLoyaltyProgramMembershipBlock.fromJsonTree(jsonObject);
                                 newBlock.setActualInstance(deserialized);
                                 return newBlock;
+                            case "updateTier":
+                                deserialized = adapterUpdateTierBlock.fromJsonTree(jsonObject);
+                                newBlock.setActualInstance(deserialized);
+                                return newBlock;
                             default:
-                                log.log(Level.WARNING, String.format(java.util.Locale.ROOT, "Failed to lookup discriminator value `%s` for Block. Possible values: awardDiscount awardGiveaway awardItem awardLoyaltyPoints checkAchievement checkAttribute checkAudience checkBudget checkCoupon checkEvent checkLoyaltyBalance checkLoyaltyCard checkReferral checkTier createCoupon createReferral group passthrough redeemLoyaltyPoints reserveCoupon showNotification triggerCustomEffect triggerWebhook updateAchievementProgress updateAttributeValue updateAudienceMembership updateLoyaltyPointsExpiry updateLoyaltyProgramMembership", jsonObject.get("type").getAsString()));
+                                log.log(Level.WARNING, String.format(java.util.Locale.ROOT, "Failed to lookup discriminator value `%s` for Block. Possible values: awardDiscount awardGiveaway awardItem awardLoyaltyPoints checkAchievement checkAttribute checkAudience checkBudget checkCoupon checkEvent checkLoyaltyBalance checkLoyaltyCard checkReferral checkTier createCoupon createReferral group passthrough redeemLoyaltyPoints reserveCoupon showNotification triggerCustomEffect triggerWebhook updateAchievementProgress updateAttributeValue updateAudienceMembership updateLoyaltyPointsExpiry updateLoyaltyProgramMembership updateTier", jsonObject.get("type").getAsString()));
                         }
                     }
 
@@ -807,6 +819,18 @@ public class Block extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RedeemLoyaltyPointsBlock failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'RedeemLoyaltyPointsBlock'", e);
                     }
+                    // deserialize UpdateTierBlock
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        UpdateTierBlock.validateJsonElement(jsonElement);
+                        actualAdapter = adapterUpdateTierBlock;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'UpdateTierBlock'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpdateTierBlock failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'UpdateTierBlock'", e);
+                    }
 
                     if (match == 1) {
                         Block ret = new Block();
@@ -861,6 +885,7 @@ public class Block extends AbstractOpenApiSchema {
         schemas.put("CheckTierBlock", CheckTierBlock.class);
         schemas.put("AwardLoyaltyPointsBlock", AwardLoyaltyPointsBlock.class);
         schemas.put("RedeemLoyaltyPointsBlock", RedeemLoyaltyPointsBlock.class);
+        schemas.put("UpdateTierBlock", UpdateTierBlock.class);
     }
 
     @Override
@@ -871,7 +896,7 @@ public class Block extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock
+     * AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -1017,14 +1042,19 @@ public class Block extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock");
+        if (instance instanceof UpdateTierBlock) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock
+     * AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock
      *
-     * @return The actual instance (AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock)
+     * @return The actual instance (AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -1369,6 +1399,18 @@ public class Block extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `UpdateTierBlock`. If the actual instance is not `UpdateTierBlock`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `UpdateTierBlock`
+     * @throws ClassCastException if the instance is not `UpdateTierBlock`
+     */
+    @SuppressWarnings("unchecked")
+    public UpdateTierBlock getUpdateTierBlock() throws ClassCastException {
+        return (UpdateTierBlock)super.getActualInstance();
+    }
+
+    /**
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
@@ -1663,6 +1705,16 @@ public class Block extends AbstractOpenApiSchema {
                         throw new IOException("Failed to validate against the discriminated schema 'UpdateLoyaltyProgramMembershipBlock'", e);
                     }
                 }
+                if ("updateTier".equals(discriminatorValue)) {
+                    try {
+                        UpdateTierBlock.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'UpdateTierBlock'", e);
+                    }
+                }
             }
         }
         // validate the json string with GroupBlock
@@ -1889,8 +1941,16 @@ public class Block extends AbstractOpenApiSchema {
             errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for RedeemLoyaltyPointsBlock failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with UpdateTierBlock
+        try {
+            UpdateTierBlock.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for UpdateTierBlock failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for Block with oneOf schemas: AwardDiscountBlock, AwardGiveawayBlock, AwardItemBlock, AwardLoyaltyPointsBlock, CheckAchievementBlock, CheckAttributeBlock, CheckAudienceBlock, CheckBudgetBlock, CheckCouponBlock, CheckEventBlock, CheckLoyaltyBalanceBlock, CheckLoyaltyCardBlock, CheckReferralBlock, CheckTierBlock, CreateCouponBlock, CreateReferralBlock, GroupBlock, PassthroughBlock, RedeemLoyaltyPointsBlock, ReserveCouponBlock, ShowNotificationBlock, TriggerCustomEffectBlock, TriggerWebhookBlock, UpdateAchievementProgressBlock, UpdateAttributeValueBlock, UpdateAudienceMembershipBlock, UpdateLoyaltyPointsExpiryBlock, UpdateLoyaltyProgramMembershipBlock, UpdateTierBlock. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

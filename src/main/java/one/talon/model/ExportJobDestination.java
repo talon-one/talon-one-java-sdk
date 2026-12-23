@@ -21,490 +21,377 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import one.talon.model.ExportJobDestinationCompression;
+import one.talon.model.ExportJobDestinationFile;
+import one.talon.model.ExportJobDestinationGCS;
+import one.talon.model.ExportJobDestinationS3;
+
+
+
+import java.io.IOException;
+import java.lang.reflect.Type;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
+import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
-import com.google.gson.TypeAdapter;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import java.io.IOException;
-
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonParseException;
 
 import one.talon.JSON;
 
-/**
- * ExportJobDestination
- */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
-public class ExportJobDestination {
-  // Gson ignores transient state; only setters and JSON input mark properties as present.
-  private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
+public class ExportJobDestination extends AbstractOpenApiSchema {
+    private static final Logger log = Logger.getLogger(ExportJobDestination.class.getName());
 
-  /**
-   * Destination type can be Google Cloud Storage (gcs) or file.
-   */
-  @JsonAdapter(TypeEnum.Adapter.class)
-  public enum TypeEnum {
-    GCS("gcs"),
-    
-    FILE("file");
+    public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
+        @SuppressWarnings("unchecked")
+        @Override
+        public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
+            if (!ExportJobDestination.class.isAssignableFrom(type.getRawType())) {
+                return null; // this class only serializes 'ExportJobDestination' and its subtypes
+            }
+            final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
+            final TypeAdapter<ExportJobDestinationFile> adapterExportJobDestinationFile = gson.getAdapter(TypeToken.get(ExportJobDestinationFile.class));
+            final TypeAdapter<ExportJobDestinationGCS> adapterExportJobDestinationGCS = gson.getAdapter(TypeToken.get(ExportJobDestinationGCS.class));
+            final TypeAdapter<ExportJobDestinationS3> adapterExportJobDestinationS3 = gson.getAdapter(TypeToken.get(ExportJobDestinationS3.class));
 
-    private String value;
+            return (TypeAdapter<T>) new TypeAdapter<ExportJobDestination>() {
+                private void writeJsonElement(JsonWriter out, JsonElement value) throws IOException {
+                    boolean originalSerializeNulls = out.getSerializeNulls();
+                    try {
+                        out.setSerializeNulls(true);
+                        elementAdapter.write(out, value);
+                    } finally {
+                        out.setSerializeNulls(originalSerializeNulls);
+                    }
+                }
 
-    TypeEnum(String value) {
-      this.value = value;
+                @Override
+                public void write(JsonWriter out, ExportJobDestination value) throws IOException {
+                    if (value == null || value.getActualInstance() == null) {
+                        writeJsonElement(out, null);
+                        return;
+                    }
+
+                    // check if the actual instance is of the type `ExportJobDestinationFile`
+                    if (value.getActualInstance() instanceof ExportJobDestinationFile) {
+                        JsonElement element = adapterExportJobDestinationFile.toJsonTree((ExportJobDestinationFile)value.getActualInstance());
+                        writeJsonElement(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ExportJobDestinationGCS`
+                    if (value.getActualInstance() instanceof ExportJobDestinationGCS) {
+                        JsonElement element = adapterExportJobDestinationGCS.toJsonTree((ExportJobDestinationGCS)value.getActualInstance());
+                        writeJsonElement(out, element);
+                        return;
+                    }
+                    // check if the actual instance is of the type `ExportJobDestinationS3`
+                    if (value.getActualInstance() instanceof ExportJobDestinationS3) {
+                        JsonElement element = adapterExportJobDestinationS3.toJsonTree((ExportJobDestinationS3)value.getActualInstance());
+                        writeJsonElement(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3");
+                }
+
+                @Override
+                public ExportJobDestination read(JsonReader in) throws IOException {
+                    Object deserialized = null;
+                    JsonElement jsonElement = elementAdapter.read(in);
+
+                    JsonObject jsonObject = jsonElement.getAsJsonObject();
+
+                    // use discriminator value for faster oneOf lookup
+                    ExportJobDestination newExportJobDestination = new ExportJobDestination();
+                    if (jsonObject.get("type") == null) {
+                        log.log(Level.WARNING, "Failed to lookup discriminator value for ExportJobDestination as `type` was not found in the payload or the payload is empty.");
+                    } else  {
+                        // look up the discriminator value in the field `type`
+                        switch (jsonObject.get("type").getAsString()) {
+                            case "file":
+                                deserialized = adapterExportJobDestinationFile.fromJsonTree(jsonObject);
+                                newExportJobDestination.setActualInstance(deserialized);
+                                return newExportJobDestination;
+                            case "gcs":
+                                deserialized = adapterExportJobDestinationGCS.fromJsonTree(jsonObject);
+                                newExportJobDestination.setActualInstance(deserialized);
+                                return newExportJobDestination;
+                            case "s3":
+                                deserialized = adapterExportJobDestinationS3.fromJsonTree(jsonObject);
+                                newExportJobDestination.setActualInstance(deserialized);
+                                return newExportJobDestination;
+                            default:
+                                log.log(Level.WARNING, String.format(java.util.Locale.ROOT, "Failed to lookup discriminator value `%s` for ExportJobDestination. Possible values: file gcs s3", jsonObject.get("type").getAsString()));
+                        }
+                    }
+
+                    int match = 0;
+                    ArrayList<String> errorMessages = new ArrayList<>();
+                    TypeAdapter actualAdapter = elementAdapter;
+
+                    // deserialize ExportJobDestinationFile
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ExportJobDestinationFile.validateJsonElement(jsonElement);
+                        actualAdapter = adapterExportJobDestinationFile;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ExportJobDestinationFile'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExportJobDestinationFile failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ExportJobDestinationFile'", e);
+                    }
+                    // deserialize ExportJobDestinationGCS
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ExportJobDestinationGCS.validateJsonElement(jsonElement);
+                        actualAdapter = adapterExportJobDestinationGCS;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ExportJobDestinationGCS'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExportJobDestinationGCS failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ExportJobDestinationGCS'", e);
+                    }
+                    // deserialize ExportJobDestinationS3
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        ExportJobDestinationS3.validateJsonElement(jsonElement);
+                        actualAdapter = adapterExportJobDestinationS3;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'ExportJobDestinationS3'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExportJobDestinationS3 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ExportJobDestinationS3'", e);
+                    }
+
+                    if (match == 1) {
+                        ExportJobDestination ret = new ExportJobDestination();
+                        ret.setActualInstance(actualAdapter.fromJsonTree(jsonElement));
+                        return ret;
+                    }
+
+                    throw new IOException(String.format(java.util.Locale.ROOT, "Failed deserialization for ExportJobDestination: %d classes match result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", match, errorMessages, jsonElement.toString()));
+                }
+            }.nullSafe();
+        }
     }
 
-    public String getValue() {
-      return value;
+    // store a list of schema names defined in oneOf
+    public static final Map<String, Class<?>> schemas = new HashMap<String, Class<?>>();
+
+    public ExportJobDestination() {
+        super("oneOf", Boolean.FALSE);
+    }
+
+    public ExportJobDestination(Object o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
+    static {
+        schemas.put("ExportJobDestinationFile", ExportJobDestinationFile.class);
+        schemas.put("ExportJobDestinationGCS", ExportJobDestinationGCS.class);
+        schemas.put("ExportJobDestinationS3", ExportJobDestinationS3.class);
     }
 
     @Override
-    public String toString() {
-      return String.valueOf(value);
+    public Map<String, Class<?>> getSchemas() {
+        return ExportJobDestination.schemas;
     }
 
-    public static TypeEnum fromValue(String value) {
-      for (TypeEnum b : TypeEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<TypeEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public TypeEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return TypeEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      String value = jsonElement.getAsString();
-      TypeEnum.fromValue(value);
-    }
-  }
-
-  public static final String SERIALIZED_NAME_TYPE = "type";
-  @SerializedName(SERIALIZED_NAME_TYPE)
-  @javax.annotation.Nonnull
-  private TypeEnum type;
-
-  /**
-   * Compression applied to the exported file.
-   */
-  @JsonAdapter(CompressionEnum.Adapter.class)
-  public enum CompressionEnum {
-    ZIP("zip"),
-    
-    GZIP("gzip"),
-    
-    NONE("none");
-
-    private String value;
-
-    CompressionEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
+    /**
+     * Set the instance that matches the oneOf child schema, check
+     * the instance parameter is valid against the oneOf child schemas:
+     * ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3
+     *
+     * It could be an instance of the 'oneOf' schemas.
+     */
     @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static CompressionEnum fromValue(String value) {
-      for (CompressionEnum b : CompressionEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
+    public void setActualInstance(Object instance) {
+        if (instance instanceof ExportJobDestinationFile) {
+            super.setActualInstance(instance);
+            return;
         }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
 
-    public static class Adapter extends TypeAdapter<CompressionEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final CompressionEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public CompressionEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return CompressionEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      String value = jsonElement.getAsString();
-      CompressionEnum.fromValue(value);
-    }
-  }
-
-  public static final String SERIALIZED_NAME_COMPRESSION = "compression";
-  @SerializedName(SERIALIZED_NAME_COMPRESSION)
-  @javax.annotation.Nullable
-  private CompressionEnum compression = CompressionEnum.NONE;
-
-  public static final String SERIALIZED_NAME_PATH = "path";
-  @SerializedName(SERIALIZED_NAME_PATH)
-  @javax.annotation.Nullable
-  private String path;
-
-  public static final String SERIALIZED_NAME_BUCKET = "bucket";
-  @SerializedName(SERIALIZED_NAME_BUCKET)
-  @javax.annotation.Nullable
-  private String bucket;
-
-  public ExportJobDestination() {
-  }
-
-  public ExportJobDestination type(@javax.annotation.Nonnull TypeEnum type) {
-    this.type = type;
-    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
-    return this;
-  }
-
-  /**
-   * Destination type can be Google Cloud Storage (gcs) or file.
-   * @return type
-   */
-  @javax.annotation.Nonnull
-  public TypeEnum getType() {
-    return type;
-  }
-
-  public void setType(@javax.annotation.Nonnull TypeEnum type) {
-    this.type = type;
-    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
-  }
-
-
-  public ExportJobDestination compression(@javax.annotation.Nullable CompressionEnum compression) {
-    this.compression = compression;
-    this.markPropertyAsSet(SERIALIZED_NAME_COMPRESSION);
-    return this;
-  }
-
-  /**
-   * Compression applied to the exported file.
-   * @return compression
-   */
-  @javax.annotation.Nullable
-  public CompressionEnum getCompression() {
-    return compression;
-  }
-
-  public void setCompression(@javax.annotation.Nullable CompressionEnum compression) {
-    this.compression = compression;
-    this.markPropertyAsSet(SERIALIZED_NAME_COMPRESSION);
-  }
-
-
-  public ExportJobDestination path(@javax.annotation.Nullable String path) {
-    this.path = path;
-    this.markPropertyAsSet(SERIALIZED_NAME_PATH);
-    return this;
-  }
-
-  /**
-   * Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.
-   * @return path
-   */
-  @javax.annotation.Nullable
-  public String getPath() {
-    return path;
-  }
-
-  public void setPath(@javax.annotation.Nullable String path) {
-    this.path = path;
-    this.markPropertyAsSet(SERIALIZED_NAME_PATH);
-  }
-
-
-  public ExportJobDestination bucket(@javax.annotation.Nullable String bucket) {
-    this.bucket = bucket;
-    this.markPropertyAsSet(SERIALIZED_NAME_BUCKET);
-    return this;
-  }
-
-  /**
-   * GCS bucket name for storage. Absent for file.
-   * @return bucket
-   */
-  @javax.annotation.Nullable
-  public String getBucket() {
-    return bucket;
-  }
-
-  public void setBucket(@javax.annotation.Nullable String bucket) {
-    this.bucket = bucket;
-    this.markPropertyAsSet(SERIALIZED_NAME_BUCKET);
-  }
-
-  /**
-   * A container for additional, undeclared properties.
-   * This is a holder for any undeclared properties as specified with
-   * the 'additionalProperties' keyword in the OAS document.
-   */
-  private Map<String, Object> additionalProperties;
-
-  /**
-   * Set the additional (undeclared) property with the specified name and value.
-   * If the property does not already exist, create it otherwise replace it.
-   *
-   * @param key name of the property
-   * @param value value of the property
-   * @return the ExportJobDestination instance itself
-   */
-  public ExportJobDestination putAdditionalProperty(String key, Object value) {
-    if (this.additionalProperties == null) {
-        this.additionalProperties = new HashMap<String, Object>();
-    }
-    this.additionalProperties.put(key, value);
-    return this;
-  }
-
-  /**
-   * Return the additional (undeclared) property.
-   *
-   * @return a map of objects
-   */
-  public Map<String, Object> getAdditionalProperties() {
-    return additionalProperties;
-  }
-
-  /**
-   * Return the additional (undeclared) property with the specified name.
-   *
-   * @param key name of the property
-   * @return an object
-   */
-  public Object getAdditionalProperty(String key) {
-    if (this.additionalProperties == null) {
-        return null;
-    }
-    return this.additionalProperties.get(key);
-  }
-
-  /** Omit null properties unless they were explicitly assigned or present in JSON input. */
-  protected final void removeUnsetNullFields(JsonObject obj) {
-    obj.entrySet().removeIf(entry -> entry.getValue().isJsonNull()
-        && !openapiExplicitlySetFields.contains(entry.getKey()));
-  }
-
-  protected final void markPropertyAsSet(String propertyName) {
-    openapiExplicitlySetFields.add(propertyName);
-  }
-
-  /** Gson populates fields directly, bypassing setters during deserialization. */
-  protected final void markPropertiesAsSet(Set<String> propertyNames) {
-    openapiExplicitlySetFields.addAll(propertyNames);
-  }
-
-
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
-    }
-    ExportJobDestination exportJobDestination = (ExportJobDestination) o;
-    return Objects.equals(this.type, exportJobDestination.type) &&
-        Objects.equals(this.compression, exportJobDestination.compression) &&
-        Objects.equals(this.path, exportJobDestination.path) &&
-        Objects.equals(this.bucket, exportJobDestination.bucket)&&
-        Objects.equals(this.additionalProperties, exportJobDestination.additionalProperties);
-  }
-
-  @Override
-  public int hashCode() {
-    return Objects.hash(type, compression, path, bucket, additionalProperties);
-  }
-
-  @Override
-  public String toString() {
-    StringBuilder sb = new StringBuilder();
-    sb.append("class ExportJobDestination {\n");
-    sb.append("    type: ").append(toIndentedString(type)).append("\n");
-    sb.append("    compression: ").append(toIndentedString(compression)).append("\n");
-    sb.append("    path: ").append(toIndentedString(path)).append("\n");
-    sb.append("    bucket: ").append(toIndentedString(bucket)).append("\n");
-    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
-    sb.append("}");
-    return sb.toString();
-  }
-
-  /**
-   * Convert the given object to string with each line indented by 4 spaces
-   * (except the first line).
-   */
-  private String toIndentedString(Object o) {
-    return o == null ? "null" : o.toString().replace("\n", "\n    ");
-  }
-
-
-  public static HashSet<String> openapiFields;
-  public static HashSet<String> openapiRequiredFields;
-
-  static {
-    // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("type", "compression", "path", "bucket"));
-
-    // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("type"));
-  }
-
-  /**
-   * Validates the JSON Element and throws an exception if issues found
-   *
-   * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to ExportJobDestination
-   */
-  public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      if (jsonElement == null) {
-        if (!ExportJobDestination.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in ExportJobDestination is not found in the empty JSON string", ExportJobDestination.openapiRequiredFields.toString()));
+        if (instance instanceof ExportJobDestinationGCS) {
+            super.setActualInstance(instance);
+            return;
         }
-      }
 
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : ExportJobDestination.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (instance instanceof ExportJobDestinationS3) {
+            super.setActualInstance(instance);
+            return;
         }
-      }
-        JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
-      }
-      // validate the required field `type`
-      TypeEnum.validateJsonElement(jsonObj.get("type"));
-      if ((jsonObj.get("compression") != null && !jsonObj.get("compression").isJsonNull()) && !jsonObj.get("compression").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `compression` to be a primitive type in the JSON string but got `%s`", jsonObj.get("compression").toString()));
-      }
-      // validate the optional field `compression`
-      if (jsonObj.get("compression") != null && !jsonObj.get("compression").isJsonNull()) {
-        CompressionEnum.validateJsonElement(jsonObj.get("compression"));
-      }
-      if ((jsonObj.get("path") != null && !jsonObj.get("path").isJsonNull()) && !jsonObj.get("path").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));
-      }
-      if ((jsonObj.get("bucket") != null && !jsonObj.get("bucket").isJsonNull()) && !jsonObj.get("bucket").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bucket` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bucket").toString()));
-      }
-  }
 
-  public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
+        throw new RuntimeException("Invalid instance type. Must be ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3");
+    }
+
+    /**
+     * Get the actual instance, which can be the following:
+     * ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3
+     *
+     * @return The actual instance (ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3)
+     */
     @SuppressWarnings("unchecked")
     @Override
-    public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ExportJobDestination.class.isAssignableFrom(type.getRawType())) {
-         return null; // let other model factories handle this type
-       }
-       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<ExportJobDestination> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(ExportJobDestination.class));
-
-       return (TypeAdapter<T>) new TypeAdapter<ExportJobDestination>() {
-           @Override
-           public void write(JsonWriter out, ExportJobDestination value) throws IOException {
-             JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
-             value.removeUnsetNullFields(obj);
-             obj.remove("additionalProperties");
-             // serialize additional properties
-             if (value.getAdditionalProperties() != null) {
-               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
-                 // TypeAdapter.toJsonTree keeps explicit null entries in arbitrary maps too.
-                 obj.add(entry.getKey(), gson.getAdapter(Object.class).toJsonTree(entry.getValue()));
-               }
-             }
-             boolean originalSerializeNulls = out.getSerializeNulls();
-             try {
-               out.setSerializeNulls(true);
-               elementAdapter.write(out, obj);
-             } finally {
-               out.setSerializeNulls(originalSerializeNulls);
-             }
-           }
-
-           @Override
-           public ExportJobDestination read(JsonReader in) throws IOException {
-             JsonElement jsonElement = elementAdapter.read(in);
-             validateJsonElement(jsonElement);
-             JsonObject jsonObj = jsonElement.getAsJsonObject();
-             // store additional fields in the deserialized instance
-             ExportJobDestination instance = thisAdapter.fromJsonTree(jsonObj);
-             instance.markPropertiesAsSet(jsonObj.keySet());
-             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
-               if (!openapiFields.contains(entry.getKey())) {
-                 if (entry.getValue().isJsonPrimitive()) { // primitive type
-                   if (entry.getValue().getAsJsonPrimitive().isString())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
-                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
-                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
-                   else
-                     throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
-                 } else if (entry.getValue().isJsonArray()) {
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
-                 } else { // JSON object
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
-                 }
-               }
-             }
-             return instance;
-           }
-
-       }.nullSafe();
+    public Object getActualInstance() {
+        return super.getActualInstance();
     }
-  }
 
-  /**
-   * Create an instance of ExportJobDestination given an JSON string
-   *
-   * @param jsonString JSON string
-   * @return An instance of ExportJobDestination
-   * @throws IOException if the JSON string is invalid with respect to ExportJobDestination
-   */
-  public static ExportJobDestination fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, ExportJobDestination.class);
-  }
+    /**
+     * Get the actual instance of `ExportJobDestinationFile`. If the actual instance is not `ExportJobDestinationFile`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ExportJobDestinationFile`
+     * @throws ClassCastException if the instance is not `ExportJobDestinationFile`
+     */
+    @SuppressWarnings("unchecked")
+    public ExportJobDestinationFile getExportJobDestinationFile() throws ClassCastException {
+        return (ExportJobDestinationFile)super.getActualInstance();
+    }
 
-  /**
-   * Convert an instance of ExportJobDestination to an JSON string
-   *
-   * @return JSON string
-   */
-  public String toJson() {
-    return JSON.getGson().toJson(this);
-  }
+    /**
+     * Get the actual instance of `ExportJobDestinationGCS`. If the actual instance is not `ExportJobDestinationGCS`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ExportJobDestinationGCS`
+     * @throws ClassCastException if the instance is not `ExportJobDestinationGCS`
+     */
+    @SuppressWarnings("unchecked")
+    public ExportJobDestinationGCS getExportJobDestinationGCS() throws ClassCastException {
+        return (ExportJobDestinationGCS)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ExportJobDestinationS3`. If the actual instance is not `ExportJobDestinationS3`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ExportJobDestinationS3`
+     * @throws ClassCastException if the instance is not `ExportJobDestinationS3`
+     */
+    @SuppressWarnings("unchecked")
+    public ExportJobDestinationS3 getExportJobDestinationS3() throws ClassCastException {
+        return (ExportJobDestinationS3)super.getActualInstance();
+    }
+
+    /**
+     * Validates the JSON Element and throws an exception if issues found
+     *
+     * @param jsonElement JSON Element
+     * @throws IOException if the JSON Element is invalid with respect to ExportJobDestination
+     */
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+        // validate oneOf schemas one by one
+        int validCount = 0;
+        ArrayList<String> errorMessages = new ArrayList<>();
+        if (jsonElement.isJsonObject()) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+            JsonElement discriminatorElement = jsonObject.get("type");
+            if (discriminatorElement != null && discriminatorElement.isJsonPrimitive()) {
+                String discriminatorValue = discriminatorElement.getAsString();
+                if ("file".equals(discriminatorValue)) {
+                    try {
+                        ExportJobDestinationFile.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ExportJobDestinationFile'", e);
+                    }
+                }
+                if ("gcs".equals(discriminatorValue)) {
+                    try {
+                        ExportJobDestinationGCS.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ExportJobDestinationGCS'", e);
+                    }
+                }
+                if ("s3".equals(discriminatorValue)) {
+                    try {
+                        ExportJobDestinationS3.validateJsonElement(jsonElement);
+                        return;
+                    } catch (IOException e) {
+                        throw e;
+                    } catch (Exception e) {
+                        throw new IOException("Failed to validate against the discriminated schema 'ExportJobDestinationS3'", e);
+                    }
+                }
+            }
+        }
+        // validate the json string with ExportJobDestinationFile
+        try {
+            ExportJobDestinationFile.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExportJobDestinationFile failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ExportJobDestinationGCS
+        try {
+            ExportJobDestinationGCS.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExportJobDestinationGCS failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        // validate the json string with ExportJobDestinationS3
+        try {
+            ExportJobDestinationS3.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ExportJobDestinationS3 failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
+        if (validCount != 1) {
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for ExportJobDestination with oneOf schemas: ExportJobDestinationFile, ExportJobDestinationGCS, ExportJobDestinationS3. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+        }
+    }
+
+    /**
+     * Create an instance of ExportJobDestination given an JSON string
+     *
+     * @param jsonString JSON string
+     * @return An instance of ExportJobDestination
+     * @throws IOException if the JSON string is invalid with respect to ExportJobDestination
+     */
+    public static ExportJobDestination fromJson(String jsonString) throws IOException {
+        return JSON.getGson().fromJson(jsonString, ExportJobDestination.class);
+    }
+
+    /**
+     * Convert an instance of ExportJobDestination to an JSON string
+     *
+     * @return JSON string
+     */
+    public String toJson() {
+        return JSON.getGson().toJson(this);
+    }
 }
 

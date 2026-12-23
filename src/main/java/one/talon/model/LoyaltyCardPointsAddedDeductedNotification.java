@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import one.talon.model.LoyaltyTransactionReference;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -311,6 +312,11 @@ public class LoyaltyCardPointsAddedDeductedNotification {
   @SerializedName(SERIALIZED_NAME_VALIDITY_DURATION)
   @javax.annotation.Nullable
   private String validityDuration;
+
+  public static final String SERIALIZED_NAME_REFERENCE_TRANSACTIONS = "ReferenceTransactions";
+  @SerializedName(SERIALIZED_NAME_REFERENCE_TRANSACTIONS)
+  @javax.annotation.Nullable
+  private List<LoyaltyTransactionReference> referenceTransactions;
 
   public LoyaltyCardPointsAddedDeductedNotification() {
   }
@@ -723,6 +729,36 @@ public class LoyaltyCardPointsAddedDeductedNotification {
     this.markPropertyAsSet(SERIALIZED_NAME_VALIDITY_DURATION);
   }
 
+
+  public LoyaltyCardPointsAddedDeductedNotification referenceTransactions(@javax.annotation.Nullable List<LoyaltyTransactionReference> referenceTransactions) {
+    this.referenceTransactions = referenceTransactions;
+    this.markPropertyAsSet(SERIALIZED_NAME_REFERENCE_TRANSACTIONS);
+    return this;
+  }
+
+  public LoyaltyCardPointsAddedDeductedNotification addReferenceTransactionsItem(LoyaltyTransactionReference referenceTransactionsItem) {
+    if (this.referenceTransactions == null) {
+      this.referenceTransactions = new ArrayList<>();
+    }
+    this.referenceTransactions.add(referenceTransactionsItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_REFERENCE_TRANSACTIONS);
+    return this;
+  }
+
+  /**
+   * The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. 
+   * @return referenceTransactions
+   */
+  @javax.annotation.Nullable
+  public List<LoyaltyTransactionReference> getReferenceTransactions() {
+    return referenceTransactions;
+  }
+
+  public void setReferenceTransactions(@javax.annotation.Nullable List<LoyaltyTransactionReference> referenceTransactions) {
+    this.referenceTransactions = referenceTransactions;
+    this.markPropertyAsSet(SERIALIZED_NAME_REFERENCE_TRANSACTIONS);
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -811,13 +847,14 @@ public class LoyaltyCardPointsAddedDeductedNotification {
         Objects.equals(this.transactionUUID, loyaltyCardPointsAddedDeductedNotification.transactionUUID) &&
         Objects.equals(this.created, loyaltyCardPointsAddedDeductedNotification.created) &&
         Objects.equals(this.awaitsActivation, loyaltyCardPointsAddedDeductedNotification.awaitsActivation) &&
-        Objects.equals(this.validityDuration, loyaltyCardPointsAddedDeductedNotification.validityDuration)&&
+        Objects.equals(this.validityDuration, loyaltyCardPointsAddedDeductedNotification.validityDuration) &&
+        Objects.equals(this.referenceTransactions, loyaltyCardPointsAddedDeductedNotification.referenceTransactions)&&
         Objects.equals(this.additionalProperties, loyaltyCardPointsAddedDeductedNotification.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cardIdentifier, employeeName, loyaltyProgramID, notificationType, profileIntegrationIDs, sessionIntegrationID, subledgerID, typeOfChange, userID, usersPerCardLimit, amount, expiryDate, operation, reason, startDate, transactionUUID, created, awaitsActivation, validityDuration, additionalProperties);
+    return Objects.hash(cardIdentifier, employeeName, loyaltyProgramID, notificationType, profileIntegrationIDs, sessionIntegrationID, subledgerID, typeOfChange, userID, usersPerCardLimit, amount, expiryDate, operation, reason, startDate, transactionUUID, created, awaitsActivation, validityDuration, referenceTransactions, additionalProperties);
   }
 
   @Override
@@ -843,6 +880,7 @@ public class LoyaltyCardPointsAddedDeductedNotification {
     sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    awaitsActivation: ").append(toIndentedString(awaitsActivation)).append("\n");
     sb.append("    validityDuration: ").append(toIndentedString(validityDuration)).append("\n");
+    sb.append("    referenceTransactions: ").append(toIndentedString(referenceTransactions)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -862,7 +900,7 @@ public class LoyaltyCardPointsAddedDeductedNotification {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("CardIdentifier", "EmployeeName", "LoyaltyProgramID", "NotificationType", "ProfileIntegrationIDs", "SessionIntegrationID", "SubledgerID", "TypeOfChange", "UserID", "UsersPerCardLimit", "Amount", "ExpiryDate", "Operation", "Reason", "StartDate", "TransactionUUID", "Created", "AwaitsActivation", "ValidityDuration"));
+    openapiFields = new HashSet<String>(Arrays.asList("CardIdentifier", "EmployeeName", "LoyaltyProgramID", "NotificationType", "ProfileIntegrationIDs", "SessionIntegrationID", "SubledgerID", "TypeOfChange", "UserID", "UsersPerCardLimit", "Amount", "ExpiryDate", "Operation", "Reason", "StartDate", "TransactionUUID", "Created", "AwaitsActivation", "ValidityDuration", "ReferenceTransactions"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("CardIdentifier", "EmployeeName", "LoyaltyProgramID", "NotificationType", "ProfileIntegrationIDs", "SessionIntegrationID", "SubledgerID", "TypeOfChange", "UserID", "UsersPerCardLimit", "Amount", "Operation", "Reason", "TransactionUUID"));
@@ -929,6 +967,20 @@ public class LoyaltyCardPointsAddedDeductedNotification {
       }
       if ((jsonObj.get("ValidityDuration") != null && !jsonObj.get("ValidityDuration").isJsonNull()) && !jsonObj.get("ValidityDuration").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ValidityDuration` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ValidityDuration").toString()));
+      }
+      if (jsonObj.get("ReferenceTransactions") != null && !jsonObj.get("ReferenceTransactions").isJsonNull()) {
+        JsonArray jsonArrayreferenceTransactions = jsonObj.getAsJsonArray("ReferenceTransactions");
+        if (jsonArrayreferenceTransactions != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("ReferenceTransactions").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ReferenceTransactions` to be an array in the JSON string but got `%s`", jsonObj.get("ReferenceTransactions").toString()));
+          }
+
+          // validate the optional field `ReferenceTransactions` (array)
+          for (int i = 0; i < jsonArrayreferenceTransactions.size(); i++) {
+            LoyaltyTransactionReference.validateJsonElement(jsonArrayreferenceTransactions.get(i));
+          };
+        }
       }
   }
 

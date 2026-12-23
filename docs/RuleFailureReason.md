@@ -24,7 +24,7 @@ Details about why a rule failed.
 |**details** | **String** | More details about the failure. |  [optional] |
 |**evaluationGroupID** | **Long** | The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). |  [optional] |
 |**evaluationGroupMode** | **String** | The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). |  [optional] |
-|**budgetAction** | **String** | The limitable action of the budget limit that was reached. |  [optional] |
+|**budgetAction** | **String** | The limitable action of the budget limit that was reached. For example: - &#x60;setDiscount&#x60; - &#x60;setDiscountEffect&#x60; - &#x60;createCoupon&#x60; - &#x60;redeemCoupon&#x60; - &#x60;createReferral&#x60; - &#x60;redeemReferral&#x60; - &#x60;createLoyaltyPoints&#x60; - &#x60;createLoyaltyPointsEffect&#x60; - &#x60;redeemLoyaltyPoints&#x60; - &#x60;redeemLoyaltyPointsEffect&#x60; - &#x60;awardGiveaway&#x60; - &#x60;customEffect&#x60; - &#x60;callApi&#x60; - &#x60;addFreeItemEffect&#x60;  |  [optional] |
 |**budgetLimit** | **BigDecimal** | The configured budget limit that was reached. |  [optional] |
 |**budgetCounter** | **BigDecimal** | The value of the budget counter at the time the limit was reached. |  [optional] |
 |**budgetDelta** | **BigDecimal** | The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;. |  [optional] |

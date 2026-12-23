@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import one.talon.model.Block;
+import one.talon.model.ConnectedToSessionCheckEventBlock;
+import one.talon.model.OfTypeCheckEventBlock;
 
 
 
@@ -105,7 +107,7 @@ public class CheckEventBlock extends AbstractOpenApiSchema {
                         writeJsonElement(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: CheckEventBlockBase, Object");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock");
                 }
 
                 @Override
@@ -201,7 +203,7 @@ public class CheckEventBlock extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * CheckEventBlockBase, Object
+     * ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -217,14 +219,14 @@ public class CheckEventBlock extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be CheckEventBlockBase, Object");
+        throw new RuntimeException("Invalid instance type. Must be ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * CheckEventBlockBase, Object
+     * ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock
      *
-     * @return The actual instance (CheckEventBlockBase, Object)
+     * @return The actual instance (ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -310,7 +312,7 @@ public class CheckEventBlock extends AbstractOpenApiSchema {
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CheckEventBlock with oneOf schemas: CheckEventBlockBase, Object. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CheckEventBlock with oneOf schemas: ConnectedToSessionCheckEventBlock, OfTypeCheckEventBlock. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

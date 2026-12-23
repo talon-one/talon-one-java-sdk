@@ -51,7 +51,6 @@ import one.talon.model.CustomEffectBlockReference;
 import one.talon.model.GiveawayPoolBlockReference;
 import one.talon.model.GroupBlock;
 import one.talon.model.LocationCheckAttributeBlock1Values;
-import one.talon.model.LoyaltyProgramBlockReference;
 import one.talon.model.PassthroughBlock;
 import one.talon.model.RedeemLoyaltyPointsBlock;
 import one.talon.model.RedeemLoyaltyPointsBlock1Value;
@@ -65,6 +64,8 @@ import one.talon.model.UpdateAttributeValueBlock;
 import one.talon.model.UpdateAudienceMembershipBlock;
 import one.talon.model.UpdateLoyaltyPointsExpiryBlock;
 import one.talon.model.UpdateLoyaltyProgramMembershipBlock;
+import one.talon.model.UpdateTierBlock;
+import one.talon.model.UpdateTierBlock1Program;
 import one.talon.model.WebhookBlockReference;
 import one.talon.model.WithinCheckAttributeBlock1End;
 import one.talon.model.WithinCheckAttributeBlock1Start;
@@ -564,6 +565,14 @@ public class BlockTest {
     @Test
     public void pendingDurationTest() {
         // TODO: test pendingDuration
+    }
+
+    /**
+     * Test the property 'reason'
+     */
+    @Test
+    public void reasonTest() {
+        // TODO: test reason
     }
 
 }
