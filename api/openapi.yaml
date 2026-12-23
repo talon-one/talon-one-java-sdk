@@ -440,6 +440,39 @@ paths:
                   - customerProfile
                   - loyalty
                 x-vertical: travel
+              Grocery:
+                description: |
+                  Close a customer session when a shopper completes a grocery purchase
+                  to apply discounts on anchor products, such as milk and eggs, and
+                  award loyalty points based on the total spend.
+                summary: "Example: Grocery"
+                value:
+                  customerSession:
+                    profileId: 382370BKDB946
+                    state: closed
+                    cartItems:
+                    - name: Whole Milk 1L
+                      sku: DAIRY-MILK-1L
+                      quantity: 2
+                      price: 1.29
+                      category: Dairy
+                    - name: Free-Range Eggs 10-pack
+                      sku: DAIRY-EGGS-10
+                      quantity: 1
+                      price: 3.49
+                      category: Dairy
+                    - name: Sourdough Bread
+                      sku: BAKERY-SRD-500
+                      quantity: 1
+                      price: 3.99
+                      category: Bakery
+                    attributes:
+                      PaymentMethod: Credit card
+                  responseContent:
+                  - customerSession
+                  - customerProfile
+                  - loyalty
+                x-vertical: grocery
             schema:
               $ref: "#/components/schemas/IntegrationRequest"
         description: body
@@ -927,6 +960,18 @@ paths:
                     Email: maria.chen@example.com
                     ChurnRisk: 0.872
                 x-vertical: travel
+              Grocery:
+                description: |
+                  Update a shopper profile with their dietary preference to personalize
+                  promotions, such as discounts on plant-based products.
+                summary: "Example: Grocery"
+                value:
+                  attributes:
+                    Name: Sam Rivera
+                    Email: sam.rivera@example.com
+                    SignupDate: 2026-01-21T15:04:05+07:00
+                    DietaryPreferences: vegan
+                x-vertical: grocery
             schema:
               $ref: "#/components/schemas/CustomerProfileIntegrationRequestV2"
         description: body
@@ -1242,6 +1287,18 @@ paths:
                   sandbox: false
                   createdIn3rdParty: false
                 x-vertical: travel
+              Grocery:
+                description: |
+                  Create an audience for shoppers in the top monthly spend tier to
+                  reward them with a 10% loyalty points bonus the following month.
+                summary: "Example: Grocery"
+                value:
+                  name: Top Tier Monthly Shoppers
+                  description: Shoppers who spent EUR 500 or more on groceries in
+                    the previous month
+                  sandbox: false
+                  createdIn3rdParty: false
+                x-vertical: grocery
             schema:
               $ref: "#/components/schemas/NewAudience"
         description: body
@@ -2849,6 +2906,20 @@ paths:
           > - This must be an RFC3339 timestamp string.
           > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
           >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
+
+          > [!note] **Spent points and `endDate`**<br>
+          > `spentPoints` is calculated differently depending on whether you set `endDate`:
+          > - Without `endDate`, `spentPoints` is a net value: the points deducted minus the points
+          >   reimbursed, for example, when a closed customer session is reopened. This matches
+          >   the spent points shown in the Campaign Manager.
+          > - With `endDate`, `spentPoints` is a gross value: all points deducted up to `endDate`,
+          >   without subtracting reimbursements. This applies even when `endDate` is close to
+          >   the current time.
+          >
+          > For example, a customer redeems 75 points in a customer session. The session is closed,
+          > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+          > reimbursement of 75 points. Without `endDate`, `spentPoints` is `75`. With `endDate` set
+          > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
         explode: true
         in: query
         name: endDate
@@ -2872,6 +2943,32 @@ paths:
         "200":
           content:
             application/json:
+              examples:
+                withoutEndDate:
+                  description: |
+                    75 points were redeemed from this loyalty card in a session that was closed, reopened,
+                    and closed again.
+                    Without `endDate`, `spentPoints` subtracts the reimbursement of the reopened session.
+                  summary: Without endDate (net spent points)
+                  value:
+                    balance:
+                      activePoints: 125
+                      pendingPoints: 0
+                      spentPoints: 75
+                      expiredPoints: 0
+                    subledgerBalances: {}
+                withEndDate:
+                  description: |
+                    The same loyalty card, requested with `endDate=2024-05-31T00:00:00Z`. `spentPoints` counts
+                    both deductions of 75 points and does not subtract the reimbursement.
+                  summary: With endDate (gross spent points)
+                  value:
+                    balance:
+                      activePoints: 125
+                      pendingPoints: 0
+                      spentPoints: 150
+                      expiredPoints: 0
+                    subledgerBalances: {}
               schema:
                 $ref: "#/components/schemas/LoyaltyCardBalances"
           description: OK
@@ -2953,6 +3050,20 @@ paths:
           > - This must be an RFC3339 timestamp string.
           > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
           >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
+
+          > [!note] **Spent points and `endDate`**<br>
+          > The `spentPoints` property is calculated differently depending on whether you set `endDate`:
+          > - Without `endDate`, `spentPoints` is a net value: the points deducted minus the points
+          >   reimbursed, for example, when a closed customer session is reopened. This matches
+          >   the spent points shown in the Campaign Manager.
+          > - With `endDate`, `spentPoints` is a gross value: all points deducted up to `endDate`,
+          >   without subtracting reimbursements. This applies even when `endDate` is close to
+          >   the current time.
+          >
+          > For example, a customer redeems 75 points in a customer session. The session is closed,
+          > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+          > reimbursement of 75 points. Without `endDate`, `spentPoints` is `75`. With `endDate` set
+          > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
         explode: true
         in: query
         name: endDate
@@ -2973,6 +3084,8 @@ paths:
           Indicates whether tier information is included in the response.
 
           When set to `true`, the response includes information about the current tier and the number of points required to move to next tier.
+
+          Cannot be combined with `endDate`.
         explode: true
         in: query
         name: includeTiers
@@ -2985,6 +3098,8 @@ paths:
           Indicates whether the customer's projected tier information is included in the response.
 
           When set to `true`, the response includes information about the customer's active points and the name of the projected tier.
+
+          Cannot be combined with `endDate`.
 
           **Note** We recommend filtering by `subledgerId` for better performance.
         explode: true
@@ -2999,6 +3114,33 @@ paths:
         "200":
           content:
             application/json:
+              examples:
+                withoutEndDate:
+                  description: |
+                    A customer redeemed 75 points in a session that was closed, reopened, and closed again.
+                    Without `endDate`, `spentPoints` subtracts the points reimbursed for the reopened session.
+                  summary: Without endDate (net spent points)
+                  value:
+                    balance:
+                      activePoints: 125
+                      pendingPoints: 0
+                      spentPoints: 75
+                      expiredPoints: 0
+                      negativePoints: 0
+                    subledgerBalances: {}
+                withEndDate:
+                  description: |
+                    The same customer, requested with `endDate=2024-05-31T00:00:00Z`. `spentPoints` counts
+                    both deductions of 75 points and does not subtract the points reimbursed for the reopened session.
+                  summary: With endDate (gross spent points)
+                  value:
+                    balance:
+                      activePoints: 125
+                      pendingPoints: 0
+                      spentPoints: 150
+                      expiredPoints: 0
+                      negativePoints: 0
+                    subledgerBalances: {}
               schema:
                 $ref: "#/components/schemas/LoyaltyBalancesWithTiers"
           description: OK
@@ -3086,6 +3228,20 @@ paths:
           > - This must be an RFC3339 timestamp string.
           > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
           >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
+
+          > [!note] **Spent points and `endDate`**<br>
+          > `spentPoints` is calculated differently depending on whether you set `endDate`:
+          > - Without `endDate`, `spentPoints` is a net value: the points deducted minus the points
+          >   reimbursed, for example, when a closed customer session is reopened. This matches
+          >   the spent points shown in the Campaign Manager.
+          > - With `endDate`, `spentPoints` is a gross value: all points deducted up to `endDate`,
+          >   without subtracting reimbursements. This applies even when `endDate` is close to
+          >   the current time.
+          >
+          > For example, a customer redeems 75 points in a customer session. The session is closed,
+          > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+          > reimbursement of 75 points. Without `endDate`, `spentPoints` is `75`. With `endDate` set
+          > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
         explode: true
         in: query
         name: endDate
@@ -3107,6 +3263,8 @@ paths:
           Indicates whether tier information is included in the response.
 
           When set to `true`, the response includes information about the current tier and the number of points required to move to next tier.
+
+          Cannot be combined with `endDate`.
         explode: true
         in: query
         name: includeTiers
@@ -3119,6 +3277,8 @@ paths:
           Indicates whether the customer's projected tier information is included in the response.
 
           When set to `true`, the response includes information about the customer's active points and the name of the projected tier.
+
+          Cannot be combined with `endDate`.
 
           **Note** We recommend filtering by `subledgerId` for better performance.
         explode: true
@@ -3133,6 +3293,33 @@ paths:
         "200":
           content:
             application/json:
+              examples:
+                withoutEndDate:
+                  description: |
+                    A customer redeemed 75 points in a session that was closed, reopened, and closed again.
+                    Without `endDate`, `spentPoints` subtracts the reimbursement of the reopened session.
+                  summary: Without endDate (net spent points)
+                  value:
+                    balance:
+                      activePoints: 125
+                      pendingPoints: 0
+                      spentPoints: 75
+                      expiredPoints: 0
+                      negativePoints: 0
+                    subledgerBalances: {}
+                withEndDate:
+                  description: |
+                    The same customer, requested with `endDate=2024-05-31T00:00:00Z`. `spentPoints` counts
+                    both deductions of 75 points and does not subtract the reimbursement.
+                  summary: With endDate (gross spent points)
+                  value:
+                    balance:
+                      activePoints: 125
+                      pendingPoints: 0
+                      spentPoints: 150
+                      expiredPoints: 0
+                      negativePoints: 0
+                    subledgerBalances: {}
               schema:
                 $ref: "#/components/schemas/LoyaltyBalancesWithTiers"
           description: OK
@@ -7001,8 +7188,14 @@ paths:
         - `pendingBalance`: The number of pending points.
         - `expiredBalance`: The number of expired points.
         - `spentBalance`: The number of spent points.
-        - `currentTier`: The tier that the customer is in at the time of the export.
+        - `currentTier`: The tier of the customer based on their loyalty points. Tier boosts, which temporarily move a customer to a higher tier, are not included.
+          - If the loyalty program uses immediate tier downgrades, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier.
+          - If the loyalty program uses scheduled tier downgrades, `currentTier` is the tier that the customer is assigned to for the ledger when the export runs.
+          - If the loyalty program uses scheduled tier downgrades but the customer is not assigned to any tier, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier.
         - `negativeBalance`: The number of negative points. Only contains a value when requested via `balances` and the program uses negative points.
+
+        For more information about loyalty tiers, see
+        [Using loyalty tiers](https://docs.talon.one/docs/product/loyalty-programs/profile-based/using-loyalty-tiers).
       operationId: exportLoyaltyBalances
       parameters:
       - description: The identifier for the loyalty program.
@@ -7021,7 +7214,25 @@ paths:
           > - This must be an RFC3339 timestamp string.
           > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
           >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
-          > - This parameter does not affect the `currentTier` field in the CSV file, which shows the customer's tier at the time of export.
+          > - If the customer is assigned to a tier for the ledger, `currentTier` in the CSV file is that tier regardless of `endDate`. Otherwise, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance` on `endDate`. Changing `endDate` can change this balance and the tier shown.
+
+          > [!note] **Spent points and `endDate`**<br>
+          > The `spentBalance` column is calculated differently depending on `endDate`:
+          > - If you do not set `endDate`, or set it to within 1 minute of the time the request
+          >   is processed, `spentBalance` is a net value: the points deducted minus the points
+          >   reimbursed, for example, when a closed customer session is reopened. This matches
+          >   the spent points shown in the Campaign Manager and returned by the
+          >   [Get customer's loyalty balances](https://docs.talon.one/integration-api#tag/Loyalty/operation/getLoyaltyBalances)
+          >   endpoint without `endDate`.
+          > - If you set `endDate` to a time more than 1 minute before or after the time the request
+          >   is processed, `spentBalance` is a gross value: all points deducted up to `endDate`,
+          >   without subtracting reimbursements.
+          >
+          > For example, a customer redeems 75 points in a customer session. The session is closed,
+          > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+          > reimbursement of 75 points. Without `endDate`, `spentBalance` is `75`. With `endDate` set
+          > to a time after these events, for example, `2024-05-31T00:00:00Z`, and more than 1 minute
+          > away from the time the request is processed, `spentBalance` is `150`.
         explode: true
         in: query
         name: endDate
@@ -7073,11 +7284,24 @@ paths:
           content:
             application/csv:
               examples:
-                response:
+                withoutEndDate:
+                  description: |
+                    `customer1` redeemed 75 points in a session that was closed, reopened, and closed again.
+                    Without `endDate`, `spentBalance` subtracts the reimbursement of the reopened session.
+                  summary: Without endDate (net spent balance)
                   value: |
                     loyaltyProgramID,loyaltySubledger,profileIntegrationID,currentBalance,pendingBalance,expiredBalance,spentBalance,currentTier,negativeBalance
                     40,,8786NTHSAO8,10.00,0.00,0.00,0.00,First,0.00
-                    40,,2735HATHOH8,20.00,0.00,0.00,0.00,First,0.00
+                    40,,customer1,125.00,0.00,0.00,75.00,First,0.00
+                withEndDate:
+                  description: |
+                    The same export, requested with `endDate=2024-05-31T00:00:00Z`. For `customer1`,
+                    `spentBalance` counts both deductions of 75 points and does not subtract the reimbursement.
+                  summary: With endDate (gross spent balance)
+                  value: |
+                    loyaltyProgramID,loyaltySubledger,profileIntegrationID,currentBalance,pendingBalance,expiredBalance,spentBalance,currentTier,negativeBalance
+                    40,,8786NTHSAO8,10.00,0.00,0.00,0.00,First,0.00
+                    40,,customer1,125.00,0.00,0.00,150.00,First,0.00
               schema:
                 format: csv
                 type: string
@@ -7129,6 +7353,24 @@ paths:
           > - This must be an RFC3339 timestamp string.
           > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
           >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
+
+          > [!note] **Spent points and `endDate`**<br>
+          > The `spentBalance` column is calculated differently depending on `endDate`:
+          > - If you do not set `endDate`, or set it to within 1 minute of the time the request
+          >   is processed, `spentBalance` is a net value: the points deducted minus the points
+          >   reimbursed, for example, when a closed customer session is reopened. This matches
+          >   the spent points shown in the Campaign Manager and returned by the
+          >   [Get customer's loyalty balances](https://docs.talon.one/integration-api#tag/Loyalty/operation/getLoyaltyBalances)
+          >   endpoint without `endDate`.
+          > - If you set `endDate` to a time more than 1 minute before or after the time the request
+          >   is processed, `spentBalance` is a gross value: all points deducted up to `endDate`,
+          >   without subtracting reimbursements.
+          >
+          > For example, a customer redeems 75 points in a customer session. The session is closed,
+          > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+          > reimbursement of 75 points. Without `endDate`, `spentBalance` is `75`. With `endDate` set
+          > to a time after these events, for example, `2024-05-31T00:00:00Z`, and more than 1 minute
+          > away from the time the request is processed, `spentBalance` is `150`.
         explode: true
         in: query
         name: endDate
@@ -7509,7 +7751,8 @@ paths:
         - `currentBalance`: The current point balance.
         - `pendingBalance`: The number of pending points.
         - `expiredBalance`: The number of expired points.
-        - `spentBalance`: The number of spent points.
+        - `spentBalance`: The number of spent points. Depending on `endDate`, this is a net value
+          (reimbursements subtracted) or a gross value (reimbursements not subtracted). See `endDate`.
       operationId: exportLoyaltyCardBalances
       parameters:
       - description: |
@@ -7531,6 +7774,20 @@ paths:
           > - This must be an RFC3339 timestamp string.
           > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
           >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
+
+          > [!note] **Spent points and `endDate`**<br>
+          > The `spentBalance` column is calculated differently depending on whether you set `endDate`:
+          > - Without `endDate`, `spentBalance` is a net value: the points deducted minus the points
+          >   reimbursed, for example, when a closed customer session is reopened.
+          > - With `endDate`, `spentBalance` is a gross value: all points deducted up to `endDate`,
+          >   without subtracting reimbursements. This applies even when `endDate` is close to
+          >   the current time.
+          >
+          > For example, a customer redeems 75 points from a loyalty card in a customer session. The
+          > session is closed, reopened, and closed again, so the ledger contains two deductions of
+          > 75 points and one reimbursement of 75 points. Without `endDate`, `spentBalance` is `75`.
+          > With `endDate` set to a time after these events, for example, `2024-05-31T00:00:00Z`,
+          > `spentBalance` is `150`.
         explode: true
         in: query
         name: endDate
@@ -7568,10 +7825,26 @@ paths:
           content:
             application/csv:
               examples:
-                response:
+                withoutEndDate:
+                  description: |
+                    75 points were redeemed from card `summer-loyalty-card-0543` in a session that was
+                    closed, reopened, and closed again. Without `endDate`, `spentBalance` subtracts the
+                    reimbursement of the reopened session.
+                  summary: Without endDate (net spent balance)
                   value: |
                     loyaltyProgramID,loyaltySubledger,cardIdentifier,cardState,currentBalance,pendingBalance,expiredBalance,spentBalance
-                    40,,111,active,10,0,0,0,5
+                    40,,111,active,10,0,0,0
+                    40,,summer-loyalty-card-0543,active,125,0,0,75
+                withEndDate:
+                  description: |
+                    The same export, requested with `endDate=2024-05-31T00:00:00Z`. For card
+                    `summer-loyalty-card-0543`, `spentBalance` counts both deductions of 75 points and
+                    does not subtract the reimbursement.
+                  summary: With endDate (gross spent balance)
+                  value: |
+                    loyaltyProgramID,loyaltySubledger,cardIdentifier,cardState,currentBalance,pendingBalance,expiredBalance,spentBalance
+                    40,,111,active,10,0,0,0
+                    40,,summer-loyalty-card-0543,active,125,0,0,150
               schema:
                 format: csv
                 type: string
@@ -15885,6 +16158,21 @@ components:
                 - customerProfile
                 - triggeredCampaigns
               x-vertical: travel
+            Grocery:
+              description: |
+                Track when a customer registers in your grocery app to reserve a
+                welcome coupon for them, such as EUR 5 off their first order.
+              summary: "Example: Grocery"
+              value:
+                profileId: customer-654
+                type: app_registration
+                attributes:
+                  SignupChannel: mobile_app
+                responseContent:
+                - customerProfile
+                - triggeredCampaigns
+                - loyalty
+              x-vertical: grocery
           schema:
             $ref: "#/components/schemas/IntegrationEventV2Request"
       description: body
@@ -21491,11 +21779,21 @@ components:
       properties:
         action:
           description: |
-            The limitable action to which this limit applies. For example:
+            The limitable action to which this [budget limit](https://docs.talon.one/docs/product/campaigns/settings/manage-campaign-budgets) applies. For example:
             - `setDiscount`
             - `setDiscountEffect`
-            - `redeemCoupon`
             - `createCoupon`
+            - `redeemCoupon`
+            - `createReferral`
+            - `redeemReferral`
+            - `createLoyaltyPoints`
+            - `createLoyaltyPointsEffect`
+            - `redeemLoyaltyPoints`
+            - `redeemLoyaltyPointsEffect`
+            - `awardGiveaway`
+            - `customEffect`
+            - `callApi`
+            - `addFreeItemEffect`
           example: createCoupon
           type: string
         limit:
@@ -21675,11 +21973,21 @@ components:
       properties:
         action:
           description: |
-            The limitable action to which this limit applies. For example:
+            The limitable action to which this [budget limit](https://docs.talon.one/docs/product/campaigns/settings/manage-campaign-budgets) applies. For example:
             - `setDiscount`
             - `setDiscountEffect`
-            - `redeemCoupon`
             - `createCoupon`
+            - `redeemCoupon`
+            - `createReferral`
+            - `redeemReferral`
+            - `createLoyaltyPoints`
+            - `createLoyaltyPointsEffect`
+            - `redeemLoyaltyPoints`
+            - `redeemLoyaltyPointsEffect`
+            - `awardGiveaway`
+            - `customEffect`
+            - `callApi`
+            - `addFreeItemEffect`
           example: createCoupon
           type: string
         limit:
@@ -22554,7 +22862,22 @@ components:
           example: stackable
           type: string
         budgetAction:
-          description: The limitable action of the budget limit that was reached.
+          description: |
+            The limitable action of the budget limit that was reached. For example:
+            - `setDiscount`
+            - `setDiscountEffect`
+            - `createCoupon`
+            - `redeemCoupon`
+            - `createReferral`
+            - `redeemReferral`
+            - `createLoyaltyPoints`
+            - `createLoyaltyPointsEffect`
+            - `redeemLoyaltyPoints`
+            - `redeemLoyaltyPointsEffect`
+            - `awardGiveaway`
+            - `customEffect`
+            - `callApi`
+            - `addFreeItemEffect`
           example: setDiscount
           type: string
         budgetLimit:
@@ -32774,6 +33097,7 @@ components:
           checkTier: "#/components/schemas/CheckTierBlock"
           awardLoyaltyPoints: "#/components/schemas/AwardLoyaltyPointsBlock"
           redeemLoyaltyPoints: "#/components/schemas/RedeemLoyaltyPointsBlock"
+          updateTier: "#/components/schemas/UpdateTierBlock"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/GroupBlock"
@@ -32804,6 +33128,7 @@ components:
       - $ref: "#/components/schemas/CheckTierBlock"
       - $ref: "#/components/schemas/AwardLoyaltyPointsBlock"
       - $ref: "#/components/schemas/RedeemLoyaltyPointsBlock"
+      - $ref: "#/components/schemas/UpdateTierBlock"
     GroupBlock:
       allOf:
       - $ref: "#/components/schemas/BaseBlock"
@@ -34275,41 +34600,63 @@ components:
         - target
         title: TriggerCustomEffectBlock
     OfTypeCheckEventBlock:
-      description: "A variant of `CheckEventBlock` for the `ofType` operator, which\
-        \ checks the type of the event."
-      properties:
-        operator:
-          description: The operator applied to the event. Must be `ofType`.
-          enum:
-          - ofType
-          example: ofType
-          type: string
-        eventType:
-          description: The event type to check against.
-          example: profileCreated
-          type: string
-        matchers:
-          description: "Conditions on the event's attributes. All must pass. A bare\
-            \ `attribute` name refers to an event attribute. In requests, each must\
-            \ be a `checkAttribute` block without `onFailure`."
-          items:
-            $ref: "#/components/schemas/Block"
-          type: array
-          default: null
-      required:
-      - eventType
-      title: OfTypeCheckEventBlock
+      allOf:
+      - $ref: "#/components/schemas/CheckEventBlockBase"
+      - properties:
+          type:
+            description: A block discriminator of type `checkEvent`.
+            enum:
+            - checkEvent
+            example: checkEvent
+            type: string
+        required:
+        - type
+      - description: "A variant of `CheckEventBlock` for the `ofType` operator, which\
+          \ checks the type of the event."
+        properties:
+          operator:
+            description: The operator applied to the event. Must be `ofType`.
+            enum:
+            - ofType
+            example: ofType
+            type: string
+          eventType:
+            description: The event type to check against.
+            example: profileCreated
+            type: string
+          matchers:
+            description: "Conditions on the event's attributes. All must pass. A bare\
+              \ `attribute` name refers to an event attribute. In requests, each must\
+              \ be a `checkAttribute` block without `onFailure`."
+            items:
+              $ref: "#/components/schemas/Block"
+            type: array
+            default: null
+        required:
+        - eventType
+        title: OfTypeCheckEventBlock
     ConnectedToSessionCheckEventBlock:
-      description: "A variant of `CheckEventBlock` for the `connectedToSession` operator,\
-        \ which checks whether the event has a connected session."
-      properties:
-        operator:
-          description: The operator applied to the event. Must be `connectedToSession`.
-          enum:
-          - connectedToSession
-          example: connectedToSession
-          type: string
-      title: ConnectedToSessionCheckEventBlock
+      allOf:
+      - $ref: "#/components/schemas/CheckEventBlockBase"
+      - properties:
+          type:
+            description: A block discriminator of type `checkEvent`.
+            enum:
+            - checkEvent
+            example: checkEvent
+            type: string
+        required:
+        - type
+      - description: "A variant of `CheckEventBlock` for the `connectedToSession`\
+          \ operator, which checks whether the event has a connected session."
+        properties:
+          operator:
+            description: The operator applied to the event. Must be `connectedToSession`.
+            enum:
+            - connectedToSession
+            example: connectedToSession
+            type: string
+        title: ConnectedToSessionCheckEventBlock
     CheckEventBlockBase:
       allOf:
       - $ref: "#/components/schemas/BaseBlock"
@@ -34346,17 +34693,6 @@ components:
         - operator
         title: CheckEventBlockBase
     CheckEventBlock:
-      allOf:
-      - $ref: "#/components/schemas/CheckEventBlockBase"
-      - properties:
-          type:
-            description: A block discriminator of type `checkEvent`.
-            enum:
-            - checkEvent
-            example: checkEvent
-            type: string
-        required:
-        - type
       discriminator:
         mapping:
           ofType: "#/components/schemas/OfTypeCheckEventBlock"
@@ -34896,6 +35232,46 @@ components:
         - subledger
         - value
         title: RedeemLoyaltyPointsBlock
+    UpdateTierBlock:
+      allOf:
+      - $ref: "#/components/schemas/BaseBlock"
+      - description: "A block that temporarily boosts a customer's loyalty tier until\
+          \ a given expiry date in a loyalty program that uses [scheduled tier downgrade](https://docs.talon.one/docs/product/loyalty-programs/profile-based/use-loyalty-tiers#scheduled-tier-downgrade).\
+          \ A tier boost does not change the customer's points balance."
+        properties:
+          operator:
+            description: The action to perform.
+            enum:
+            - boost
+            example: boost
+            type: string
+          program:
+            $ref: "#/components/schemas/UpdateTierBlock_1_program"
+          subledger:
+            description: "The name of the subledger to update the tier in, if subledgers\
+              \ are enabled for the loyalty program. Can be empty if this block boosts\
+              \ the tier in the loyalty program's main ledger instead of a subledger."
+            example: main
+            type: string
+          tier:
+            allOf:
+            - $ref: "#/components/schemas/TierBlockReference"
+            description: The tier to update.
+          reason:
+            description: |
+              The reason for the tier update.
+            example: Subscription to newsletter
+            type: string
+          expiryDate:
+            description: Expiration date of the loyalty tier boost.
+            example: 2026-12-31T00:00:00Z
+        required:
+        - expiryDate
+        - operator
+        - reason
+        - subledger
+        - tier
+        title: UpdateTierBlock
     RuleV2:
       description: Shared fields common to all V2 rule types.
       example:
@@ -37980,58 +38356,6 @@ components:
           default: null
       required:
       - experimentIds
-    ExperimentVariantResult:
-      properties:
-        variantId:
-          description: The ID of the variant.
-          example: 1
-          format: int64
-          type: integer
-        variantName:
-          description: The name of the variant.
-          example: Variant A
-          type: string
-        variantWeight:
-          description: The weight of the variant.
-          example: 50
-          format: int64
-          type: integer
-        isWinner:
-          description: Calculated flag if the variant is the winner.
-          example: true
-          type: boolean
-        totalRevenue:
-          description: "The total, pre-discount value of all items purchased in a\
-            \ customer session."
-          example: 100
-          type: number
-        sessionsCount:
-          description: The number of all closed sessions.
-          example: 100
-          type: number
-        avgItemsPerSession:
-          description: The number of items from sessions divided by the number of
-            sessions.
-          example: 100
-          type: number
-        avgSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        avgDiscountedSessionValue:
-          description: "The average customer session value, calculated by dividing\
-            \ the revenue value by the number of sessions."
-          example: 100
-          type: number
-        totalDiscounts:
-          description: The total value of discounts given for cart items in sessions.
-          example: 10
-          type: number
-        couponsCount:
-          description: The number of times a coupon was successfully redeemed in sessions.
-          example: 12
-          type: number
     ExperimentVariantResultConfidence:
       properties:
         avgSessionValue:
@@ -38053,6 +38377,71 @@ components:
       - avgDiscountedSessionValue
       - avgItemsPerSession
       - avgSessionValue
+    ExperimentVariantResult:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 1
+          format: int64
+          type: integer
+        variantName:
+          description: The name of the variant.
+          example: Variant A
+          type: string
+        variantWeight:
+          description: The weight of the variant.
+          example: 50
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. The variant\
+            \ with `order: 0` is the baseline (primary) variant."
+          example: 0
+          format: int64
+          minimum: 0
+          type: integer
+        isWinner:
+          description: Calculated flag if the variant is the winner.
+          example: true
+          type: boolean
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`). Absent for the baseline variant\
+            \ itself."
+        totalRevenue:
+          description: "The total, pre-discount value of all items purchased in a\
+            \ customer session."
+          example: 100
+          type: number
+        sessionsCount:
+          description: The number of all closed sessions.
+          example: 100
+          type: number
+        avgItemsPerSession:
+          description: The number of items from sessions divided by the number of
+            sessions.
+          example: 100
+          type: number
+        avgSessionValue:
+          description: "The gross average order value (AOV), calculated by dividing\
+            \ the revenue value by the number of sessions."
+          example: 100
+          type: number
+        avgDiscountedSessionValue:
+          description: "The net average order value (AOV), calculated by dividing\
+            \ the discounted revenue value by the number of sessions."
+          example: 100
+          type: number
+        totalDiscounts:
+          description: The total value of discounts given for cart items in sessions.
+          example: 10
+          type: number
+        couponsCount:
+          description: The number of times a coupon was successfully redeemed in sessions.
+          example: 12
+          type: number
     ExperimentResults:
       properties:
         variants:
@@ -38061,7 +38450,13 @@ components:
           type: array
           default: null
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use the `confidence` property of each `ExperimentVariantResult`\
+            \ instead. Still returned for backwards compatibility, but only contains\
+            \ the confidence of the variant with `order: 1` relative to the baseline\
+            \ variant (`order: 0`). Confidence for any other variants is not included."
       required:
       - confidence
       - variants
@@ -38463,6 +38858,29 @@ components:
       - metrics
       - reason
       - totalSegmentsTested
+    ExperimentVariantConfidence:
+      properties:
+        variantId:
+          description: The ID of the variant.
+          example: 2
+          format: int64
+          type: integer
+        order:
+          description: "The position of this variant in the experiment. Always ≥ 1\
+            \ since the baseline variant (`order: 0`) is excluded from this array."
+          example: 1
+          format: int64
+          minimum: 1
+          type: integer
+        confidence:
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          description: "The statistical confidence of this variant's performance relative\
+            \ to the baseline variant (`order: 0`)."
+      required:
+      - confidence
+      - order
+      - variantId
     ExperimentConfidenceTimelineDataPoint:
       properties:
         date:
@@ -38471,7 +38889,20 @@ components:
           format: date-time
           type: string
         confidence:
-          $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          allOf:
+          - $ref: "#/components/schemas/ExperimentVariantResultConfidence"
+          deprecated: true
+          description: "**Deprecated.** Use `variantConfidences` instead. Still returned\
+            \ for backwards compatibility, but only covers the baseline variant and\
+            \ the first test variant. Confidence for any other variants is not included."
+        variantConfidences:
+          description: "Per-variant confidence relative to the baseline variant (`order:\
+            \ 0`), with one entry per test variant. Empty until there is sufficient\
+            \ data for all test variants."
+          items:
+            $ref: "#/components/schemas/ExperimentVariantConfidence"
+          type: array
+          default: null
       required:
       - confidence
       - date
@@ -40118,7 +40549,22 @@ components:
             format: int64
             type: integer
           action:
-            description: The limitable action of the limit counter.
+            description: |
+              The limitable action of the limit counter. For example:
+              - `setDiscount`
+              - `setDiscountEffect`
+              - `createCoupon`
+              - `redeemCoupon`
+              - `createReferral`
+              - `redeemReferral`
+              - `createLoyaltyPoints`
+              - `createLoyaltyPointsEffect`
+              - `redeemLoyaltyPoints`
+              - `redeemLoyaltyPointsEffect`
+              - `awardGiveaway`
+              - `customEffect`
+              - `callApi`
+              - `addFreeItemEffect`
             example: setDiscount
             type: string
           profileId:
@@ -47595,6 +48041,98 @@ components:
       required:
       - accessToken
       - integrationHubUrl
+    IntegrationHubExpiringPointsJobParams:
+      description: |
+        The parameters of an `expiring_points` job. The job processes the events in the window `(after, before]`: `after` is exclusive and `before` is inclusive.
+      properties:
+        loyaltyProgramId:
+          description: The ID of the loyalty program the job runs for.
+          example: 12
+          format: int64
+          type: integer
+        subledgerId:
+          description: |
+            The ID of the subledger the job runs for. When not set, the job runs for all subledgers. An empty string selects the main ledger.
+          example: subledger1
+          type: string
+        minimumPoints:
+          default: 0
+          description: |
+            Only ledger entries with more than this number of points are included. Defaults to 0.
+          example: 100
+          minimum: 0
+          type: number
+        after:
+          description: The exclusive lower bound of the event window.
+          example: 2026-12-01T00:00:00Z
+          format: date-time
+          type: string
+        before:
+          description: |
+            The inclusive upper bound of the event window. Must be later than `after`.
+          example: 2026-12-31T23:59:59Z
+          format: date-time
+          type: string
+      required:
+      - after
+      - before
+      - loyaltyProgramId
+    IntegrationHubJobParams:
+      allOf:
+      - $ref: "#/components/schemas/IntegrationHubExpiringPointsJobParams"
+      description: The job type specific parameters. The `type` of the job picks the
+        shape of the parameters.
+    NewIntegrationHubJob:
+      description: |
+        The parameters of an asynchronous integration hub delivery job. The `type` field picks the job type and the shape of `params`.
+      properties:
+        type:
+          description: The type of integration hub job.
+          enum:
+          - expiring_points
+          example: expiring_points
+          type: string
+        batchSize:
+          default: 1000
+          description: The number of events processed per batch.
+          example: 1000
+          format: int64
+          minimum: 1
+          type: integer
+        params:
+          $ref: "#/components/schemas/IntegrationHubJobParams"
+      required:
+      - params
+      - type
+    IntegrationHubJobCreated:
+      properties:
+        jobId:
+          description: The ID of the created job. Use it to check the status of the
+            job.
+          example: 1234
+          format: int64
+          type: integer
+      required:
+      - jobId
+    IntegrationHubJobStatus:
+      properties:
+        status:
+          description: The status of the job.
+          enum:
+          - queued
+          - in_progress
+          - done
+          - failed
+          example: in_progress
+          type: string
+        eventCount:
+          description: |
+            The number of events the job emitted. Only set when `status` is `done`, and `0` when the job found no events.
+          example: 250
+          format: int64
+          type: integer
+      required:
+      - status
     IntegrationHubInstance:
       properties:
         instanceId:
@@ -49939,40 +50477,81 @@ components:
       example: active_customer_profiles
       type: string
       x-generate-enum-go: true
-    ExportJobDestination:
+    ExportJobDestinationCompression:
+      default: none
+      description: Compression applied to the exported file.
+      enum:
+      - zip
+      - gzip
+      - none
+      example: gzip
+      type: string
+      x-generate-enum-go: true
+    ExportJobDestinationFile:
       properties:
         type:
-          description: Destination type can be Google Cloud Storage (gcs) or file.
+          description: Identifies a local file destination.
           enum:
-          - gcs
           - file
-          example: gcs
           type: string
-          x-generate-enum-go: true
         compression:
-          default: none
-          description: Compression applied to the exported file.
-          enum:
-          - zip
-          - gzip
-          - none
-          example: gzip
-          type: string
-          x-generate-enum-go: true
+          $ref: "#/components/schemas/ExportJobDestinationCompression"
         path:
-          description: Directory on the exporter host where the file is written. Required
-            for file destinations; must be omitted for gcs.
+          description: Directory on the exporter host where the file is written.
           example: exports/loyalty
           maxLength: 255
           pattern: "^/?[A-Za-z0-9_-][A-Za-z0-9._/-]*$"
           type: string
+      required:
+      - path
+      - type
+    ExportJobDestinationGCS:
+      properties:
+        type:
+          description: Identifies a Google Cloud Storage destination.
+          enum:
+          - gcs
+          type: string
+        compression:
+          $ref: "#/components/schemas/ExportJobDestinationCompression"
         bucket:
-          description: GCS bucket name for storage. Absent for file.
+          description: Google Cloud Storage bucket where the export is written.
           example: acme-exports
           pattern: "^[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]$"
           type: string
       required:
+      - bucket
       - type
+    ExportJobDestinationS3:
+      properties:
+        type:
+          description: Identifies an Amazon S3 destination.
+          enum:
+          - s3
+          type: string
+        compression:
+          $ref: "#/components/schemas/ExportJobDestinationCompression"
+        bucket:
+          description: Amazon S3 bucket where the export is written.
+          example: client-exports
+          pattern: "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"
+          type: string
+      required:
+      - bucket
+      - type
+    ExportJobDestination:
+      description: Identifies where an export job writes its output. The `type` field
+        selects the destination.
+      discriminator:
+        mapping:
+          file: "#/components/schemas/ExportJobDestinationFile"
+          gcs: "#/components/schemas/ExportJobDestinationGCS"
+          s3: "#/components/schemas/ExportJobDestinationS3"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/ExportJobDestinationFile"
+      - $ref: "#/components/schemas/ExportJobDestinationGCS"
+      - $ref: "#/components/schemas/ExportJobDestinationS3"
     NewExportJob:
       properties:
         type:
@@ -50982,6 +51561,34 @@ components:
       - Data
       - NotificationType
       - TotalResultSize
+    LoyaltyTransactionReference:
+      description: "An addition transaction referenced by a deduction, with the points\
+        \ taken from it."
+      properties:
+        TransactionUUID:
+          description: The identifier of the addition transaction in the loyalty ledger.
+          example: 1a6a7599-2622-4489-9034-5a62da3944e0
+          format: uuid
+          type: string
+        Amount:
+          description: The number of points deducted from this addition transaction.
+          example: 50
+          type: number
+        Created:
+          description: The timestamp when the addition transaction was created.
+          example: 2026-01-10T09:00:00Z
+          format: date-time
+          type: string
+        ExpiryDate:
+          description: "The expiry date of the points in the addition transaction.\
+            \ This property is \nreturned only when the points have an expiry date.\n"
+          example: 2026-12-31T23:59:59Z
+          format: date-time
+          type: string
+      required:
+      - Amount
+      - Created
+      - TransactionUUID
     LoyaltyPointsAddedDeductedNotification:
       properties:
         EmployeeName:
@@ -51081,6 +51688,21 @@ components:
             **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
           example: 30D
           type: string
+        ReferenceTransactions:
+          description: "The addition transactions from which points were subtracted\
+            \ in the points \ndeduction, in the order that the transactions were used.\
+            \ This property is \nreturned only for deductions.\n"
+          items:
+            $ref: "#/components/schemas/LoyaltyTransactionReference"
+          type: array
+          default: null
+        NegativeAmount:
+          description: "The number of deducted points that exceeded the active points\
+            \ balance \nand were recorded as negative points. This property is returned\
+            \ only when \nnegative points are enabled and the deduction created negative\
+            \ points.\n"
+          example: 50
+          type: number
       required:
       - Amount
       - EmployeeName
@@ -51836,6 +52458,14 @@ components:
             **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
           example: 30D
           type: string
+        ReferenceTransactions:
+          description: "The addition transactions from which points were subtracted\
+            \ in the points \ndeduction, in the order that the transactions were used.\
+            \ This property is \nreturned only for deductions.\n"
+          items:
+            $ref: "#/components/schemas/LoyaltyTransactionReference"
+          type: array
+          default: null
       required:
       - Amount
       - CardIdentifier
@@ -58386,6 +59016,27 @@ components:
         type: number
       - example: "{{$Session.CartTotal * 0.1}}"
         type: string
+    UpdateTierBlock_1_program:
+      description: The loyalty program of the tier.
+      properties:
+        id:
+          description: The ID of the loyalty program.
+          example: 10
+          format: int64
+          type: integer
+        name:
+          description: The internal name of the loyalty program.
+          example: MainProgram
+          readOnly: true
+          type: string
+        title:
+          description: The display name of the loyalty program.
+          example: Main Loyalty Program
+          readOnly: true
+          type: string
+      readOnly: true
+      required:
+      - id
     SelectSelectorStep_from:
       description: The starting value of the selection. For the `many` operator this
         is the string `start` or `end`; for the `between` operator this is an integer

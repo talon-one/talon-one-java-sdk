@@ -11,7 +11,7 @@ Describes a part of the logic of the rule.
 |**id** | **String** | Unique identifier for this block. |  [optional] [readonly] |
 |**type** | **String** | Identifies the block variant and determines which additional properties are present in it. |  |
 |**tags** | **List&lt;String&gt;** | Semantic labels attached to this block. |  [optional] [readonly] |
-|**operator** | [**OperatorEnum**](#OperatorEnum) | An indicator of how the block compares its elements. |  |
+|**operator** | [**OperatorEnum**](#OperatorEnum) | The action to perform. |  |
 |**blocks** | [**List&lt;Block&gt;**](Block.md) | Child blocks evaluated according to the operator. |  |
 |**onFailure** | [**List&lt;Block&gt;**](Block.md) | Promotion blocks evaluated when this block fails or returns false. |  [optional] |
 |**onError** | **Map&lt;String, List&lt;Block&gt;&gt;** | Named error handlers evaluated when a specific error occurs. |  [optional] |
@@ -40,8 +40,8 @@ Describes a part of the logic of the rule.
 |**values** | [**LocationCheckAttributeBlock1Values**](LocationCheckAttributeBlock1Values.md) |  |  |
 |**count** | **Object** | The count threshold for this operator. |  |
 |**audience** | [**AudienceBlockReference**](AudienceBlockReference.md) | The audience to add the customer to or remove them from. |  |
-|**program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program whose balance points are deducted from. |  |
-|**subledger** | **String** | The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program&#39;s main ledger instead of a subledger. |  |
+|**program** | [**UpdateTierBlock1Program**](UpdateTierBlock1Program.md) |  |  |
+|**subledger** | **String** | The name of the subledger to update the tier in, if subledgers are enabled for the loyalty program. Can be empty if this block boosts the tier in the loyalty program&#39;s main ledger instead of a subledger. |  |
 |**balance** | [**BalanceEnum**](#BalanceEnum) | The type of balance to check:  - &#x60;current&#x60; is the sum of currently active points  - &#x60;pending&#x60; is the sum of pending points.  - &#x60;negative&#x60; is the sum of negative points. It cannot be used with a subledger.  - &#x60;tentativeCurrent&#x60; is the tentative points balance within the current open customer session. |  |
 |**redeem** | **Boolean** | When &#x60;true&#x60;, the referral code is redeemed. |  |
 |**achievement** | [**AchievementBlockReference**](AchievementBlockReference.md) | The achievement to check for. |  |
@@ -57,17 +57,18 @@ Describes a part of the logic of the rule.
 |**usageLimit** | [**CreateReferralBlock1UsageLimit**](CreateReferralBlock1UsageLimit.md) |  |  [optional] |
 |**discountLimit** | [**CreateCouponBlock1DiscountLimit**](CreateCouponBlock1DiscountLimit.md) |  |  [optional] |
 |**startDate** | **Object** | Timestamp at which the awarded points become active. Mutually exclusive with &#x60;awaitsActivation&#x60;. |  [optional] |
-|**expiryDate** | **Object** | Timestamp at which the awarded points expire. Mutually exclusive with &#x60;validityDuration&#x60;. |  [optional] |
+|**expiryDate** | **Object** | Expiration date of the loyalty tier boost. |  |
 |**attributes** | **Object** | Custom attributes associated with this referral code. |  [optional] |
 |**validCharacters** | **String** | Characters used to generate the random parts of a code. |  [optional] |
 |**pattern** | **String** | The pattern used to generate codes, such as coupon codes, referral codes, and loyalty cards. The character &#x60;#&#x60; is a placeholder and is replaced by a random character from the &#x60;validCharacters&#x60; set.  |  [optional] |
 |**friendId** | **String** | An optional integration ID of the friend&#39;s profile. |  |
 |**recipient** | [**RecipientEnum**](#RecipientEnum) | The customer profile that receives the points. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. |  |
 |**joinDate** | **Object** | The date and time the customer joins the program. Cannot be in the future. Accepts one of: - An absolute timestamp in RFC 3339 format (e.g. &#x60;2026-01-15T10:00:00Z&#x60;). - A reference to a value, such as &#x60;{{$Now}}&#x60; or an attribute. - A relative time: an object with a &#x60;baseline&#x60; time, a &#x60;duration&#x60;, and an &#x60;operator&#x60;   that is &#x60;laterBy&#x60; or &#x60;earlierBy&#x60;. - A rounded time: an object with a &#x60;baseline&#x60; time, a &#x60;unit&#x60; (such as &#x60;day&#x60;, &#x60;hour&#x60; or   &#x60;month&#x60;), and a &#x60;direction&#x60; that is &#x60;start&#x60; or &#x60;end&#x60;. The baseline must be a relative   time whose duration uses the same unit.  See the examples for each form. |  |
-|**tier** | [**TierBlockReference**](TierBlockReference.md) | The tier to check for. |  |
+|**tier** | [**TierBlockReference**](TierBlockReference.md) | The tier to update. |  |
 |**awaitsActivation** | **Boolean** | When &#x60;true&#x60;, the awarded points require manual or delayed activation before becoming active. Mutually exclusive with &#x60;startDate&#x60;. |  [optional] |
 |**validityDuration** | **String** | Relative duration (e.g. &#x60;30D&#x60;) after which the awarded points expire. Mutually exclusive with &#x60;expiryDate&#x60;. |  [optional] |
 |**pendingDuration** | **String** | Relative duration (e.g. &#x60;3D&#x60;) the awarded points remain pending before activation. |  [optional] |
+|**reason** | **String** | The reason for the tier update.  |  |
 
 
 
@@ -75,8 +76,7 @@ Describes a part of the logic of the rule.
 
 | Name | Value |
 |---- | -----|
-| MEMBER | &quot;member&quot; |
-| NOT_MEMBER_ | &quot;not(member)&quot; |
+| BOOST | &quot;boost&quot; |
 
 
 

@@ -21,8 +21,11 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
+import one.talon.model.LoyaltyTransactionReference;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -174,6 +177,22 @@ public class LoyaltyPointsAddedDeductedNotificationTest {
     @Test
     public void validityDurationTest() {
         // TODO: test validityDuration
+    }
+
+    /**
+     * Test the property 'referenceTransactions'
+     */
+    @Test
+    public void referenceTransactionsTest() {
+        // TODO: test referenceTransactions
+    }
+
+    /**
+     * Test the property 'negativeAmount'
+     */
+    @Test
+    public void negativeAmountTest() {
+        // TODO: test negativeAmount
     }
 
 }

@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>one.talon</groupId>
   <artifactId>talon-one-client</artifactId>
-  <version>26.25.01</version>
+  <version>26.26.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -52,7 +52,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "one.talon:talon-one-client:26.25.01"
+compile "one.talon:talon-one-client:26.26.0"
 ```
 
 ### Others
@@ -830,6 +830,7 @@ Class | Method | HTTP request | Description
 - [ExperimentSegmentInsights](docs/ExperimentSegmentInsights.md)
 - [ExperimentVariant](docs/ExperimentVariant.md)
 - [ExperimentVariantAllocation](docs/ExperimentVariantAllocation.md)
+- [ExperimentVariantConfidence](docs/ExperimentVariantConfidence.md)
 - [ExperimentVariantResult](docs/ExperimentVariantResult.md)
 - [ExperimentVariantResultConfidence](docs/ExperimentVariantResultConfidence.md)
 - [ExperimentVerdict](docs/ExperimentVerdict.md)
@@ -839,6 +840,10 @@ Class | Method | HTTP request | Description
 - [Export](docs/Export.md)
 - [ExportJob](docs/ExportJob.md)
 - [ExportJobDestination](docs/ExportJobDestination.md)
+- [ExportJobDestinationCompression](docs/ExportJobDestinationCompression.md)
+- [ExportJobDestinationFile](docs/ExportJobDestinationFile.md)
+- [ExportJobDestinationGCS](docs/ExportJobDestinationGCS.md)
+- [ExportJobDestinationS3](docs/ExportJobDestinationS3.md)
 - [ExportJobLog](docs/ExportJobLog.md)
 - [ExportJobLogResult](docs/ExportJobLogResult.md)
 - [ExportJobStatus](docs/ExportJobStatus.md)
@@ -951,12 +956,16 @@ Class | Method | HTTP request | Description
 - [IntegrationHubEventRecord](docs/IntegrationHubEventRecord.md)
 - [IntegrationHubEventStatusUpdate](docs/IntegrationHubEventStatusUpdate.md)
 - [IntegrationHubEventType](docs/IntegrationHubEventType.md)
+- [IntegrationHubExpiringPointsJobParams](docs/IntegrationHubExpiringPointsJobParams.md)
 - [IntegrationHubFlow](docs/IntegrationHubFlow.md)
 - [IntegrationHubFlowConfig](docs/IntegrationHubFlowConfig.md)
 - [IntegrationHubFlowConfigResponse](docs/IntegrationHubFlowConfigResponse.md)
 - [IntegrationHubFlowResponse](docs/IntegrationHubFlowResponse.md)
 - [IntegrationHubFlowWithConfig](docs/IntegrationHubFlowWithConfig.md)
 - [IntegrationHubInstance](docs/IntegrationHubInstance.md)
+- [IntegrationHubJobCreated](docs/IntegrationHubJobCreated.md)
+- [IntegrationHubJobParams](docs/IntegrationHubJobParams.md)
+- [IntegrationHubJobStatus](docs/IntegrationHubJobStatus.md)
 - [IntegrationHubPaginatedEventPayload](docs/IntegrationHubPaginatedEventPayload.md)
 - [IntegrationHubPaginatedEventPayloadDataInner](docs/IntegrationHubPaginatedEventPayloadDataInner.md)
 - [IntegrationProfileEntity](docs/IntegrationProfileEntity.md)
@@ -1048,6 +1057,7 @@ Class | Method | HTTP request | Description
 - [LoyaltyProgramTransaction](docs/LoyaltyProgramTransaction.md)
 - [LoyaltySubLedger](docs/LoyaltySubLedger.md)
 - [LoyaltyTier](docs/LoyaltyTier.md)
+- [LoyaltyTransactionReference](docs/LoyaltyTransactionReference.md)
 - [MCPCompleteOAuthSession](docs/MCPCompleteOAuthSession.md)
 - [MCPKey](docs/MCPKey.md)
 - [MCPOAuthClient](docs/MCPOAuthClient.md)
@@ -1124,6 +1134,7 @@ Class | Method | HTTP request | Description
 - [NewExternalInvitation](docs/NewExternalInvitation.md)
 - [NewGiveawaysPool](docs/NewGiveawaysPool.md)
 - [NewIntegrationHubCoupons](docs/NewIntegrationHubCoupons.md)
+- [NewIntegrationHubJob](docs/NewIntegrationHubJob.md)
 - [NewInternalAudience](docs/NewInternalAudience.md)
 - [NewInvitation](docs/NewInvitation.md)
 - [NewInviteEmail](docs/NewInviteEmail.md)
@@ -1427,6 +1438,8 @@ Class | Method | HTTP request | Description
 - [UpdateRole](docs/UpdateRole.md)
 - [UpdateStore](docs/UpdateStore.md)
 - [UpdateSupportRequest](docs/UpdateSupportRequest.md)
+- [UpdateTierBlock](docs/UpdateTierBlock.md)
+- [UpdateTierBlock1Program](docs/UpdateTierBlock1Program.md)
 - [UpdateUser](docs/UpdateUser.md)
 - [UseRewardEffectProps](docs/UseRewardEffectProps.md)
 - [User](docs/User.md)

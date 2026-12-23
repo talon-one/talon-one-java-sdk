@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import one.talon.model.LoyaltyTransactionReference;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -192,6 +193,14 @@ public class LoyaltyCardPointsAddedDeductedNotificationTest {
     @Test
     public void validityDurationTest() {
         // TODO: test validityDuration
+    }
+
+    /**
+     * Test the property 'referenceTransactions'
+     */
+    @Test
+    public void referenceTransactionsTest() {
+        // TODO: test referenceTransactions
     }
 
 }

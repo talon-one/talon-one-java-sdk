@@ -391,6 +391,7 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
+docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -400,6 +401,10 @@ docs/ExpiringPointsData.md
 docs/Export.md
 docs/ExportJob.md
 docs/ExportJobDestination.md
+docs/ExportJobDestinationCompression.md
+docs/ExportJobDestinationFile.md
+docs/ExportJobDestinationGCS.md
+docs/ExportJobDestinationS3.md
 docs/ExportJobLog.md
 docs/ExportJobLogResult.md
 docs/ExportJobStatus.md
@@ -513,12 +518,16 @@ docs/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.md
 docs/IntegrationHubEventRecord.md
 docs/IntegrationHubEventStatusUpdate.md
 docs/IntegrationHubEventType.md
+docs/IntegrationHubExpiringPointsJobParams.md
 docs/IntegrationHubFlow.md
 docs/IntegrationHubFlowConfig.md
 docs/IntegrationHubFlowConfigResponse.md
 docs/IntegrationHubFlowResponse.md
 docs/IntegrationHubFlowWithConfig.md
 docs/IntegrationHubInstance.md
+docs/IntegrationHubJobCreated.md
+docs/IntegrationHubJobParams.md
+docs/IntegrationHubJobStatus.md
 docs/IntegrationHubPaginatedEventPayload.md
 docs/IntegrationHubPaginatedEventPayloadDataInner.md
 docs/IntegrationProfileEntity.md
@@ -610,6 +619,7 @@ docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
 docs/LoyaltySubLedger.md
 docs/LoyaltyTier.md
+docs/LoyaltyTransactionReference.md
 docs/MCPCompleteOAuthSession.md
 docs/MCPKey.md
 docs/MCPOAuthClient.md
@@ -687,6 +697,7 @@ docs/NewExportJob.md
 docs/NewExternalInvitation.md
 docs/NewGiveawaysPool.md
 docs/NewIntegrationHubCoupons.md
+docs/NewIntegrationHubJob.md
 docs/NewInternalAudience.md
 docs/NewInvitation.md
 docs/NewInviteEmail.md
@@ -990,6 +1001,8 @@ docs/UpdateRiskNotification.md
 docs/UpdateRole.md
 docs/UpdateStore.md
 docs/UpdateSupportRequest.md
+docs/UpdateTierBlock.md
+docs/UpdateTierBlock1Program.md
 docs/UpdateUser.md
 docs/UseRewardEffectProps.md
 docs/User.md
@@ -1419,6 +1432,7 @@ src/main/java/one/talon/model/ExperimentSegmentInsightVariant.java
 src/main/java/one/talon/model/ExperimentSegmentInsights.java
 src/main/java/one/talon/model/ExperimentVariant.java
 src/main/java/one/talon/model/ExperimentVariantAllocation.java
+src/main/java/one/talon/model/ExperimentVariantConfidence.java
 src/main/java/one/talon/model/ExperimentVariantResult.java
 src/main/java/one/talon/model/ExperimentVariantResultConfidence.java
 src/main/java/one/talon/model/ExperimentVerdict.java
@@ -1428,6 +1442,10 @@ src/main/java/one/talon/model/ExpiringPointsData.java
 src/main/java/one/talon/model/Export.java
 src/main/java/one/talon/model/ExportJob.java
 src/main/java/one/talon/model/ExportJobDestination.java
+src/main/java/one/talon/model/ExportJobDestinationCompression.java
+src/main/java/one/talon/model/ExportJobDestinationFile.java
+src/main/java/one/talon/model/ExportJobDestinationGCS.java
+src/main/java/one/talon/model/ExportJobDestinationS3.java
 src/main/java/one/talon/model/ExportJobLog.java
 src/main/java/one/talon/model/ExportJobLogResult.java
 src/main/java/one/talon/model/ExportJobStatus.java
@@ -1540,12 +1558,16 @@ src/main/java/one/talon/model/IntegrationHubEventPayloadLoyaltyProfileBasedTierU
 src/main/java/one/talon/model/IntegrationHubEventRecord.java
 src/main/java/one/talon/model/IntegrationHubEventStatusUpdate.java
 src/main/java/one/talon/model/IntegrationHubEventType.java
+src/main/java/one/talon/model/IntegrationHubExpiringPointsJobParams.java
 src/main/java/one/talon/model/IntegrationHubFlow.java
 src/main/java/one/talon/model/IntegrationHubFlowConfig.java
 src/main/java/one/talon/model/IntegrationHubFlowConfigResponse.java
 src/main/java/one/talon/model/IntegrationHubFlowResponse.java
 src/main/java/one/talon/model/IntegrationHubFlowWithConfig.java
 src/main/java/one/talon/model/IntegrationHubInstance.java
+src/main/java/one/talon/model/IntegrationHubJobCreated.java
+src/main/java/one/talon/model/IntegrationHubJobParams.java
+src/main/java/one/talon/model/IntegrationHubJobStatus.java
 src/main/java/one/talon/model/IntegrationHubPaginatedEventPayload.java
 src/main/java/one/talon/model/IntegrationHubPaginatedEventPayloadDataInner.java
 src/main/java/one/talon/model/IntegrationProfileEntity.java
@@ -1637,6 +1659,7 @@ src/main/java/one/talon/model/LoyaltyProgramLedgers.java
 src/main/java/one/talon/model/LoyaltyProgramTransaction.java
 src/main/java/one/talon/model/LoyaltySubLedger.java
 src/main/java/one/talon/model/LoyaltyTier.java
+src/main/java/one/talon/model/LoyaltyTransactionReference.java
 src/main/java/one/talon/model/MCPCompleteOAuthSession.java
 src/main/java/one/talon/model/MCPKey.java
 src/main/java/one/talon/model/MCPOAuthClient.java
@@ -1713,6 +1736,7 @@ src/main/java/one/talon/model/NewExportJob.java
 src/main/java/one/talon/model/NewExternalInvitation.java
 src/main/java/one/talon/model/NewGiveawaysPool.java
 src/main/java/one/talon/model/NewIntegrationHubCoupons.java
+src/main/java/one/talon/model/NewIntegrationHubJob.java
 src/main/java/one/talon/model/NewInternalAudience.java
 src/main/java/one/talon/model/NewInvitation.java
 src/main/java/one/talon/model/NewInviteEmail.java
@@ -2016,6 +2040,8 @@ src/main/java/one/talon/model/UpdateRiskNotification.java
 src/main/java/one/talon/model/UpdateRole.java
 src/main/java/one/talon/model/UpdateStore.java
 src/main/java/one/talon/model/UpdateSupportRequest.java
+src/main/java/one/talon/model/UpdateTierBlock.java
+src/main/java/one/talon/model/UpdateTierBlock1Program.java
 src/main/java/one/talon/model/UpdateUser.java
 src/main/java/one/talon/model/UseRewardEffectProps.java
 src/main/java/one/talon/model/User.java
@@ -2418,6 +2444,7 @@ src/test/java/one/talon/model/ExperimentSegmentInsightVariantTest.java
 src/test/java/one/talon/model/ExperimentSegmentInsightsTest.java
 src/test/java/one/talon/model/ExperimentTest.java
 src/test/java/one/talon/model/ExperimentVariantAllocationTest.java
+src/test/java/one/talon/model/ExperimentVariantConfidenceTest.java
 src/test/java/one/talon/model/ExperimentVariantResultConfidenceTest.java
 src/test/java/one/talon/model/ExperimentVariantResultTest.java
 src/test/java/one/talon/model/ExperimentVariantTest.java
@@ -2425,6 +2452,10 @@ src/test/java/one/talon/model/ExperimentVerdictResponseTest.java
 src/test/java/one/talon/model/ExperimentVerdictTest.java
 src/test/java/one/talon/model/ExpiringCardPointsDataTest.java
 src/test/java/one/talon/model/ExpiringPointsDataTest.java
+src/test/java/one/talon/model/ExportJobDestinationCompressionTest.java
+src/test/java/one/talon/model/ExportJobDestinationFileTest.java
+src/test/java/one/talon/model/ExportJobDestinationGCSTest.java
+src/test/java/one/talon/model/ExportJobDestinationS3Test.java
 src/test/java/one/talon/model/ExportJobDestinationTest.java
 src/test/java/one/talon/model/ExportJobLogResultTest.java
 src/test/java/one/talon/model/ExportJobLogTest.java
@@ -2540,12 +2571,16 @@ src/test/java/one/talon/model/IntegrationHubEventPayloadLoyaltyProfileBasedTierU
 src/test/java/one/talon/model/IntegrationHubEventRecordTest.java
 src/test/java/one/talon/model/IntegrationHubEventStatusUpdateTest.java
 src/test/java/one/talon/model/IntegrationHubEventTypeTest.java
+src/test/java/one/talon/model/IntegrationHubExpiringPointsJobParamsTest.java
 src/test/java/one/talon/model/IntegrationHubFlowConfigResponseTest.java
 src/test/java/one/talon/model/IntegrationHubFlowConfigTest.java
 src/test/java/one/talon/model/IntegrationHubFlowResponseTest.java
 src/test/java/one/talon/model/IntegrationHubFlowTest.java
 src/test/java/one/talon/model/IntegrationHubFlowWithConfigTest.java
 src/test/java/one/talon/model/IntegrationHubInstanceTest.java
+src/test/java/one/talon/model/IntegrationHubJobCreatedTest.java
+src/test/java/one/talon/model/IntegrationHubJobParamsTest.java
+src/test/java/one/talon/model/IntegrationHubJobStatusTest.java
 src/test/java/one/talon/model/IntegrationHubPaginatedEventPayloadDataInnerTest.java
 src/test/java/one/talon/model/IntegrationHubPaginatedEventPayloadTest.java
 src/test/java/one/talon/model/IntegrationProfileEntityTest.java
@@ -2637,6 +2672,7 @@ src/test/java/one/talon/model/LoyaltyProgramTransactionTest.java
 src/test/java/one/talon/model/LoyaltySubLedgerTest.java
 src/test/java/one/talon/model/LoyaltyTest.java
 src/test/java/one/talon/model/LoyaltyTierTest.java
+src/test/java/one/talon/model/LoyaltyTransactionReferenceTest.java
 src/test/java/one/talon/model/MCPCompleteOAuthSessionTest.java
 src/test/java/one/talon/model/MCPKeyTest.java
 src/test/java/one/talon/model/MCPOAuthClientTest.java
@@ -2713,6 +2749,7 @@ src/test/java/one/talon/model/NewExportJobTest.java
 src/test/java/one/talon/model/NewExternalInvitationTest.java
 src/test/java/one/talon/model/NewGiveawaysPoolTest.java
 src/test/java/one/talon/model/NewIntegrationHubCouponsTest.java
+src/test/java/one/talon/model/NewIntegrationHubJobTest.java
 src/test/java/one/talon/model/NewInternalAudienceTest.java
 src/test/java/one/talon/model/NewInvitationTest.java
 src/test/java/one/talon/model/NewInviteEmailTest.java
@@ -3016,6 +3053,8 @@ src/test/java/one/talon/model/UpdateRiskNotificationTest.java
 src/test/java/one/talon/model/UpdateRoleTest.java
 src/test/java/one/talon/model/UpdateStoreTest.java
 src/test/java/one/talon/model/UpdateSupportRequestTest.java
+src/test/java/one/talon/model/UpdateTierBlock1ProgramTest.java
+src/test/java/one/talon/model/UpdateTierBlockTest.java
 src/test/java/one/talon/model/UpdateUserTest.java
 src/test/java/one/talon/model/UseRewardEffectPropsTest.java
 src/test/java/one/talon/model/UserEntityTest.java

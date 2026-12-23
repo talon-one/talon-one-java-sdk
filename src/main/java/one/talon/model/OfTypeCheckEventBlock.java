@@ -50,12 +50,77 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * A variant of &#x60;CheckEventBlock&#x60; for the &#x60;ofType&#x60; operator, which checks the type of the event.
+ * OfTypeCheckEventBlock
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class OfTypeCheckEventBlock {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
+
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  @javax.annotation.Nullable
+  private String id;
+
+  /**
+   * A block discriminator of type &#x60;checkEvent&#x60;.
+   */
+  @JsonAdapter(TypeEnum.Adapter.class)
+  public enum TypeEnum {
+    CHECK_EVENT("checkEvent");
+
+    private String value;
+
+    TypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TypeEnum fromValue(String value) {
+      for (TypeEnum b : TypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<TypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TYPE = "type";
+  @SerializedName(SERIALIZED_NAME_TYPE)
+  @javax.annotation.Nonnull
+  private TypeEnum type;
+
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags;
 
   /**
    * The operator applied to the event. Must be &#x60;ofType&#x60;.
@@ -109,7 +174,7 @@ public class OfTypeCheckEventBlock {
 
   public static final String SERIALIZED_NAME_OPERATOR = "operator";
   @SerializedName(SERIALIZED_NAME_OPERATOR)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private OperatorEnum operator;
 
   public static final String SERIALIZED_NAME_EVENT_TYPE = "eventType";
@@ -122,10 +187,69 @@ public class OfTypeCheckEventBlock {
   @javax.annotation.Nullable
   private List<Block> matchers;
 
+  public static final String SERIALIZED_NAME_ON_FAILURE = "onFailure";
+  @SerializedName(SERIALIZED_NAME_ON_FAILURE)
+  @javax.annotation.Nullable
+  private List<Block> onFailure;
+
   public OfTypeCheckEventBlock() {
   }
 
-  public OfTypeCheckEventBlock operator(@javax.annotation.Nullable OperatorEnum operator) {
+  public OfTypeCheckEventBlock(
+     String id, 
+     List<String> tags
+  ) {
+    this();
+    this.id = id;
+    this.markPropertyAsSet(SERIALIZED_NAME_ID);
+    this.tags = tags;
+    this.markPropertyAsSet(SERIALIZED_NAME_TAGS);
+  }
+
+  /**
+   * Unique identifier for this block.
+   * @return id
+   */
+  @javax.annotation.Nullable
+  public String getId() {
+    return id;
+  }
+
+
+
+  public OfTypeCheckEventBlock type(@javax.annotation.Nonnull TypeEnum type) {
+    this.type = type;
+    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
+    return this;
+  }
+
+  /**
+   * A block discriminator of type &#x60;checkEvent&#x60;.
+   * @return type
+   */
+  @javax.annotation.Nonnull
+  public TypeEnum getType() {
+    return type;
+  }
+
+  public void setType(@javax.annotation.Nonnull TypeEnum type) {
+    this.type = type;
+    this.markPropertyAsSet(SERIALIZED_NAME_TYPE);
+  }
+
+
+  /**
+   * Semantic labels attached to this block.
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+
+
+  public OfTypeCheckEventBlock operator(@javax.annotation.Nonnull OperatorEnum operator) {
     this.operator = operator;
     this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
     return this;
@@ -135,12 +259,12 @@ public class OfTypeCheckEventBlock {
    * The operator applied to the event. Must be &#x60;ofType&#x60;.
    * @return operator
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public OperatorEnum getOperator() {
     return operator;
   }
 
-  public void setOperator(@javax.annotation.Nullable OperatorEnum operator) {
+  public void setOperator(@javax.annotation.Nonnull OperatorEnum operator) {
     this.operator = operator;
     this.markPropertyAsSet(SERIALIZED_NAME_OPERATOR);
   }
@@ -194,6 +318,36 @@ public class OfTypeCheckEventBlock {
   public void setMatchers(@javax.annotation.Nullable List<Block> matchers) {
     this.matchers = matchers;
     this.markPropertyAsSet(SERIALIZED_NAME_MATCHERS);
+  }
+
+
+  public OfTypeCheckEventBlock onFailure(@javax.annotation.Nullable List<Block> onFailure) {
+    this.onFailure = onFailure;
+    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
+    return this;
+  }
+
+  public OfTypeCheckEventBlock addOnFailureItem(Block onFailureItem) {
+    if (this.onFailure == null) {
+      this.onFailure = new ArrayList<>();
+    }
+    this.onFailure.add(onFailureItem);
+    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
+    return this;
+  }
+
+  /**
+   * Promotion blocks evaluated when this block fails or returns false.
+   * @return onFailure
+   */
+  @javax.annotation.Nullable
+  public List<Block> getOnFailure() {
+    return onFailure;
+  }
+
+  public void setOnFailure(@javax.annotation.Nullable List<Block> onFailure) {
+    this.onFailure = onFailure;
+    this.markPropertyAsSet(SERIALIZED_NAME_ON_FAILURE);
   }
 
   /**
@@ -266,24 +420,32 @@ public class OfTypeCheckEventBlock {
       return false;
     }
     OfTypeCheckEventBlock ofTypeCheckEventBlock = (OfTypeCheckEventBlock) o;
-    return Objects.equals(this.operator, ofTypeCheckEventBlock.operator) &&
+    return Objects.equals(this.id, ofTypeCheckEventBlock.id) &&
+        Objects.equals(this.type, ofTypeCheckEventBlock.type) &&
+        Objects.equals(this.tags, ofTypeCheckEventBlock.tags) &&
+        Objects.equals(this.operator, ofTypeCheckEventBlock.operator) &&
         Objects.equals(this.eventType, ofTypeCheckEventBlock.eventType) &&
-        Objects.equals(this.matchers, ofTypeCheckEventBlock.matchers)&&
+        Objects.equals(this.matchers, ofTypeCheckEventBlock.matchers) &&
+        Objects.equals(this.onFailure, ofTypeCheckEventBlock.onFailure)&&
         Objects.equals(this.additionalProperties, ofTypeCheckEventBlock.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(operator, eventType, matchers, additionalProperties);
+    return Objects.hash(id, type, tags, operator, eventType, matchers, onFailure, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OfTypeCheckEventBlock {\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    operator: ").append(toIndentedString(operator)).append("\n");
     sb.append("    eventType: ").append(toIndentedString(eventType)).append("\n");
     sb.append("    matchers: ").append(toIndentedString(matchers)).append("\n");
+    sb.append("    onFailure: ").append(toIndentedString(onFailure)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -303,10 +465,10 @@ public class OfTypeCheckEventBlock {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("operator", "eventType", "matchers"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "type", "tags", "operator", "eventType", "matchers", "onFailure"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("eventType"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("type", "operator", "eventType"));
   }
 
   /**
@@ -329,13 +491,23 @@ public class OfTypeCheckEventBlock {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) && !jsonObj.get("operator").isJsonPrimitive()) {
+      if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+      }
+      if (!jsonObj.get("type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+      }
+      // validate the required field `type`
+      TypeEnum.validateJsonElement(jsonObj.get("type"));
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
+      }
+      if (!jsonObj.get("operator").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `operator` to be a primitive type in the JSON string but got `%s`", jsonObj.get("operator").toString()));
       }
-      // validate the optional field `operator`
-      if (jsonObj.get("operator") != null && !jsonObj.get("operator").isJsonNull()) {
-        OperatorEnum.validateJsonElement(jsonObj.get("operator"));
-      }
+      // validate the required field `operator`
+      OperatorEnum.validateJsonElement(jsonObj.get("operator"));
       if (!jsonObj.get("eventType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `eventType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("eventType").toString()));
       }
@@ -350,6 +522,20 @@ public class OfTypeCheckEventBlock {
           // validate the optional field `matchers` (array)
           for (int i = 0; i < jsonArraymatchers.size(); i++) {
             Block.validateJsonElement(jsonArraymatchers.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("onFailure") != null && !jsonObj.get("onFailure").isJsonNull()) {
+        JsonArray jsonArrayonFailure = jsonObj.getAsJsonArray("onFailure");
+        if (jsonArrayonFailure != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("onFailure").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `onFailure` to be an array in the JSON string but got `%s`", jsonObj.get("onFailure").toString()));
+          }
+
+          // validate the optional field `onFailure` (array)
+          for (int i = 0; i < jsonArrayonFailure.size(); i++) {
+            Block.validateJsonElement(jsonArrayonFailure.get(i));
           };
         }
       }
