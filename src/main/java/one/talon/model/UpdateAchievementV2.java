@@ -53,7 +53,7 @@ import one.talon.JSON;
 /**
  * UpdateAchievementV2
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.29.0")
 public class UpdateAchievementV2 {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -143,7 +143,7 @@ public class UpdateAchievementV2 {
   private RecurrencePolicyEnum recurrencePolicy;
 
   /**
-   * The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule. 
+   * The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule.  **Note**: When &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, &#x60;activationPolicy&#x60; must be &#x60;user_action&#x60;. 
    */
   @JsonAdapter(ActivationPolicyEnum.Adapter.class)
   public enum ActivationPolicyEnum {
@@ -313,7 +313,7 @@ public class UpdateAchievementV2 {
   }
 
   /**
-   * The relative duration after which the achievement ends and resets for a particular customer profile.  **Note**: The &#x60;period&#x60; does not start when the achievement is created.  The period is a **positive real number** followed by one letter indicating the time unit.  Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.  Available units:  - &#x60;s&#x60;: seconds - &#x60;m&#x60;: minutes - &#x60;h&#x60;: hours - &#x60;D&#x60;: days - &#x60;W&#x60;: weeks - &#x60;M&#x60;: months - &#x60;Y&#x60;: years  You can also round certain units down to the beginning of period and up to the end of period.: - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day. Example: &#x60;30D_D&#x60; - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year. Example: &#x60;23W_U&#x60;  **Note**: You can either use the round down and round up option or set an absolute period. 
+   * The relative duration after which the achievement ends and resets for a particular customer profile.  **Note**: The &#x60;period&#x60; does not start when the achievement is created.  The period is a **positive real number** followed by one letter indicating the time unit.  Examples: &#x60;30s&#x60;, &#x60;40m&#x60;, &#x60;1h&#x60;, &#x60;5D&#x60;, &#x60;7W&#x60;, &#x60;10M&#x60;, &#x60;15Y&#x60;.  Available units:  - &#x60;s&#x60;: seconds - &#x60;m&#x60;: minutes - &#x60;h&#x60;: hours - &#x60;D&#x60;: days - &#x60;W&#x60;: weeks - &#x60;M&#x60;: months - &#x60;Y&#x60;: years  You can also round certain units down to the beginning of period and up to the end of period.: - &#x60;_D&#x60; for rounding down days only. Signifies the start of the day. Example: &#x60;30D_D&#x60; - &#x60;_U&#x60; for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year. Example: &#x60;23W_U&#x60;  **Note**: You can either use the round down and round up option or set an absolute period.  - Required when &#x60;recurrencePolicy&#x60; is &#x60;on_expiration&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;user_action&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, or when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. 
    * @return period
    */
   @javax.annotation.Nullable
@@ -355,7 +355,7 @@ public class UpdateAchievementV2 {
   }
 
   /**
-   * The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule. 
+   * The policy that determines how the achievement starts, ends, or resets. - &#x60;user_action&#x60;: The achievement ends or resets relative to when the customer started the achievement. - &#x60;fixed_schedule&#x60;: The achievement starts, ends, or resets for all customers following a fixed schedule.  **Note**: When &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;, &#x60;activationPolicy&#x60; must be &#x60;user_action&#x60;. 
    * @return activationPolicy
    */
   @javax.annotation.Nullable
@@ -376,7 +376,7 @@ public class UpdateAchievementV2 {
   }
 
   /**
-   * The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  **Note:** It must be an RFC3339 timestamp string. 
+   * The achievement&#39;s start date when &#x60;activationPolicy&#x60; is set to &#x60;fixed_schedule&#x60;.  - Required when &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;activationPolicy&#x60; is &#x60;user_action&#x60; or &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be an RFC3339 timestamp string. 
    * @return fixedStartDate
    */
   @javax.annotation.Nullable
@@ -397,7 +397,7 @@ public class UpdateAchievementV2 {
   }
 
   /**
-   * The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.  **Note:** It must be an RFC3339 timestamp string. 
+   * The achievement&#39;s end date. If defined, customers cannot participate in the achievement after this date.  - Required when &#x60;recurrencePolicy&#x60; is &#x60;no_recurrence&#x60; and &#x60;activationPolicy&#x60; is &#x60;fixed_schedule&#x60;. - Must not be set when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;. - Must be in the future and, if &#x60;fixedStartDate&#x60; is set, after &#x60;fixedStartDate&#x60;. - Must be an RFC3339 timestamp string. 
    * @return endDate
    */
   @javax.annotation.Nullable
@@ -418,7 +418,7 @@ public class UpdateAchievementV2 {
   }
 
   /**
-   * When &#x60;true&#x60;, customer progress can be rolled back in completed achievements.
+   * When &#x60;true&#x60;, customer progress can be rolled back in completed achievements. Must not be set to &#x60;true&#x60; when &#x60;recurrencePolicy&#x60; is &#x60;on_completion&#x60;.
    * @return allowRollbackAfterCompletion
    */
   @javax.annotation.Nullable

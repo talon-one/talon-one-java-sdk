@@ -51,7 +51,7 @@ import one.talon.JSON;
 /**
  * A time and the parts of it to compare. Use it as the &#x60;value&#x60; of &#x60;equals&#x60; or &#x60;not(equals)&#x60;, as list items with the same components for &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;, or as both bounds of &#x60;within&#x60; or &#x60;not(within)&#x60;. For a day-of-week check, use it as the &#x60;attribute&#x60; of &#x60;oneOf&#x60; or &#x60;not(oneOf)&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.29.0")
 public class MaskedTime {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();

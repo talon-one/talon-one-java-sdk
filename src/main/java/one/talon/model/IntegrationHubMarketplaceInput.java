@@ -20,8 +20,6 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.time.OffsetDateTime;
 import java.util.Arrays;
 
 import com.google.gson.Gson;
@@ -49,144 +47,91 @@ import java.util.Set;
 import one.talon.JSON;
 
 /**
- * The job type specific parameters. The &#x60;type&#x60; of the job picks the shape of the parameters.
+ * IntegrationHubMarketplaceInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
-public class IntegrationHubJobParams {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.29.0")
+public class IntegrationHubMarketplaceInput {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
 
-  public static final String SERIALIZED_NAME_LOYALTY_PROGRAM_ID = "loyaltyProgramId";
-  @SerializedName(SERIALIZED_NAME_LOYALTY_PROGRAM_ID)
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nonnull
-  private Long loyaltyProgramId;
+  private String name;
 
-  public static final String SERIALIZED_NAME_SUBLEDGER_ID = "subledgerId";
-  @SerializedName(SERIALIZED_NAME_SUBLEDGER_ID)
+  public static final String SERIALIZED_NAME_VALUE = "value";
+  @SerializedName(SERIALIZED_NAME_VALUE)
   @javax.annotation.Nullable
-  private String subledgerId;
+  private String value;
 
-  public static final String SERIALIZED_NAME_MINIMUM_POINTS = "minimumPoints";
-  @SerializedName(SERIALIZED_NAME_MINIMUM_POINTS)
+  public static final String SERIALIZED_NAME_HAS_VALUE = "hasValue";
+  @SerializedName(SERIALIZED_NAME_HAS_VALUE)
   @javax.annotation.Nullable
-  private BigDecimal minimumPoints = new BigDecimal("0");
+  private Boolean hasValue;
 
-  public static final String SERIALIZED_NAME_AFTER = "after";
-  @SerializedName(SERIALIZED_NAME_AFTER)
-  @javax.annotation.Nonnull
-  private OffsetDateTime after;
-
-  public static final String SERIALIZED_NAME_BEFORE = "before";
-  @SerializedName(SERIALIZED_NAME_BEFORE)
-  @javax.annotation.Nonnull
-  private OffsetDateTime before;
-
-  public IntegrationHubJobParams() {
+  public IntegrationHubMarketplaceInput() {
   }
 
-  public IntegrationHubJobParams loyaltyProgramId(@javax.annotation.Nonnull Long loyaltyProgramId) {
-    this.loyaltyProgramId = loyaltyProgramId;
-    this.markPropertyAsSet(SERIALIZED_NAME_LOYALTY_PROGRAM_ID);
+  public IntegrationHubMarketplaceInput name(@javax.annotation.Nonnull String name) {
+    this.name = name;
+    this.markPropertyAsSet(SERIALIZED_NAME_NAME);
     return this;
   }
 
   /**
-   * The ID of the loyalty program the job runs for.
-   * @return loyaltyProgramId
+   * The name of the input.
+   * @return name
    */
   @javax.annotation.Nonnull
-  public Long getLoyaltyProgramId() {
-    return loyaltyProgramId;
+  public String getName() {
+    return name;
   }
 
-  public void setLoyaltyProgramId(@javax.annotation.Nonnull Long loyaltyProgramId) {
-    this.loyaltyProgramId = loyaltyProgramId;
-    this.markPropertyAsSet(SERIALIZED_NAME_LOYALTY_PROGRAM_ID);
+  public void setName(@javax.annotation.Nonnull String name) {
+    this.name = name;
+    this.markPropertyAsSet(SERIALIZED_NAME_NAME);
   }
 
 
-  public IntegrationHubJobParams subledgerId(@javax.annotation.Nullable String subledgerId) {
-    this.subledgerId = subledgerId;
-    this.markPropertyAsSet(SERIALIZED_NAME_SUBLEDGER_ID);
+  public IntegrationHubMarketplaceInput value(@javax.annotation.Nullable String value) {
+    this.value = value;
+    this.markPropertyAsSet(SERIALIZED_NAME_VALUE);
     return this;
   }
 
   /**
-   * The ID of the subledger the job runs for. When not set, the job runs for all subledgers. An empty string selects the main ledger. 
-   * @return subledgerId
+   * The value of the input. Secret values are never returned. When saving, an empty value keeps the stored value.
+   * @return value
    */
   @javax.annotation.Nullable
-  public String getSubledgerId() {
-    return subledgerId;
+  public String getValue() {
+    return value;
   }
 
-  public void setSubledgerId(@javax.annotation.Nullable String subledgerId) {
-    this.subledgerId = subledgerId;
-    this.markPropertyAsSet(SERIALIZED_NAME_SUBLEDGER_ID);
+  public void setValue(@javax.annotation.Nullable String value) {
+    this.value = value;
+    this.markPropertyAsSet(SERIALIZED_NAME_VALUE);
   }
 
 
-  public IntegrationHubJobParams minimumPoints(@javax.annotation.Nullable BigDecimal minimumPoints) {
-    this.minimumPoints = minimumPoints;
-    this.markPropertyAsSet(SERIALIZED_NAME_MINIMUM_POINTS);
+  public IntegrationHubMarketplaceInput hasValue(@javax.annotation.Nullable Boolean hasValue) {
+    this.hasValue = hasValue;
+    this.markPropertyAsSet(SERIALIZED_NAME_HAS_VALUE);
     return this;
   }
 
   /**
-   * Only ledger entries with more than this number of points are included. Defaults to 0. 
-   * minimum: 0
-   * @return minimumPoints
+   * Indicates whether the input has a stored value, including secret values that are not returned.
+   * @return hasValue
    */
   @javax.annotation.Nullable
-  public BigDecimal getMinimumPoints() {
-    return minimumPoints;
+  public Boolean getHasValue() {
+    return hasValue;
   }
 
-  public void setMinimumPoints(@javax.annotation.Nullable BigDecimal minimumPoints) {
-    this.minimumPoints = minimumPoints;
-    this.markPropertyAsSet(SERIALIZED_NAME_MINIMUM_POINTS);
-  }
-
-
-  public IntegrationHubJobParams after(@javax.annotation.Nonnull OffsetDateTime after) {
-    this.after = after;
-    this.markPropertyAsSet(SERIALIZED_NAME_AFTER);
-    return this;
-  }
-
-  /**
-   * The exclusive lower bound of the event window.
-   * @return after
-   */
-  @javax.annotation.Nonnull
-  public OffsetDateTime getAfter() {
-    return after;
-  }
-
-  public void setAfter(@javax.annotation.Nonnull OffsetDateTime after) {
-    this.after = after;
-    this.markPropertyAsSet(SERIALIZED_NAME_AFTER);
-  }
-
-
-  public IntegrationHubJobParams before(@javax.annotation.Nonnull OffsetDateTime before) {
-    this.before = before;
-    this.markPropertyAsSet(SERIALIZED_NAME_BEFORE);
-    return this;
-  }
-
-  /**
-   * The inclusive upper bound of the event window. Must be later than &#x60;after&#x60;. 
-   * @return before
-   */
-  @javax.annotation.Nonnull
-  public OffsetDateTime getBefore() {
-    return before;
-  }
-
-  public void setBefore(@javax.annotation.Nonnull OffsetDateTime before) {
-    this.before = before;
-    this.markPropertyAsSet(SERIALIZED_NAME_BEFORE);
+  public void setHasValue(@javax.annotation.Nullable Boolean hasValue) {
+    this.hasValue = hasValue;
+    this.markPropertyAsSet(SERIALIZED_NAME_HAS_VALUE);
   }
 
   /**
@@ -202,9 +147,9 @@ public class IntegrationHubJobParams {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the IntegrationHubJobParams instance itself
+   * @return the IntegrationHubMarketplaceInput instance itself
    */
-  public IntegrationHubJobParams putAdditionalProperty(String key, Object value) {
+  public IntegrationHubMarketplaceInput putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -258,29 +203,25 @@ public class IntegrationHubJobParams {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    IntegrationHubJobParams integrationHubJobParams = (IntegrationHubJobParams) o;
-    return Objects.equals(this.loyaltyProgramId, integrationHubJobParams.loyaltyProgramId) &&
-        Objects.equals(this.subledgerId, integrationHubJobParams.subledgerId) &&
-        Objects.equals(this.minimumPoints, integrationHubJobParams.minimumPoints) &&
-        Objects.equals(this.after, integrationHubJobParams.after) &&
-        Objects.equals(this.before, integrationHubJobParams.before)&&
-        Objects.equals(this.additionalProperties, integrationHubJobParams.additionalProperties);
+    IntegrationHubMarketplaceInput integrationHubMarketplaceInput = (IntegrationHubMarketplaceInput) o;
+    return Objects.equals(this.name, integrationHubMarketplaceInput.name) &&
+        Objects.equals(this.value, integrationHubMarketplaceInput.value) &&
+        Objects.equals(this.hasValue, integrationHubMarketplaceInput.hasValue)&&
+        Objects.equals(this.additionalProperties, integrationHubMarketplaceInput.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(loyaltyProgramId, subledgerId, minimumPoints, after, before, additionalProperties);
+    return Objects.hash(name, value, hasValue, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class IntegrationHubJobParams {\n");
-    sb.append("    loyaltyProgramId: ").append(toIndentedString(loyaltyProgramId)).append("\n");
-    sb.append("    subledgerId: ").append(toIndentedString(subledgerId)).append("\n");
-    sb.append("    minimumPoints: ").append(toIndentedString(minimumPoints)).append("\n");
-    sb.append("    after: ").append(toIndentedString(after)).append("\n");
-    sb.append("    before: ").append(toIndentedString(before)).append("\n");
+    sb.append("class IntegrationHubMarketplaceInput {\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append("    hasValue: ").append(toIndentedString(hasValue)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -300,34 +241,37 @@ public class IntegrationHubJobParams {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("loyaltyProgramId", "subledgerId", "minimumPoints", "after", "before"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "value", "hasValue"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("loyaltyProgramId", "after", "before"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to IntegrationHubJobParams
+   * @throws IOException if the JSON Element is invalid with respect to IntegrationHubMarketplaceInput
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!IntegrationHubJobParams.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in IntegrationHubJobParams is not found in the empty JSON string", IntegrationHubJobParams.openapiRequiredFields.toString()));
+        if (!IntegrationHubMarketplaceInput.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in IntegrationHubMarketplaceInput is not found in the empty JSON string", IntegrationHubMarketplaceInput.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : IntegrationHubJobParams.openapiRequiredFields) {
+      for (String requiredField : IntegrationHubMarketplaceInput.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("subledgerId") != null && !jsonObj.get("subledgerId").isJsonNull()) && !jsonObj.get("subledgerId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subledgerId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subledgerId").toString()));
+      if (!jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if ((jsonObj.get("value") != null && !jsonObj.get("value").isJsonNull()) && !jsonObj.get("value").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `value` to be a primitive type in the JSON string but got `%s`", jsonObj.get("value").toString()));
       }
   }
 
@@ -335,16 +279,16 @@ public class IntegrationHubJobParams {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!IntegrationHubJobParams.class.isAssignableFrom(type.getRawType())) {
+       if (!IntegrationHubMarketplaceInput.class.isAssignableFrom(type.getRawType())) {
          return null; // let other model factories handle this type
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<IntegrationHubJobParams> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(IntegrationHubJobParams.class));
+       final TypeAdapter<IntegrationHubMarketplaceInput> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(IntegrationHubMarketplaceInput.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<IntegrationHubJobParams>() {
+       return (TypeAdapter<T>) new TypeAdapter<IntegrationHubMarketplaceInput>() {
            @Override
-           public void write(JsonWriter out, IntegrationHubJobParams value) throws IOException {
+           public void write(JsonWriter out, IntegrationHubMarketplaceInput value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              value.removeUnsetNullFields(obj);
              obj.remove("additionalProperties");
@@ -365,12 +309,12 @@ public class IntegrationHubJobParams {
            }
 
            @Override
-           public IntegrationHubJobParams read(JsonReader in) throws IOException {
+           public IntegrationHubMarketplaceInput read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             IntegrationHubJobParams instance = thisAdapter.fromJsonTree(jsonObj);
+             IntegrationHubMarketplaceInput instance = thisAdapter.fromJsonTree(jsonObj);
              instance.markPropertiesAsSet(jsonObj.keySet());
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
@@ -398,18 +342,18 @@ public class IntegrationHubJobParams {
   }
 
   /**
-   * Create an instance of IntegrationHubJobParams given an JSON string
+   * Create an instance of IntegrationHubMarketplaceInput given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of IntegrationHubJobParams
-   * @throws IOException if the JSON string is invalid with respect to IntegrationHubJobParams
+   * @return An instance of IntegrationHubMarketplaceInput
+   * @throws IOException if the JSON string is invalid with respect to IntegrationHubMarketplaceInput
    */
-  public static IntegrationHubJobParams fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, IntegrationHubJobParams.class);
+  public static IntegrationHubMarketplaceInput fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, IntegrationHubMarketplaceInput.class);
   }
 
   /**
-   * Convert an instance of IntegrationHubJobParams to an JSON string
+   * Convert an instance of IntegrationHubMarketplaceInput to an JSON string
    *
    * @return JSON string
    */

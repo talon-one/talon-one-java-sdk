@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import one.talon.model.IntegrationHubJobParams;
+import one.talon.model.IntegrationHubExpiringPointsJobParams;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,7 +50,7 @@ import one.talon.JSON;
 /**
  * The parameters of an asynchronous integration hub delivery job. The &#x60;type&#x60; field picks the job type and the shape of &#x60;params&#x60;. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.29.0")
 public class NewIntegrationHubJob {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();
@@ -118,7 +118,7 @@ public class NewIntegrationHubJob {
   public static final String SERIALIZED_NAME_PARAMS = "params";
   @SerializedName(SERIALIZED_NAME_PARAMS)
   @javax.annotation.Nonnull
-  private IntegrationHubJobParams params;
+  private IntegrationHubExpiringPointsJobParams params;
 
   public NewIntegrationHubJob() {
   }
@@ -166,7 +166,7 @@ public class NewIntegrationHubJob {
   }
 
 
-  public NewIntegrationHubJob params(@javax.annotation.Nonnull IntegrationHubJobParams params) {
+  public NewIntegrationHubJob params(@javax.annotation.Nonnull IntegrationHubExpiringPointsJobParams params) {
     this.params = params;
     this.markPropertyAsSet(SERIALIZED_NAME_PARAMS);
     return this;
@@ -177,11 +177,11 @@ public class NewIntegrationHubJob {
    * @return params
    */
   @javax.annotation.Nonnull
-  public IntegrationHubJobParams getParams() {
+  public IntegrationHubExpiringPointsJobParams getParams() {
     return params;
   }
 
-  public void setParams(@javax.annotation.Nonnull IntegrationHubJobParams params) {
+  public void setParams(@javax.annotation.Nonnull IntegrationHubExpiringPointsJobParams params) {
     this.params = params;
     this.markPropertyAsSet(SERIALIZED_NAME_PARAMS);
   }
@@ -325,7 +325,7 @@ public class NewIntegrationHubJob {
       // validate the required field `type`
       TypeEnum.validateJsonElement(jsonObj.get("type"));
       // validate the required field `params`
-      IntegrationHubJobParams.validateJsonElement(jsonObj.get("params"));
+      IntegrationHubExpiringPointsJobParams.validateJsonElement(jsonObj.get("params"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

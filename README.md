@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>one.talon</groupId>
   <artifactId>talon-one-client</artifactId>
-  <version>26.26.0</version>
+  <version>99.99.99</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -52,7 +52,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "one.talon:talon-one-client:26.26.0"
+compile "one.talon:talon-one-client:99.99.99"
 ```
 
 ### Others
@@ -517,6 +517,7 @@ Class | Method | HTTP request | Description
 - [ApplicationSession](docs/ApplicationSession.md)
 - [ApplicationSessionEntity](docs/ApplicationSessionEntity.md)
 - [ApplicationStoreEntity](docs/ApplicationStoreEntity.md)
+- [ArchiveDigitalPassTemplateResponse](docs/ArchiveDigitalPassTemplateResponse.md)
 - [AsyncCouponCreationResponse](docs/AsyncCouponCreationResponse.md)
 - [AsyncCouponDeletionJobResponse](docs/AsyncCouponDeletionJobResponse.md)
 - [AsyncCouponsCreatedNotification](docs/AsyncCouponsCreatedNotification.md)
@@ -739,6 +740,8 @@ Class | Method | HTTP request | Description
 - [DeleteLoyaltyTransactionsRequest](docs/DeleteLoyaltyTransactionsRequest.md)
 - [DeleteUserRequest](docs/DeleteUserRequest.md)
 - [DigitalPass](docs/DigitalPass.md)
+- [DigitalPassTemplate](docs/DigitalPassTemplate.md)
+- [DigitalPassTemplateId](docs/DigitalPassTemplateId.md)
 - [DiscardRisksRequest](docs/DiscardRisksRequest.md)
 - [Effect](docs/Effect.md)
 - [EffectAcceptCoupon](docs/EffectAcceptCoupon.md)
@@ -964,8 +967,20 @@ Class | Method | HTTP request | Description
 - [IntegrationHubFlowWithConfig](docs/IntegrationHubFlowWithConfig.md)
 - [IntegrationHubInstance](docs/IntegrationHubInstance.md)
 - [IntegrationHubJobCreated](docs/IntegrationHubJobCreated.md)
-- [IntegrationHubJobParams](docs/IntegrationHubJobParams.md)
 - [IntegrationHubJobStatus](docs/IntegrationHubJobStatus.md)
+- [IntegrationHubMarketplaceConfigPage](docs/IntegrationHubMarketplaceConfigPage.md)
+- [IntegrationHubMarketplaceConfigPageElement](docs/IntegrationHubMarketplaceConfigPageElement.md)
+- [IntegrationHubMarketplaceConfigVariable](docs/IntegrationHubMarketplaceConfigVariable.md)
+- [IntegrationHubMarketplaceConfigVariableValue](docs/IntegrationHubMarketplaceConfigVariableValue.md)
+- [IntegrationHubMarketplaceConfiguration](docs/IntegrationHubMarketplaceConfiguration.md)
+- [IntegrationHubMarketplaceConnection](docs/IntegrationHubMarketplaceConnection.md)
+- [IntegrationHubMarketplaceConnectionInput](docs/IntegrationHubMarketplaceConnectionInput.md)
+- [IntegrationHubMarketplaceConnectionStatus](docs/IntegrationHubMarketplaceConnectionStatus.md)
+- [IntegrationHubMarketplaceContent](docs/IntegrationHubMarketplaceContent.md)
+- [IntegrationHubMarketplaceCustomerConnection](docs/IntegrationHubMarketplaceCustomerConnection.md)
+- [IntegrationHubMarketplaceInput](docs/IntegrationHubMarketplaceInput.md)
+- [IntegrationHubMarketplaceInstance](docs/IntegrationHubMarketplaceInstance.md)
+- [IntegrationHubMarketplaceIntegration](docs/IntegrationHubMarketplaceIntegration.md)
 - [IntegrationHubPaginatedEventPayload](docs/IntegrationHubPaginatedEventPayload.md)
 - [IntegrationHubPaginatedEventPayloadDataInner](docs/IntegrationHubPaginatedEventPayloadDataInner.md)
 - [IntegrationProfileEntity](docs/IntegrationProfileEntity.md)
@@ -1123,6 +1138,7 @@ Class | Method | HTTP request | Description
 - [NewCustomerSession](docs/NewCustomerSession.md)
 - [NewCustomerSessionV2](docs/NewCustomerSessionV2.md)
 - [NewDigitalPass](docs/NewDigitalPass.md)
+- [NewDigitalPassTemplate](docs/NewDigitalPassTemplate.md)
 - [NewEvent](docs/NewEvent.md)
 - [NewEventType](docs/NewEventType.md)
 - [NewEventV3Entity](docs/NewEventV3Entity.md)
@@ -1135,6 +1151,8 @@ Class | Method | HTTP request | Description
 - [NewGiveawaysPool](docs/NewGiveawaysPool.md)
 - [NewIntegrationHubCoupons](docs/NewIntegrationHubCoupons.md)
 - [NewIntegrationHubJob](docs/NewIntegrationHubJob.md)
+- [NewIntegrationHubMarketplaceCustomerConnection](docs/NewIntegrationHubMarketplaceCustomerConnection.md)
+- [NewIntegrationHubMarketplaceInstance](docs/NewIntegrationHubMarketplaceInstance.md)
 - [NewInternalAudience](docs/NewInternalAudience.md)
 - [NewInvitation](docs/NewInvitation.md)
 - [NewInviteEmail](docs/NewInviteEmail.md)
@@ -1270,6 +1288,7 @@ Class | Method | HTTP request | Description
 - [RiskCriticalityUpdate](docs/RiskCriticalityUpdate.md)
 - [RiskDetail](docs/RiskDetail.md)
 - [RiskNotification](docs/RiskNotification.md)
+- [RisksConfig](docs/RisksConfig.md)
 - [Role](docs/Role.md)
 - [RoleAssign](docs/RoleAssign.md)
 - [RoleMembership](docs/RoleMembership.md)
@@ -1416,12 +1435,14 @@ Class | Method | HTTP request | Description
 - [UpdateCustomEffect](docs/UpdateCustomEffect.md)
 - [UpdateCustomerProfileV2409Response](docs/UpdateCustomerProfileV2409Response.md)
 - [UpdateCustomerSessionV2409Response](docs/UpdateCustomerSessionV2409Response.md)
+- [UpdateDigitalPassTemplate](docs/UpdateDigitalPassTemplate.md)
 - [UpdateExperiment](docs/UpdateExperiment.md)
 - [UpdateExperimentBlueprint](docs/UpdateExperimentBlueprint.md)
 - [UpdateExperimentVariant](docs/UpdateExperimentVariant.md)
 - [UpdateExperimentVariantArray](docs/UpdateExperimentVariantArray.md)
 - [UpdateExperimentVariantName](docs/UpdateExperimentVariantName.md)
 - [UpdateExportJob](docs/UpdateExportJob.md)
+- [UpdateIntegrationHubMarketplaceConfiguration](docs/UpdateIntegrationHubMarketplaceConfiguration.md)
 - [UpdateLoyaltyCard](docs/UpdateLoyaltyCard.md)
 - [UpdateLoyaltyCardRequest](docs/UpdateLoyaltyCardRequest.md)
 - [UpdateLoyaltyPointsExpiryBlock](docs/UpdateLoyaltyPointsExpiryBlock.md)

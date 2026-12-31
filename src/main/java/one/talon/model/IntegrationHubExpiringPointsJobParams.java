@@ -51,7 +51,7 @@ import one.talon.JSON;
 /**
  * The parameters of an &#x60;expiring_points&#x60; job. The job processes the events in the window &#x60;(after, before]&#x60;: &#x60;after&#x60; is exclusive and &#x60;before&#x60; is inclusive. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.29.0")
 public class IntegrationHubExpiringPointsJobParams {
   // Gson ignores transient state; only setters and JSON input mark properties as present.
   private transient Set<String> openapiExplicitlySetFields = new HashSet<>();

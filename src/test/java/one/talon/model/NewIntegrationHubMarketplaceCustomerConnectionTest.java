@@ -19,64 +19,49 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import one.talon.model.IntegrationHubMarketplaceInput;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for IntegrationHubJobParams
+ * Model tests for NewIntegrationHubMarketplaceCustomerConnection
  */
-public class IntegrationHubJobParamsTest {
-    private final IntegrationHubJobParams model = new IntegrationHubJobParams();
+public class NewIntegrationHubMarketplaceCustomerConnectionTest {
+    private final NewIntegrationHubMarketplaceCustomerConnection model = new NewIntegrationHubMarketplaceCustomerConnection();
 
     /**
-     * Model tests for IntegrationHubJobParams
+     * Model tests for NewIntegrationHubMarketplaceCustomerConnection
      */
     @Test
-    public void testIntegrationHubJobParams() {
-        // TODO: test IntegrationHubJobParams
+    public void testNewIntegrationHubMarketplaceCustomerConnection() {
+        // TODO: test NewIntegrationHubMarketplaceCustomerConnection
     }
 
     /**
-     * Test the property 'loyaltyProgramId'
+     * Test the property 'scopedConfigVariableId'
      */
     @Test
-    public void loyaltyProgramIdTest() {
-        // TODO: test loyaltyProgramId
+    public void scopedConfigVariableIdTest() {
+        // TODO: test scopedConfigVariableId
     }
 
     /**
-     * Test the property 'subledgerId'
+     * Test the property 'name'
      */
     @Test
-    public void subledgerIdTest() {
-        // TODO: test subledgerId
+    public void nameTest() {
+        // TODO: test name
     }
 
     /**
-     * Test the property 'minimumPoints'
+     * Test the property 'inputs'
      */
     @Test
-    public void minimumPointsTest() {
-        // TODO: test minimumPoints
-    }
-
-    /**
-     * Test the property 'after'
-     */
-    @Test
-    public void afterTest() {
-        // TODO: test after
-    }
-
-    /**
-     * Test the property 'before'
-     */
-    @Test
-    public void beforeTest() {
-        // TODO: test before
+    public void inputsTest() {
+        // TODO: test inputs
     }
 
 }

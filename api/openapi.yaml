@@ -2545,28 +2545,47 @@ paths:
       - application/json
   /v1/customer_profiles/{integrationId}/achievements:
     get:
-      description: "Retrieve all the achievements available to a given customer and\
-        \ their progress \nin them. Use this endpoint to build an achievements page\
-        \ where customers can \nbrowse the achievements they can participate in and\
-        \ see the details of each one.\n\n\nThe response contains one entry for each\
-        \ active achievement connected to \nthe Application, whether or not the customer\
-        \ has started it. Each entry \nincludes the achievement's details such as\
-        \ `target` and `period`, and the \ncustomer's progress in the achievement.\
-        \ If the customer has not started \nthe achievement, `currentProgress.status`\
-        \ is `not_started`.\n\n\n> [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory)\n\
-        > endpoint also returns achievement data when `achievements=true`, but with\
-        \ a\n> different scope and structure:\n> - It returns only the achievements\
-        \ the customer has started, completed, or\n>  that have expired for them,\
-        \ one entry per progress record. Achievements the\n>  customer has not started\
-        \ are not returned.\n> - The results cannot be filtered or paginated.\n>\n\
-        > Use this endpoint when you need the customer's achievement progress\n> together\
-        \ with other customer data, such as loyalty or coupons, in a single request.\n"
+      description: |
+        Retrieve the achievements available to a customer and their current progress
+        in each. Use this endpoint, for example, to build an achievements page where customers can
+        browse achievements and track their progress.
+
+        An achievement is returned if it is connected to the Application and
+        referenced in a rule of a running campaign, whether or not the customer
+        has started it. By default, only active achievements are returned. To
+        include scheduled achievements, use the `achievementStatus` parameter.
+
+        Each achievement appears only once, with the customer's progress in the
+        current period. The response does not include progress from past periods
+        of recurring achievements. When a period ends, the achievement's entry shows
+        the customer's progress in the new period, or `not_started` if the customer
+        has not made progress in it yet.
+
+        To retrieve the customer's progress in all past and current periods of an
+        achievement, use the [List customer's achievement history](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievementHistory)
+        endpoint. Future periods have no progress, so neither endpoint returns them.
+
+        Results are sorted by achievement ID in ascending order.
+
+        > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory)
+        > endpoint also returns achievement data when `achievements=true`, but with a
+        > different scope and structure:
+        > - It returns only the achievements the customer has started, completed, or
+        >  that have expired for them, one entry per progress record. Achievements the
+        >  customer has not started are not returned.
+        > - The results cannot be filtered or paginated.
+        >
+        > Use this endpoint when you need the customer's achievement progress
+        > together with other customer data, such as loyalty or coupons, in a single request.
       operationId: getCustomerAchievements
       parameters:
       - description: |
           The integration identifier for this customer profile. Must be:
+
           - Unique within the deployment.
-          - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.
+
+          - Stable for the customer. Do not use an ID that the customer can update
+            themselves. For example, you can use a database ID.
 
           Once set, you cannot update this identifier.
         explode: false
@@ -2577,9 +2596,12 @@ paths:
           type: string
         style: simple
       - description: |
-          Filter by one or more Campaign IDs, separated by a comma.
+          Filter by one or more Campaign IDs, separated by a comma. Only
+          achievements referenced in at least one rule of the specified
+          running campaigns are returned.
 
-          **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned.
+          **Note:** If no campaigns are specified, data for all running campaigns
+          in the Application is returned.
         explode: false
         in: query
         name: campaignIds
@@ -2593,7 +2615,8 @@ paths:
       - description: |
           Filter by one or more Achievement IDs, separated by a comma.
 
-          **Note:** If no achievements are specified, data for all the achievements in the Application is returned.
+          **Note:** If no achievements are specified, data for all the
+          achievements in the Application is returned.
         explode: false
         in: query
         name: achievementIds
@@ -2605,9 +2628,13 @@ paths:
           default: null
         style: form
       - description: |
-          Filter by status of the achievement.
+          Filter by the status of the achievement:
 
-          **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned.
+          - `active`: Currently open for participation (`fixedStartDate` is not
+            set or in the past, and `endDate` is not set or in the future).
+          - `scheduled`: Starts in the future (`fixedStartDate` is in the future).
+
+          **Note:** If not specified, only `active` achievements are returned.
         explode: false
         in: query
         name: achievementStatus
@@ -2622,7 +2649,15 @@ paths:
           default: null
         style: form
       - description: |
-          Filter by customer progress status in the achievement.
+          Filter by the customer's current progress status in the achievement:
+
+          - `inprogress`: The customer has started the achievement in the current
+            period and has not yet reached the `target`.
+          - `completed`: The customer has reached the `target` in the current
+            period.
+          - `not_started`: The customer has not started the achievement yet, or
+            the previous period of a recurring achievement has ended and they have
+            not made progress in the new period yet.
         explode: false
         in: query
         name: currentProgressStatus
@@ -2674,7 +2709,23 @@ paths:
   /v1/customer_profiles/{integrationId}/achievements/{achievementId}:
     get:
       description: |
-        Retrieve all progress history of a given customer in the given achievement.
+        Retrieve the full progress history of a customer in a specific achievement,
+        including all past and current periods of a recurring achievement.
+
+        Each entry represents one progress period the customer has started
+        (`inprogress`, `completed`, or `expired`) and includes progress details such
+        as `progressTrackerId`, `progress`, `status`, `startDate`, `completionDate`,
+        and `endDate`. If the customer has never started the achievement, `data` is
+        empty.
+
+        Results are sorted by `startDate` in descending order (most recent first).
+
+        > [!note] Use this endpoint to audit or display a customer's progress across
+        > past and current periods of a single achievement. To list all achievements
+        > available to a customer, including achievements they have not started yet,
+        > along with each achievement's configuration and current-period progress
+        > only, use the [List customer's available achievements](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievements)
+        > endpoint instead.
       operationId: getCustomerAchievementHistory
       parameters:
       - description: |
@@ -2701,7 +2752,10 @@ paths:
           type: integer
         style: simple
       - description: |
-          Filter by customer progress status in the achievement.
+          Filter by the customer's progress status in each period:
+          - `inprogress`: The customer has started the achievement in that period and has not yet reached the target.
+          - `completed`: The customer reached the target in that period.
+          - `expired`: The period ended before the customer reached the target.
         explode: false
         in: query
         name: progressStatus
@@ -2716,8 +2770,9 @@ paths:
           type: array
           default: null
         style: form
-      - description: Timestamp that filters the results to only contain achievements
-          created on or after the start date.
+      - description: |
+          Filter results to only include progress periods that started on or after
+          this RFC3339 timestamp (`startDate` >= value).
         explode: true
         in: query
         name: startDate
@@ -2726,8 +2781,9 @@ paths:
           format: date-time
           type: string
         style: form
-      - description: Timestamp that filters the results to only contain achievements
-          created before or on the end date.
+      - description: |
+          Filter results to only include progress periods that end on or before
+          this RFC3339 timestamp (`endDate` <= value).
         explode: true
         in: query
         name: endDate
@@ -23316,7 +23372,16 @@ components:
         endDate: 2024-02-01T15:04:05Z07:00
       properties:
         status:
-          description: The status of the achievement.
+          description: |
+            The status of the customer's progress in the achievement:
+
+            - `inprogress`: The customer has started the achievement and has not yet
+              reached the target.
+            - `completed`: The customer has reached the target.
+            - `expired`: The period ended before the customer reached the target.
+            - `not_started`: The customer has not started the achievement yet, or the
+            previous period of a recurring achievement has ended and they have not
+            made progress in the new period yet.
           enum:
           - inprogress
           - completed
@@ -29296,7 +29361,9 @@ components:
           description: |
             The internal name of the achievement used in API requests.
 
-            **Note**: The name should start with a letter. This cannot be changed after the achievement has been created.
+
+            **Note**: The name should start with a letter. This cannot be changed
+            after the achievement has been created.
           example: Order50Discount
           maxLength: 1000
           minLength: 1
@@ -29312,37 +29379,67 @@ components:
           format: string
           type: string
         target:
-          description: The required number of actions or the transactional milestone
-            to complete the achievement.
+          description: |
+            The required number of actions or the transactional milestone to complete
+            the achievement.
           example: 50
           type: number
         period:
           description: |
-            The relative duration after which the achievement ends and resets for a particular customer profile.
+            The relative duration after which the achievement ends and resets for a
+            particular customer profile.
+
 
             **Note**: The `period` does not start when the achievement is created.
 
-            The period is a **positive real number** followed by one letter indicating the time unit.
+
+            The period is a **positive real number** followed by one letter indicating
+            the time unit.
+
 
             Examples: `30s`, `40m`, `1h`, `5D`, `7W`, `10M`, `15Y`.
 
+
             Available units:
 
+
             - `s`: seconds
+
             - `m`: minutes
+
             - `h`: hours
+
             - `D`: days
+
             - `W`: weeks
+
             - `M`: months
+
             - `Y`: years
 
-            You can also round certain units down to the beginning of period and up to the end of period.:
+
+            You can also round certain units down to the beginning of period and up to
+            the end of period.:
+
             - `_D` for rounding down days only. Signifies the start of the day.
+
             Example: `30D_D`
-            - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.
+
+            - `_U` for rounding up days, weeks, months and years. Signifies the end of
+            the day, week, month or year.
+
             Example: `23W_U`
 
-            **Note**: You can either use the round down and round up option or set an absolute period.
+
+            **Note**: You can either use the round down and round up option or set an
+            absolute period.
+
+            - Required when `recurrencePolicy` is `on_expiration`, or when
+            `recurrencePolicy` is `no_recurrence` and `activationPolicy` is
+            `user_action`.
+            - Must not be set when `recurrencePolicy` is `on_completion`, or when
+            `recurrencePolicy` is `no_recurrence` and `activationPolicy` is
+            `fixed_schedule`.
           example: 1Y
           type: string
         periodEndOverride:
@@ -29352,8 +29449,10 @@ components:
         recurrencePolicy:
           description: |
             The policy that determines if and how the achievement recurs.
+
             - `no_recurrence`: The achievement can be completed only once.
-            - `on_expiration`: The achievement resets after it expires and becomes available again.
+            - `on_expiration`: The achievement resets after it expires and becomes
+            available again.
             - `on_completion`: When the customer progress status reaches `completed`, the achievement resets and becomes available again.
           enum:
           - no_recurrence
@@ -29364,8 +29463,14 @@ components:
         activationPolicy:
           description: |
             The policy that determines how the achievement starts, ends, or resets.
-            - `user_action`: The achievement ends or resets relative to when the customer started the achievement.
-            - `fixed_schedule`: The achievement starts, ends, or resets for all customers following a fixed schedule.
+
+            - `user_action`: The achievement ends or resets relative to when the
+              customer started the achievement.
+            - `fixed_schedule`: The achievement starts, ends, or resets for all
+              customers following a fixed schedule.
+
+            **Note**: When `recurrencePolicy` is `on_completion`, `activationPolicy`
+            must be `user_action`.
           enum:
           - user_action
           - fixed_schedule
@@ -29373,23 +29478,35 @@ components:
           type: string
         fixedStartDate:
           description: |
-            The achievement's start date when `activationPolicy` is set to `fixed_schedule`.
+            The achievement's start date when `activationPolicy` is set to
+            `fixed_schedule`.
 
-            **Note:** It must be an RFC3339 timestamp string.
+            - Required when `activationPolicy` is `fixed_schedule`.
+            - Must not be set when `activationPolicy` is `user_action` or
+              `recurrencePolicy` is `on_completion`.
+            - Must be an RFC3339 timestamp string.
           example: 2024-01-15T15:04:05Z07:00
           format: date-time
           type: string
         endDate:
           description: |
-            The achievement's end date. If defined, customers cannot participate in the achievement after this date.
+            The achievement's end date. If defined, customers cannot participate in
+            the achievement after this date.
 
-            **Note:** It must be an RFC3339 timestamp string.
+
+            - Required when `recurrencePolicy` is `no_recurrence` and
+              `activationPolicy` is `fixed_schedule`.
+            - Must not be set when `recurrencePolicy` is `on_completion`.
+            - Must be in the future and, if `fixedStartDate` is set, after
+            `fixedStartDate`.
+            - Must be an RFC3339 timestamp string.
           example: 2024-02-15T15:04:05Z07:00
           format: date-time
           type: string
         allowRollbackAfterCompletion:
-          description: "When `true`, customer progress can be rolled back in completed\
-            \ achievements."
+          description: |
+            When `true`, customer progress can be rolled back in completed achievements.
+            Must not be set to `true` when `recurrencePolicy` is `on_completion`.
           example: false
           type: boolean
     CreateAchievement:
@@ -29420,10 +29537,9 @@ components:
       - properties:
           campaignId:
             deprecated: true
-            description: "This property is **deprecated**. Use `referencedByCampaigns`\
-              \ instead. This field contains the first campaign ID from the related\
-              \ `referencedByCampaigns`, and is omitted when `referencedByCampaigns`\
-              \ is empty."
+            description: "This property is **deprecated**. Use `campaignIds` instead.\
+              \ This field contains the first campaign ID from `campaignIds`, and\
+              \ is omitted when `campaignIds` is empty."
             example: 1
             format: int64
             type: integer
@@ -40473,6 +40589,193 @@ components:
           type: string
       required:
       - newCardIdentifier
+    DigitalPassTemplate:
+      properties:
+        templateId:
+          description: The ID of the digital pass template.
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          format: uuid
+          type: string
+        loyaltyProgramId:
+          description: The ID of the loyalty program the digital pass template belongs
+            to.
+          example: 33
+          format: int64
+          type: integer
+        name:
+          description: The name of the digital pass template.
+          example: Gold membership card
+          type: string
+        platform:
+          description: The wallet platform of the digital pass template.
+          enum:
+          - apple
+          - google
+          example: apple
+          type: string
+        status:
+          description: |
+            The status of the digital pass template.
+
+            An archived template cannot be used to generate new digital passes.
+          enum:
+          - active
+          - archived
+          example: active
+          type: string
+        body:
+          additionalProperties:
+            nullable: true
+          description: |
+            The digital pass template configuration, including its version,
+            variables, assets, and platform-specific payload.
+          example:
+            version: 1
+            variables: []
+            assets: {}
+            payload:
+              description: Gold membership card
+              organizationName: Example Company
+          type: object
+          x-arbitraryJSON: true
+        createdAt:
+          description: The date and time the digital pass template was created.
+          example: 2027-01-15T10:00:00Z
+          format: date-time
+          type: string
+        updatedAt:
+          description: The date and time the digital pass template was last updated.
+          example: 2027-01-16T12:00:00Z
+          format: date-time
+          type: string
+      required:
+      - body
+      - createdAt
+      - loyaltyProgramId
+      - name
+      - platform
+      - status
+      - templateId
+      - updatedAt
+    NewDigitalPassTemplate:
+      properties:
+        name:
+          description: The name of the digital pass template.
+          example: Gold membership card
+          maxLength: 200
+          minLength: 1
+          type: string
+        platform:
+          description: The wallet platform of the digital pass template.
+          enum:
+          - apple
+          - google
+          example: apple
+          type: string
+        body:
+          additionalProperties:
+            nullable: true
+          description: |
+            The digital pass template configuration containing the following required properties:
+
+            - `version`: The template format version. Currently only `1` is supported.
+            - `variables`: The dynamic variables used in the template.
+            - `assets`: The named static assets available to the template.
+            - `payload`: The platform-specific pass configuration.
+          example:
+            version: 1
+            variables:
+            - key: points
+              source: internal
+              path: Loyalty.Ledger.CurrentBalance
+              required: false
+            assets:
+              icon:
+                url: https://example.com/icon.png
+            payload:
+              passJson:
+                description: Gold membership card
+                organizationName: Example Company
+                storeCard:
+                  primaryFields:
+                  - key: balance
+                    label: Points
+                    value: "{{ points }}"
+          type: object
+          x-arbitraryJSON: true
+      required:
+      - body
+      - name
+      - platform
+    DigitalPassTemplateId:
+      properties:
+        templateId:
+          description: The unique identifier of the created or updated digital pass
+            template.
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          format: uuid
+          type: string
+      required:
+      - templateId
+    UpdateDigitalPassTemplate:
+      properties:
+        name:
+          description: The name of the digital pass template.
+          example: Gold membership card
+          maxLength: 200
+          minLength: 1
+          type: string
+        body:
+          additionalProperties:
+            nullable: true
+          description: |
+            The complete digital pass template configuration replacing the existing body.
+            It contains the following required properties:
+
+            - `version`: The template format version. Currently only `1` is supported.
+            - `variables`: The dynamic variables used in the template.
+            - `assets`: The named static assets available to the template.
+            - `payload`: The platform-specific pass configuration.
+          example:
+            version: 1
+            variables:
+            - key: points
+              source: internal
+              path: Loyalty.Ledger.CurrentBalance
+              required: false
+            assets:
+              icon:
+                url: https://example.com/icon.png
+            payload:
+              passJson:
+                description: Gold membership card
+                organizationName: Example Company
+                storeCard:
+                  primaryFields:
+                  - key: balance
+                    label: Points
+                    value: "{{ points }}"
+          type: object
+          x-arbitraryJSON: true
+      required:
+      - body
+      - name
+    ArchiveDigitalPassTemplateResponse:
+      properties:
+        templateId:
+          description: The unique identifier of the archived digital pass template.
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          format: uuid
+          type: string
+        status:
+          description: The status of the digital pass template after archiving.
+          enum:
+          - archived
+          example: archived
+          type: string
+      required:
+      - status
+      - templateId
     NewGiveawaysPool:
       properties:
         name:
@@ -44704,6 +45007,19 @@ components:
         - timeFrame
       description: A risk detected by the anomaly detection service for one Application
         group.
+    RisksConfig:
+      description: "Read-only deployment configuration for the Risks dashboard, managed\
+        \ by Talon.One support."
+      properties:
+        retentionPeriodDays:
+          description: |
+            The number of days detected risks are retained before the daily cleanup removes them. Configured per deployment via environment settings, in hours. The value must be a positive multiple of 24.
+          example: 30
+          format: int64
+          minimum: 1
+          type: integer
+      required:
+      - retentionPeriodDays
     RiskCriticalityUpdate:
       properties:
         riskIds:
@@ -46958,6 +47274,9 @@ components:
             Example: `23W_U`
 
             **Note**: You can either use the round down and round up option or set an absolute period.
+
+            - Required when `recurrencePolicy` is `on_expiration`, or when `recurrencePolicy` is `no_recurrence` and `activationPolicy` is `user_action`.
+            - Must not be set when `recurrencePolicy` is `on_completion`, or when `recurrencePolicy` is `no_recurrence` and `activationPolicy` is `fixed_schedule`.
           example: 1Y
           type: string
         recurrencePolicy:
@@ -46977,6 +47296,8 @@ components:
             The policy that determines how the achievement starts, ends, or resets.
             - `user_action`: The achievement ends or resets relative to when the customer started the achievement.
             - `fixed_schedule`: The achievement starts, ends, or resets for all customers following a fixed schedule.
+
+            **Note**: When `recurrencePolicy` is `on_completion`, `activationPolicy` must be `user_action`.
           enum:
           - user_action
           - fixed_schedule
@@ -46986,7 +47307,9 @@ components:
           description: |
             The achievement's start date when `activationPolicy` is set to `fixed_schedule`.
 
-            **Note:** It must be an RFC3339 timestamp string.
+            - Required when `activationPolicy` is `fixed_schedule`.
+            - Must not be set when `activationPolicy` is `user_action` or `recurrencePolicy` is `on_completion`.
+            - Must be an RFC3339 timestamp string.
           example: 2024-01-15T15:04:05+07:00
           format: date-time
           type: string
@@ -46994,13 +47317,16 @@ components:
           description: |
             The achievement's end date. If defined, customers cannot participate in the achievement after this date.
 
-            **Note:** It must be an RFC3339 timestamp string.
+            - Required when `recurrencePolicy` is `no_recurrence` and `activationPolicy` is `fixed_schedule`.
+            - Must not be set when `recurrencePolicy` is `on_completion`.
+            - Must be in the future and, if `fixedStartDate` is set, after `fixedStartDate`.
+            - Must be an RFC3339 timestamp string.
           example: 2024-01-15T15:04:05+07:00
           format: date-time
           type: string
         allowRollbackAfterCompletion:
           description: "When `true`, customer progress can be rolled back in completed\
-            \ achievements."
+            \ achievements. Must not be set to `true` when `recurrencePolicy` is `on_completion`."
           example: false
           type: boolean
         subscribedApplications:
@@ -48078,10 +48404,7 @@ components:
       - before
       - loyaltyProgramId
     IntegrationHubJobParams:
-      allOf:
-      - $ref: "#/components/schemas/IntegrationHubExpiringPointsJobParams"
-      description: The job type specific parameters. The `type` of the job picks the
-        shape of the parameters.
+      $ref: "#/components/schemas/IntegrationHubExpiringPointsJobParams"
     NewIntegrationHubJob:
       description: |
         The parameters of an asynchronous integration hub delivery job. The `type` field picks the job type and the shape of `params`.
@@ -48100,7 +48423,7 @@ components:
           minimum: 1
           type: integer
         params:
-          $ref: "#/components/schemas/IntegrationHubJobParams"
+          $ref: "#/components/schemas/IntegrationHubExpiringPointsJobParams"
       required:
       - params
       - type
@@ -48237,6 +48560,506 @@ components:
               or rejected. Applied when `supportRequestId` is provided.
             example: Approved as compensation for the delayed order.
             type: string
+    IntegrationHubMarketplaceInstance:
+      properties:
+        id:
+          description: The ID of the instance in the Integration Hub.
+          example: SW5zdGFuY2U6MTIz
+          type: string
+        name:
+          description: The name of the instance.
+          example: Klaviyo
+          type: string
+        enabled:
+          description: Indicates whether the instance is enabled.
+          example: true
+          type: boolean
+        configState:
+          description: The configuration progress of the instance.
+          enum:
+          - NEEDS_INSTANCE_CONFIGURATION
+          - NEEDS_USER_LEVEL_CONFIGURATION
+          - FULLY_CONFIGURED
+          example: FULLY_CONFIGURED
+          type: string
+        createdAt:
+          description: Time when the instance was created.
+          example: 2026-12-01T10:00:00Z
+          format: date-time
+          type: string
+        lastDeployedAt:
+          description: Time when the instance was last deployed. Absent if it was
+            never deployed.
+          example: 2026-12-01T10:05:00Z
+          format: date-time
+          type: string
+        integrationId:
+          description: The ID of the integration version that the instance runs.
+          example: SW50ZWdyYXRpb246MTIz
+          type: string
+        integrationVersionNumber:
+          description: The version number of the integration that the instance runs.
+          example: 3
+          format: int64
+          type: integer
+      required:
+      - configState
+      - enabled
+      - id
+      - integrationId
+      - integrationVersionNumber
+      - name
+    IntegrationHubMarketplaceIntegration:
+      properties:
+        id:
+          description: The ID of the latest marketplace version of the integration
+            in the Integration Hub.
+          example: SW50ZWdyYXRpb246MTIz
+          type: string
+        name:
+          description: The name of the integration.
+          example: Klaviyo
+          type: string
+        description:
+          description: The description of the integration shown in the marketplace.
+          example: Sync customer profiles and coupons with Klaviyo.
+          type: string
+        category:
+          description: The marketplace category of the integration.
+          example: Marketing
+          type: string
+        avatarUrl:
+          description: The relative URL of the integration's avatar in the Integration
+            Hub.
+          example: /media/integration/avatar.png
+          type: string
+        allowMultipleInstances:
+          description: Indicates whether the integration can be activated more than
+            once.
+          example: false
+          type: boolean
+        versionSequenceId:
+          description: The identifier shared by all versions of the integration.
+          example: 4f1c2b0e-6a5d-4c8e-9b1f-1d2e3f4a5b6c
+          type: string
+        instances:
+          description: The instances of this integration that exist for the current
+            deployment.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceInstance"
+          type: array
+          default: null
+      required:
+      - allowMultipleInstances
+      - category
+      - description
+      - id
+      - instances
+      - name
+      - versionSequenceId
+    NewIntegrationHubMarketplaceInstance:
+      properties:
+        integrationId:
+          description: The ID of the marketplace integration to create an instance
+            of.
+          example: SW50ZWdyYXRpb246MTIz
+          type: string
+        name:
+          description: The name of the new instance.
+          example: Klaviyo EU
+          maxLength: 255
+          minLength: 1
+          type: string
+      required:
+      - integrationId
+      - name
+    IntegrationHubMarketplaceConfigPageElement:
+      properties:
+        type:
+          description: The type of the element. `configVar` elements reference a configuration
+            variable by key. `htmlElement` elements contain HTML to display.
+          example: configVar
+          type: string
+        value:
+          description: "The key of the configuration variable, or the HTML to display."
+          example: Klaviyo Connection
+          type: string
+      required:
+      - type
+      - value
+    IntegrationHubMarketplaceConfigPage:
+      properties:
+        name:
+          description: The name of the configuration page.
+          example: Connect Klaviyo
+          type: string
+        tagline:
+          description: The subtitle of the configuration page.
+          example: Authorize Talon.One to access your Klaviyo account.
+          type: string
+        elements:
+          description: The elements of the page in display order.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceConfigPageElement"
+          type: array
+          default: null
+      required:
+      - elements
+      - name
+    IntegrationHubMarketplaceInput:
+      properties:
+        name:
+          description: The name of the input.
+          example: apiKey
+          type: string
+        value:
+          description: "The value of the input. Secret values are never returned.\
+            \ When saving, an empty value keeps the stored value."
+          example: pk_live_123
+          type: string
+        hasValue:
+          description: "Indicates whether the input has a stored value, including\
+            \ secret values that are not returned."
+          example: true
+          type: boolean
+      required:
+      - name
+    IntegrationHubMarketplaceConnectionInput:
+      properties:
+        key:
+          description: The key of the input.
+          example: apiKey
+          type: string
+        label:
+          description: The label of the input.
+          example: API key
+          type: string
+        type:
+          description: "The type of the input, for example `string` or `password`."
+          example: password
+          type: string
+        required:
+          description: Indicates whether the input is required.
+          example: true
+          type: boolean
+        default:
+          description: The default value of the input.
+          example: https://a.klaviyo.com
+          type: string
+        placeholder:
+          description: The placeholder of the input.
+          example: pk_live_...
+          type: string
+        comments:
+          description: The help text of the input.
+          example: Create a private API key in your Klaviyo account settings.
+          type: string
+      required:
+      - key
+      - label
+      - required
+      - type
+    IntegrationHubMarketplaceConnection:
+      properties:
+        key:
+          description: The key of the connection type.
+          example: klaviyo-oauth
+          type: string
+        label:
+          description: The label of the connection type.
+          example: Klaviyo OAuth 2.0
+          type: string
+        oauth2Type:
+          description: The OAuth 2.0 grant type. Absent for connections that do not
+            use OAuth 2.0.
+          example: AUTHORIZATION_CODE
+          type: string
+        inputs:
+          description: The inputs that the user fills in for the connection.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceConnectionInput"
+          type: array
+          default: null
+        scopedConfigVariableId:
+          description: "The ID of the customer connection type. Set when the configuration\
+            \ variable takes a customer connection, which the customer creates once\
+            \ and links to any number of instances with `customerConnectionId`."
+          example: U2NvcGVkQ29uZmlnVmFyaWFibGU6MTIz
+          type: string
+        scope:
+          description: "The scope of a customer connection type, for example `CUSTOMER`."
+          example: CUSTOMER
+          type: string
+        managedBy:
+          description: "Who manages the connections of a customer connection type,\
+            \ for example `CUSTOMER` or `ORG`."
+          example: CUSTOMER
+          type: string
+      required:
+      - inputs
+      - key
+      - label
+    IntegrationHubMarketplaceConfigVariable:
+      properties:
+        id:
+          description: The ID of the instance configuration variable.
+          example: SW5zdGFuY2VDb25maWdWYXJpYWJsZToxMjM=
+          type: string
+        key:
+          description: "The key of the configuration variable, used by page elements\
+            \ and when saving values."
+          example: Klaviyo Connection
+          type: string
+        dataType:
+          description: "The data type of the configuration variable, for example `STRING`,\
+            \ `BOOLEAN`, `PICKLIST` or `CONNECTION`."
+          example: CONNECTION
+          type: string
+        description:
+          description: The help text of the configuration variable.
+          example: The Klaviyo account to sync with.
+          type: string
+        header:
+          description: The heading shown above the configuration variable.
+          example: Klaviyo account
+          type: string
+        defaultValue:
+          description: The default value of the configuration variable.
+          example: daily
+          type: string
+        collectionType:
+          description: "The collection type of the configuration variable, if it holds\
+            \ several values."
+          example: VALUELIST
+          type: string
+        orgOnly:
+          description: Indicates whether only the organization can set the configuration
+            variable.
+          example: false
+          type: boolean
+        pickList:
+          description: The allowed values of a `PICKLIST` configuration variable.
+          example:
+          - hourly
+          - daily
+          items:
+            type: string
+          type: array
+          default: null
+        meta:
+          description: "Additional display settings of the configuration variable,\
+            \ as defined in the Integration Hub."
+          example:
+            visibleToCustomerDeployer: true
+        value:
+          description: The current value of the configuration variable.
+          example: daily
+          type: string
+        status:
+          description: "The status of a `CONNECTION` configuration variable, for example\
+            \ `PENDING` or `ACTIVE`."
+          example: PENDING
+          type: string
+        authorizeUrl:
+          description: The URL to open to authorize an OAuth 2.0 connection.
+          example: https://hub.talon.farm/oauth2/authorize?state=abc
+          type: string
+        inputs:
+          description: The current values of the inputs of a `CONNECTION` configuration
+            variable.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceInput"
+          type: array
+          default: null
+        connection:
+          $ref: "#/components/schemas/IntegrationHubMarketplaceConnection"
+        customerConnectionId:
+          description: The ID of the customer connection linked to the configuration
+            variable.
+          example: Q3VzdG9tZXJDb25maWdWYXJpYWJsZToxMjM=
+          type: string
+        dataSourceId:
+          description: The ID of the data source that provides the options of the
+            configuration variable.
+          example: QWN0aW9uOjEyMw==
+          type: string
+        dataSourceType:
+          description: "The type of content that the data source returns, for example\
+            \ `picklist` or `jsonForm`."
+          example: picklist
+          type: string
+      required:
+      - dataType
+      - id
+      - key
+    IntegrationHubMarketplaceConfiguration:
+      properties:
+        instanceId:
+          description: The ID of the configured instance.
+          example: SW5zdGFuY2U6MTIz
+          type: string
+        instanceName:
+          description: The name of the configured instance.
+          example: Klaviyo
+          type: string
+        integrationId:
+          description: The ID of the integration version that the instance runs.
+          example: SW50ZWdyYXRpb246MTIz
+          type: string
+        integrationName:
+          description: The name of the integration.
+          example: Klaviyo
+          type: string
+        pages:
+          description: The configuration pages in the order in which they must be
+            completed.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceConfigPage"
+          type: array
+          default: null
+        configVariables:
+          description: "The configuration variables of the instance, with their definitions\
+            \ and current values."
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceConfigVariable"
+          type: array
+          default: null
+      required:
+      - configVariables
+      - instanceId
+      - instanceName
+      - integrationId
+      - integrationName
+      - pages
+    IntegrationHubMarketplaceConfigVariableValue:
+      properties:
+        key:
+          description: The key of the configuration variable.
+          example: Sync frequency
+          type: string
+        value:
+          description: The value of a configuration variable that is not a `CONNECTION`.
+          example: daily
+          type: string
+        connectionInputs:
+          description: The input values of a `CONNECTION` configuration variable.
+            Omit an input to keep its stored value.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceInput"
+          type: array
+          default: null
+        customerConnectionId:
+          description: The ID of the customer connection to link to a `CONNECTION`
+            configuration variable whose connection has a `scopedConfigVariableId`.
+            Takes precedence over `connectionInputs` and `value`.
+          example: Q3VzdG9tZXJDb25maWdWYXJpYWJsZToxMjM=
+          type: string
+      required:
+      - key
+    UpdateIntegrationHubMarketplaceConfiguration:
+      properties:
+        configVariables:
+          description: The configuration variable values to save. Variables that are
+            not listed keep their values.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceConfigVariableValue"
+          type: array
+          default: null
+        complete:
+          default: false
+          description: "Indicates whether this is the last configuration page, so\
+            \ the configuration is complete."
+          example: false
+          type: boolean
+      required:
+      - configVariables
+    IntegrationHubMarketplaceContent:
+      properties:
+        content:
+          description: "The content computed by the Integration Hub, for example the\
+            \ options of a picklist or the schema of a JSON form."
+          example:
+          - key: list-1
+            label: Newsletter
+        configVariables:
+          description: The current values of the instance configuration variables.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceConfigVariable"
+          type: array
+          default: null
+    IntegrationHubMarketplaceConnectionStatus:
+      properties:
+        key:
+          description: The key of the `CONNECTION` configuration variable.
+          example: Klaviyo Connection
+          type: string
+        status:
+          description: "The status of the connection, for example `PENDING`, `ACTIVE`\
+            \ or `ERROR`."
+          example: ACTIVE
+          type: string
+      required:
+      - key
+      - status
+    IntegrationHubMarketplaceCustomerConnection:
+      properties:
+        id:
+          description: The ID of the customer connection.
+          example: Q3VzdG9tZXJDb25maWdWYXJpYWJsZToxMjM=
+          type: string
+        name:
+          description: The name of the customer connection.
+          example: Klaviyo production
+          type: string
+        scopedConfigVariableId:
+          description: The ID of the customer connection type.
+          example: U2NvcGVkQ29uZmlnVmFyaWFibGU6MTIz
+          type: string
+        scopedConfigVariableKey:
+          description: The name of the customer connection type.
+          example: Klaviyo Connection
+          type: string
+        status:
+          description: "The status of an OAuth 2.0 connection, for example `PENDING`\
+            \ or `ACTIVE`."
+          example: PENDING
+          type: string
+        authorizeUrl:
+          description: The URL to open to authorize an OAuth 2.0 connection.
+          example: https://hub.talon.farm/oauth2/authorize?state=abc
+          type: string
+        inputs:
+          description: The current values of the inputs of the connection. Secret
+            values are never returned.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceInput"
+          type: array
+          default: null
+      required:
+      - id
+      - inputs
+      - name
+      - scopedConfigVariableId
+    NewIntegrationHubMarketplaceCustomerConnection:
+      properties:
+        scopedConfigVariableId:
+          description: "The ID of the customer connection type, from `connection.scopedConfigVariableId`\
+            \ of a configuration variable."
+          example: U2NvcGVkQ29uZmlnVmFyaWFibGU6MTIz
+          type: string
+        name:
+          description: The name of the customer connection.
+          example: Klaviyo production
+          type: string
+        inputs:
+          description: The input values of the connection. OAuth 2.0 connections usually
+            need none.
+          items:
+            $ref: "#/components/schemas/IntegrationHubMarketplaceInput"
+          type: array
+          default: null
+      required:
+      - scopedConfigVariableId
     CouponWithApplication:
       allOf:
       - $ref: "#/components/schemas/Coupon"

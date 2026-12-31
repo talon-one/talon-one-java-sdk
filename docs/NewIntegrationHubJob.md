@@ -10,7 +10,7 @@ The parameters of an asynchronous integration hub delivery job. The `type` field
 |------------ | ------------- | ------------- | -------------|
 |**type** | [**TypeEnum**](#TypeEnum) | The type of integration hub job. |  |
 |**batchSize** | **Long** | The number of events processed per batch. |  [optional] |
-|**params** | [**IntegrationHubJobParams**](IntegrationHubJobParams.md) |  |  |
+|**params** | [**IntegrationHubExpiringPointsJobParams**](IntegrationHubExpiringPointsJobParams.md) |  |  |
 
 
 
